@@ -1,0 +1,217 @@
+{
+ "start": "2026-11-24 10:47:44",
+ "part_a": {
+  "2^22": {
+   "file_gb": 4.29491072,
+   "cold": {
+    "ms_per_token_median": 1.5866589965298772,
+    "p90": 2.096734009683132,
+    "p99": 2.4849330075085163,
+    "mean": 1.2472067649869132,
+    "tokens": 2000
+   },
+   "warm": {
+    "ms_per_token_median": 0.013479992048814893,
+    "p90": 0.01780499587766826,
+    "p99": 0.0346409942721948,
+    "mean": 0.01446045682678232,
+    "tokens": 2000
+   }
+  },
+  "2^25": {
+   "file_gb": 34.359643648,
+   "cold": {
+    "ms_per_token_median": 1.735211000777781,
+    "p90": 2.082801001961343,
+    "p99": 2.4375750072067603,
+    "mean": 1.2918243195017567,
+    "tokens": 2000
+   },
+   "warm": {
+    "ms_per_token_median": 0.015914993127807975,
+    "p90": 0.021117011783644557,
+    "p99": 0.04966699634678662,
+    "mean": 0.017134512192569673,
+    "tokens": 2000
+   }
+  }
+ },
+ "ram_gb_wsl": 16.767737856,
+ "rounds": 4,
+ "part_b_runs": {
+  "base": [
+   {
+    "tok_per_s": 20.60884735580861,
+    "temp_c": 71.3,
+    "sm_mhz": 2520.0
+   },
+   {
+    "tok_per_s": 20.09687928135221,
+    "temp_c": 73.8,
+    "sm_mhz": 2190.0
+   },
+   {
+    "tok_per_s": 18.249443674539144,
+    "temp_c": 73.8,
+    "sm_mhz": 2160.0
+   },
+   {
+    "tok_per_s": 21.406016991612645,
+    "temp_c": 73.9,
+    "sm_mhz": 2332.0
+   }
+  ],
+  "ram_2e22": [
+   {
+    "tok_per_s": 19.657186564231274,
+    "temp_c": 70.2,
+    "sm_mhz": 2235.0
+   },
+   {
+    "tok_per_s": 20.64088269025673,
+    "temp_c": 72.8,
+    "sm_mhz": 2107.0
+   },
+   {
+    "tok_per_s": 20.512363561894222,
+    "temp_c": 72.9,
+    "sm_mhz": 2175.0
+   },
+   {
+    "tok_per_s": 19.771660377941824,
+    "temp_c": 73.0,
+    "sm_mhz": 2445.0
+   }
+  ],
+  "ssd_2e22_sync": [
+   {
+    "tok_per_s": 19.338649426708013,
+    "temp_c": 72.5,
+    "sm_mhz": 2362.0
+   },
+   {
+    "tok_per_s": 19.665651957086556,
+    "temp_c": 72.9,
+    "sm_mhz": 2190.0
+   },
+   {
+    "tok_per_s": 19.155686788693647,
+    "temp_c": 73.4,
+    "sm_mhz": 2175.0
+   },
+   {
+    "tok_per_s": 19.544450457334978,
+    "temp_c": 73.7,
+    "sm_mhz": 2197.0
+   }
+  ],
+  "ssd_2e22_prefetch": [
+   {
+    "tok_per_s": 20.32333501549052,
+    "temp_c": 71.5,
+    "sm_mhz": 2130.0
+   },
+   {
+    "tok_per_s": 20.06144039697871,
+    "temp_c": 73.1,
+    "sm_mhz": 2437.0
+   },
+   {
+    "tok_per_s": 18.953605844395703,
+    "temp_c": 73.6,
+    "sm_mhz": 2220.0
+   },
+   {
+    "tok_per_s": 18.849196554668907,
+    "temp_c": 72.9,
+    "sm_mhz": 2002.0
+   }
+  ],
+  "ssd_2e25_sync": [
+   {
+    "tok_per_s": 19.029814714033893,
+    "temp_c": 71.5,
+    "sm_mhz": 2520.0
+   },
+   {
+    "tok_per_s": 19.51016571865618,
+    "temp_c": 71.9,
+    "sm_mhz": 2107.0
+   },
+   {
+    "tok_per_s": 18.74043481578152,
+    "temp_c": 73.0,
+    "sm_mhz": 2085.0
+   },
+   {
+    "tok_per_s": 18.024524955516224,
+    "temp_c": 72.9,
+    "sm_mhz": 2047.0
+   }
+  ],
+  "ssd_2e25_prefetch": [
+   {
+    "tok_per_s": 18.882906429847864,
+    "temp_c": 72.5,
+    "sm_mhz": 2137.0
+   },
+   {
+    "tok_per_s": 20.38665707010284,
+    "temp_c": 72.3,
+    "sm_mhz": 2287.0
+   },
+   {
+    "tok_per_s": 17.77784094420848,
+    "temp_c": 73.9,
+    "sm_mhz": 2542.0
+   },
+   {
+    "tok_per_s": 20.298917163860015,
+    "temp_c": 72.7,
+    "sm_mhz": 2167.0
+   }
+  ]
+ },
+ "part_b": {
+  "layer": 2,
+  "summary": {
+   "base": {
+    "tok_per_s_median": 20.35286331858041,
+    "slowdown_vs_base": 0.0,
+    "added_ms_per_token": 0.0,
+    "same_tokens_as_base": true
+   },
+   "ram_2e22": {
+    "tok_per_s_median": 20.142011969918023,
+    "slowdown_vs_base": 0.010359787974888901,
+    "added_ms_per_token": 0.5143372961132826,
+    "same_tokens_as_base": true
+   },
+   "ssd_2e22_sync": {
+    "tok_per_s_median": 19.441549942021496,
+    "slowdown_vs_base": 0.044775684005452177,
+    "added_ms_per_token": 2.303092301744563,
+    "same_tokens_as_base": true
+   },
+   "ssd_2e22_prefetch": {
+    "tok_per_s_median": 19.507523120687207,
+    "slowdown_vs_base": 0.04153421485032438,
+    "added_ms_per_token": 2.129138312094497,
+    "same_tokens_as_base": true
+   },
+   "ssd_2e25_sync": {
+    "tok_per_s_median": 18.885124764907708,
+    "slowdown_vs_base": 0.07211459786755336,
+    "added_ms_per_token": 3.81859261007142,
+    "same_tokens_as_base": true
+   },
+   "ssd_2e25_prefetch": {
+    "tok_per_s_median": 19.590911796853938,
+    "slowdown_vs_base": 0.03743706768918731,
+    "added_ms_per_token": 1.9109405461770947,
+    "same_tokens_as_base": true
+   }
+  }
+ },
+ "end": "2026-11-24 11:02:18"
+}

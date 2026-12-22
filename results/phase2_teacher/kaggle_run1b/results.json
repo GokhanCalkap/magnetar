@@ -1,0 +1,71 @@
+{
+ "gpu_vs_cpu": {
+  "ok": true,
+  "seconds": 38.1,
+  "value": {
+   "positions": 3231,
+   "target_lp_max_abs_diff": 1.9562129974365234,
+   "target_lp_mean_abs_diff": 0.03730904310941696,
+   "top1_agree": 0.98545341999381,
+   "topk_overlap": 0.9031549829774064,
+   "topk_kl_mean": 0.003458201217974973,
+   "topk_kl_max": 0.4648386356578829,
+   "nll_a": 0.5679392218589783,
+   "nll_b": 0.567931056022644,
+   "texts": 9,
+   "nll_rel_diff": 1.437821765095187e-05,
+   "pass": true
+  }
+ },
+ "speed": {
+  "ok": true,
+  "seconds": 335.7,
+  "value": {
+   "ub512": {
+    "groups": 15,
+    "tokens": 53568,
+    "targets": 19366,
+    "seconds": 193.5,
+    "tok_s": 276.8
+   },
+   "ub1024": {
+    "groups": 15,
+    "tokens": 44467,
+    "targets": 16345,
+    "seconds": 129.8,
+    "tok_s": 342.6
+   },
+   "choose_ub": 1024,
+   "full_run_hours_est": 3.32
+  }
+ },
+ "check_e": {
+  "ok": true,
+  "seconds": 1541.3,
+  "value": {
+   "items": 60,
+   "token_weighted_nll": {
+    "L": 0.3636182416827512,
+    "D": 0.5877691498492011,
+    "R": 0.6566107643469318
+   },
+   "item_mean_nll": {
+    "L": 0.3564687375387602,
+    "D": 0.6436177316399728,
+    "R": 0.6994148581104433
+   },
+   "R_minus_L": 0.342946120571683,
+   "R_minus_L_ci": [
+    0.30488983492095073,
+    0.37993710728274444
+   ],
+   "D_minus_L": 0.28714899410121253,
+   "D_minus_L_ci": [
+    0.2561291816762416,
+    0.31866052133839634
+   ],
+   "fits": false,
+   "stop_R_ge_D": true
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "note": "S data after the S run (prereg/phase2_s_run.md, Amendments 1-3): s1 plus the reused trial and trial2 tasks",
+ "runs": {
+  "s1": {
+   "tasks_kept": 1185,
+   "answers": 3555,
+   "answers_pass": 3420,
+   "restyled_ok": 3303,
+   "final_texts": 3156,
+   "final_tokens": 1126441,
+   "tasks_with_text": 1151
+  },
+  "trial": {
+   "tasks_kept": 42,
+   "answers": 126,
+   "answers_pass": 113,
+   "restyled_ok": 110,
+   "final_texts": 100,
+   "final_tokens": 38089,
+   "tasks_with_text": 39
+  },
+  "trial2": {
+   "tasks_kept": 30,
+   "answers": 90,
+   "answers_pass": 90,
+   "restyled_ok": 90,
+   "final_texts": 80,
+   "final_tokens": 31079,
+   "tasks_with_text": 30
+  }
+ },
+ "total": {
+  "final_texts": 3336,
+  "final_tokens": 1195609,
+  "tasks_with_text": 1220
+ },
+ "domains": {
+  "3d": {
+   "texts": 545,
+   "tokens": 250908,
+   "token_share_pct": 21.0,
+   "planned_pct": 16
+  },
+  "data": {
+   "texts": 354,
+   "tokens": 119984,
+   "token_share_pct": 10.0,
+   "planned_pct": 16
+  },
+  "databases": {
+   "texts": 569,
+   "tokens": 192054,
+   "token_share_pct": 16.1,
+   "planned_pct": 16
+  },
+  "languages": {
+   "texts": 809,
+   "tokens": 248738,
+   "token_share_pct": 20.8,
+   "planned_pct": 17
+  },
+  "security": {
+   "texts": 511,
+   "tokens": 180606,
+   "token_share_pct": 15.1,
+   "planned_pct": 16
+  },
+  "web": {
+   "texts": 548,
+   "tokens": 203319,
+   "token_share_pct": 17.0,
+   "planned_pct": 19
+  }
+ },
+ "areas": {
+  "blender": {
+   "tokens": 167164,
+   "tasks_with_text": 124
+  },
+  "django": {
+   "tokens": 57710,
+   "tasks_with_text": 68
+  },
+  "httpx": {
+   "tokens": 58274,
+   "tasks_with_text": 66
+  },
+  "mcp-py": {
+   "tokens": 87335,
+   "tasks_with_text": 79
+  },
+  "open3d": {
+   "tokens": 83744,
+   "tasks_with_text": 70
+  },
+  "pe": {
+   "tokens": 112359,
+   "tasks_with_text": 101
+  },
+  "polars": {
+   "tokens": 119984,
+   "tasks_with_text": 125
+  },
+  "postgres": {
+   "tokens": 83175,
+   "tasks_with_text": 96
+  },
+  "python": {
+   "tokens": 91547,
+   "tasks_with_text": 105
+  },
+  "redis": {
+   "tokens": 108879,
+   "tasks_with_text": 115
+  },
+  "rust": {
+   "tokens": 157191,
+   "tasks_with_text": 179
+  },
+  "yara-x": {
+   "tokens": 68247,
+   "tasks_with_text": 92
+  }
+ }
+}

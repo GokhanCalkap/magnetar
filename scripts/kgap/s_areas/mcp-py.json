@@ -1,0 +1,13 @@
+{
+  "area": "mcp-py",
+  "domain": "web",
+  "lib": "mcp-py",
+  "version": "mcp 2.3.0",
+  "runtime": "sbx-py314",
+  "fence": "python",
+  "conventions": "Runtime sbx-py314 (pyexec): setup, answer and check are Python exec'd in one namespace in a fresh container (CPython 3.14.5, mcp 2.3.0 with mcp-types 2.3.0, anyio 4.16, pydantic 2.14; no network; 90 s). The prompt says \"Using the official MCP Python SDK 2.3 (package `mcp`)\" and names exactly what to define; a server task says \"Using the official MCP Python SDK 2.3 (package `mcp`), create a server object named `mcp` with the server name `<name>`\" (optionally \"and version `<version>`\") and goes on with the task. Possible objects: a server object (`mcp = MCPServer(...)` or a low-level `server = Server(...)`) with its server name, tools, resources and prompts, or an async client function such as `async def f(server) -> dict`. Data the answer uses (dicts, lists) is defined in the setup. Everything runs in-process: the check connects with `async with mcp.Client(server_obj) as c:` (no URL, no stdio subprocess, no HTTP app) and calls list_tools, call_tool (with progress_callback=), read_resource, get_prompt, complete, list_resources(cursor=); run it with anyio.run(main) or asyncio.run. Start the setup with logging.disable(logging.CRITICAL) and import the client as _KClient; prefix every setup and check name with _k. Compare snake_case fields: structured_content, is_error, input_schema, output_schema, next_cursor, server_info.name, annotations.read_only_hint. Traps: catch MCPError inside the `async with Client` block; any exception that escapes the block arrives wrapped in an ExceptionGroup. MCPServer wraps non-object return types as {\"result\": value} in structured_content. Pydantic types accept camelCase keyword aliases in constructors (ToolAnnotations(readOnlyHint=True) works), so only attribute access shows a v1 habit. ToolError gives an is_error result with its text; other tool exceptions give a generic text; MCPError gives a JSON-RPC error. Low-level handlers are on_* constructor arguments and their exceptions become protocol errors. The 2026-07-28 spec deprecates logging, sampling and roots (MCPDeprecationWarning); avoid them, and elicitation, unless the task is about them. Outdated answers to fail: v1 FastMCP (mcp.server.fastmcp is gone), low-level decorators, camelCase attributes, McpError, create_connected_server_and_client_session.",
+  "example_ids": [
+    "web/mcp-py-structured-tool",
+    "web/mcp-py-inprocess-client"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+ "contexts_file": "runs/screen_retr/contexts.jsonl",
+ "sha256": "c063b8a79d24511b52d64aca6e9af4b60ea2c0de54533124755dcc47f1ca974f",
+ "n": 196,
+ "mean_chars": 3816.0969387755104,
+ "empty": 2
+}

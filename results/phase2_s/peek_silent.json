@@ -1,0 +1,292 @@
+{
+ "arm": "silent_peek",
+ "items": {
+  "heldout/httpx/wsgi-remote-addr": {
+   "base": {
+    "pass": 3,
+    "n": 3,
+    "errors": [
+     null,
+     null,
+     null
+    ],
+    "tokens": [
+     2419,
+     1497,
+     2447
+    ],
+    "budget_hit": 0
+   },
+   "table": {
+    "pass": 0,
+    "n": 3,
+    "errors": [
+     "TypeError: WSGITransport.__init__() got an unexpected keyword argument 'client'",
+     "TypeError: WSGITransport.__init__() got an unexpected keyword argument 'client'",
+     "NameError: name 'httpx' is not defined"
+    ],
+    "tokens": [
+     811,
+     675,
+     645
+    ],
+    "budget_hit": 0
+   },
+   "silent_peek": {
+    "pass": 1,
+    "n": 3,
+    "errors": [
+     null,
+     "TypeError: WSGITransport.__init__() got an unexpected keyword argument 'client'",
+     "TypeError: Client.__init__() got an unexpected keyword argument 'app'"
+    ],
+    "tokens": [
+     2205,
+     664,
+     501
+    ],
+    "budget_hit": 0
+   }
+  },
+  "heldout/mcp-py/structured-dataclass-list": {
+   "base": {
+    "pass": 0,
+    "n": 3,
+    "errors": [
+     "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP ",
+     "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP ",
+     "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP "
+    ],
+    "tokens": [
+     1199,
+     1151,
+     2119
+    ],
+    "budget_hit": 0
+   },
+   "table": {
+    "pass": 1,
+    "n": 3,
+    "errors": [
+     "AttributeError: module 'mcp.server' has no attribute 'create'",
+     null,
+     ""
+    ],
+    "tokens": [
+     636,
+     607,
+     346
+    ],
+    "budget_hit": 0
+   },
+   "silent_peek": {
+    "pass": 2,
+    "n": 3,
+    "errors": [
+     "ImportError: cannot import name 'MCPServer' from 'mcp' (/opt/venv/py314/lib/python3.14/sit",
+     null,
+     null
+    ],
+    "tokens": [
+     517,
+     585,
+     920
+    ],
+    "budget_hit": 0
+   }
+  },
+  "heldout/pe/offset-to-rva": {
+   "base": {
+    "pass": 3,
+    "n": 3,
+    "errors": [
+     null,
+     null,
+     null
+    ],
+    "tokens": [
+     2559,
+     1906,
+     1196
+    ],
+    "budget_hit": 0
+   },
+   "table": {
+    "pass": 0,
+    "n": 3,
+    "errors": [
+     "AttributeError: 'lief._lief.PE.Section' object has no attribute 'raw_size'",
+     "AssertionError: ('/opt/kgap/pe/amd64/python.exe', '0x400', None, (4096, '.text'))",
+     "AttributeError: 'lief._lief.PE.Section' object has no attribute 'file_offset'"
+    ],
+    "tokens": [
+     2093,
+     880,
+     1419
+    ],
+    "budget_hit": 0
+   },
+   "silent_peek": {
+    "pass": 0,
+    "n": 3,
+    "errors": [
+     "AttributeError: 'lief._lief.PE.Section' object has no attribute 'raw_size'",
+     "AssertionError: ('/opt/kgap/pe/amd64/python.exe', '0x400', None, (4096, '.text'))",
+     "AttributeError: 'lief._lief.PE.Section' object has no attribute 'file_offset'"
+    ],
+    "tokens": [
+     1982,
+     2855,
+     708
+    ],
+    "budget_hit": 0
+   }
+  },
+  "heldout/polars/unnest-separator": {
+   "base": {
+    "pass": 3,
+    "n": 3,
+    "errors": [
+     null,
+     null,
+     null
+    ],
+    "tokens": [
+     611,
+     1026,
+     1337
+    ],
+    "budget_hit": 0
+   },
+   "table": {
+    "pass": 0,
+    "n": 3,
+    "errors": [
+     "AttributeError: 'DataFrame' object has no attribute 'flatten'",
+     "AttributeError: 'DataFrame' object has no attribute 'flatten'",
+     "NameError: name 'df' is not defined"
+    ],
+    "tokens": [
+     831,
+     955,
+     498
+    ],
+    "budget_hit": 0
+   },
+   "silent_peek": {
+    "pass": 0,
+    "n": 3,
+    "errors": [
+     "AttributeError: 'DataFrame' object has no attribute 'flatten'",
+     "AttributeError: 'DataFrame' object has no attribute 'flatten'",
+     "AttributeError: 'DataFrame' object has no attribute 'flatten'"
+    ],
+    "tokens": [
+     584,
+     254,
+     211
+    ],
+    "budget_hit": 0
+   }
+  },
+  "heldout/rust/integer-sqrt": {
+   "base": {
+    "pass": 3,
+    "n": 3,
+    "errors": [
+     null,
+     null,
+     null
+    ],
+    "tokens": [
+     2094,
+     1336,
+     799
+    ],
+    "budget_hit": 0
+   },
+   "table": {
+    "pass": 1,
+    "n": 3,
+    "errors": [
+     "rustc: error[E0599]: no method named `isqrt_unsigned` found for type `u64` in the current ",
+     "rustc: error[E0599]: no method named `is_perfect_square` found for type `u64` in the curre",
+     null
+    ],
+    "tokens": [
+     1530,
+     434,
+     1393
+    ],
+    "budget_hit": 0
+   },
+   "silent_peek": {
+    "pass": 1,
+    "n": 3,
+    "errors": [
+     "      ^^^^\n  |\nhelp: there is a method `isqrt` with a similar name\n  |\n4 |     let r = n.i",
+     "9]: no method named `is_perfect_square` found for type `u64` in the current scope\n --> mai",
+     null
+    ],
+    "tokens": [
+     960,
+     545,
+     1000
+    ],
+    "budget_hit": 0
+   }
+  },
+  "python/heapq-max": {
+   "base": {
+    "pass": 3,
+    "n": 3,
+    "errors": [
+     null,
+     null,
+     null
+    ],
+    "tokens": [
+     3799,
+     794,
+     844
+    ],
+    "budget_hit": 0
+   },
+   "table": {
+    "pass": 1,
+    "n": 3,
+    "errors": [
+     "AttributeError: module 'heapq' has no attribute 'heappushmax'. Did you mean '.heappush_max",
+     null,
+     "AttributeError: module 'heapq' has no attribute '_heap_push'. Did you mean '.heappush' ins"
+    ],
+    "tokens": [
+     945,
+     550,
+     452
+    ],
+    "budget_hit": 0
+   },
+   "silent_peek": {
+    "pass": 1,
+    "n": 3,
+    "errors": [
+     "AttributeError: module 'heapq' has no attribute 'replace_max'. Did you mean '.heapreplace_",
+     "AttributeError: module 'heapq' has no attribute 'heappushmax'. Did you mean '.heappush_max",
+     null
+    ],
+    "tokens": [
+     922,
+     517,
+     548
+    ],
+    "budget_hit": 0
+   }
+  }
+ },
+ "totals": {
+  "base": "15/18",
+  "table": "3/18",
+  "silent_peek": "5/18"
+ }
+}

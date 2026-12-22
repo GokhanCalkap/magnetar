@@ -1,0 +1,30 @@
+{"id": "s/s1/postgres-0247-2-fk-set-null-multiple-columns", "findings": ["version claim in change_note is wrong"], "note": "column lists for ON DELETE SET NULL came with PostgreSQL 15, not 18"}
+{"id": "s/s1/polars-0195-3-search-sorted-descending", "findings": ["version claim in change_note is wrong", "reference_solution lacks an import that only the test provides"], "note": "Expr.search_sorted(descending=) exists in Polars 1.34"}
+{"id": "s/s1/pe-0170-0-lief-resource-type-id", "findings": ["claim about older versions in change_note is not supported by the cited section"], "note": "removed from the published split as a near duplicate"}
+{"id": "s/s1/postgres-0246-2-array-sort-reverse", "findings": ["outdated_solution is a plain mistake, not an older API"], "note": ""}
+{"id": "s/s1/open3d-0121-0-doppler-icp-lambda-constructor", "findings": ["test accepts a hard-coded or echoed answer", "outdated_solution is a plain mistake, not an older API"], "note": "returning the argument passes"}
+{"id": "s/s1/polars-0197-0-polars-is-close-tolerances", "findings": ["version claim in change_note is wrong", "reference_solution lacks an import that only the test provides"], "note": "Expr.is_close exists in Polars 1.34"}
+{"id": "s/s1/python-0273-1-frozendict-merge-hash", "findings": [], "note": ""}
+{"id": "s/s1/rust-0342-4-split-mut-checked-pair", "findings": [], "note": ""}
+{"id": "s/s1/pe-0152-4-lief-signature-digest-algorithm-name", "findings": ["claim about older versions in change_note is not supported by the cited section"], "note": ""}
+{"id": "s/s1/pe-0152-2-lief-signature-certificate-subjects", "findings": ["claim about older versions in change_note is not supported by the cited section", "outdated_solution is a plain mistake, not an older API"], "note": ""}
+{"id": "s/s1/polars-0185-1-polars-arr-eval-rank-pairs", "findings": ["reference_solution lacks an import that only the test provides", "claim about older versions in change_note is not supported by the cited section"], "note": ""}
+{"id": "s/s1/python-0256-2-lazy-imports-filter", "findings": [], "note": ""}
+{"id": "s/trial2/httpx-0002-4-httpx2-alias-runtime", "findings": ["test accepts a hard-coded or echoed answer"], "note": "always returning False passes"}
+{"id": "s/s1/polars-0196-2-polars-expr-hash-single-seed", "findings": ["reference_solution lacks an import that only the test provides"], "note": ""}
+{"id": "s/s1/postgres-0238-4-insert-trigger-returning-old-new", "findings": [], "note": ""}
+{"id": "s/s1/django-0059-1-csp-middleware-report-only-header", "findings": [], "note": ""}
+{"id": "s/s1/pe-0174-2-lief-section-name-from-rva", "findings": ["claim about older versions in change_note is not supported by the cited section"], "note": ""}
+{"id": "s/s1/httpx-0077-1-httpx-asgi-client-root", "findings": ["version claim in change_note is wrong"], "note": "the client and root_path arguments exist in httpx 0.27"}
+{"id": "s/s1/python-0265-3-zlib-combine-checksums", "findings": ["outdated_solution is a plain mistake, not an older API"], "note": ""}
+{"id": "s/trial2/django-0001-2-redirect-pattern-name-preserve", "findings": [], "note": ""}
+{"id": "s/s1/httpx-0091-4-httpx2-sse-max-event-size", "findings": [], "note": ""}
+{"id": "s/s1/mcp-py-0098-2-model-dump-by-alias", "findings": [], "note": ""}
+{"id": "s/s1/postgres-0234-2-copy-force-null-not-null", "findings": ["version claim in change_note is wrong"], "note": "the same behaviour is documented for PostgreSQL 12"}
+{"id": "s/s1/django-0069-4-state-fetch-mode-default", "findings": ["test accepts a hard-coded or echoed answer", "outdated_solution is a plain mistake, not an older API"], "note": "the prompt names the expected constant"}
+{"id": "s/s1/pe-0169-3-lief-pe-parserconfig-signatures", "findings": [], "note": ""}
+{"id": "s/s1/httpx-0080-1-asgi-transport-config", "findings": [], "note": "tests arguments that are not new"}
+{"id": "s/s1/open3d-0123-4-tensor-mesh-remove-unreferenced-vertices", "findings": [], "note": ""}
+{"id": "s/s1/rust-0357-3-reserved-guarded-string-syntax", "findings": ["test accepts a hard-coded or echoed answer"], "note": "returning 3 passes"}
+{"id": "s/s1/pe-0162-2-lief-default-imports-config", "findings": ["test accepts a hard-coded or echoed answer", "outdated_solution is a plain mistake, not an older API"], "note": "returning False passes"}
+{"id": "s/trial/pe-0005-1-lief-builder-exports", "findings": [], "note": ""}

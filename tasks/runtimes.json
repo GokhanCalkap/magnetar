@@ -1,0 +1,8 @@
+{
+  "py315": {"execution": "image", "mode": "python", "cmd": ["/opt/kgap/bin/python3.15", "-I"], "services": "", "timeout": 60, "versions": "CPython 3.15.1, standard library only"},
+  "py314": {"execution": "image", "mode": "python", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "services": "", "timeout": 90, "versions": "CPython 3.14.5 with docker/requirements-py314.txt; sample PE files in /opt/kgap/pe"},
+  "py313": {"execution": "image", "mode": "python", "cmd": ["/opt/kgap/bin/python3.13", "-I"], "services": "", "timeout": 90, "versions": "CPython 3.13.12 with docker/requirements-py313.txt"},
+  "postgres": {"execution": "image", "mode": "driver", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "services": "pg", "timeout": 90, "versions": "PostgreSQL 18.7 on 127.0.0.1:5432 inside the container, psycopg 3.3.9"},
+  "driver": {"execution": "image", "mode": "driver", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "services": "", "timeout": 120, "versions": "rustc 1.94.1 (edition 2024, std only); yara-x 1.25.0"},
+  "data": {"execution": "image", "mode": "python", "cmd": ["/opt/kgap/bin/python-data", "-I"], "services": "", "timeout": 60, "versions": "CPython 3.14.5 with docker/requirements-pandas.txt (pandas 3.1.1, NumPy 2.5.5, PyArrow 26.0.1)"}
+}

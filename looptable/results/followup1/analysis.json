@@ -1,0 +1,302 @@
+{
+ "prereg": "prereg/followup.yaml",
+ "F1": {
+  "variants": {
+   "V1": {
+    "dev_single_T4": [
+     8.0,
+     6.4,
+     9.7
+    ],
+    "wikitext_ppl": 19.4744,
+    "arc_easy_acc": 0.81,
+    "arc_easy_acc_norm": 0.764,
+    "damage": {
+     "ppl_ok": false,
+     "arc_ok": true
+    },
+    "active_share_wikitext": 0.1122,
+    "active_share_heldout_prompts": 0.1835
+   },
+   "V2": {
+    "dev_single_T4": [
+     4.3,
+     3.1,
+     5.6
+    ],
+    "wikitext_ppl": 16.1885,
+    "arc_easy_acc": 0.816,
+    "arc_easy_acc_norm": 0.782,
+    "damage": {
+     "ppl_ok": true,
+     "arc_ok": true
+    },
+    "active_share_wikitext": 0.0442,
+    "active_share_heldout_prompts": 0.1412
+   }
+  },
+  "choice": {
+   "chosen": "V1",
+   "reason": "dev",
+   "dev_single_T4": {
+    "V1": 0.08,
+    "V2": 0.043
+   }
+  },
+  "verdict": {
+   "chosen": "V1",
+   "heldout_single_T4": 0.08025,
+   "wikitext_ppl": 19.4744,
+   "arc_easy_acc_norm": 0.764,
+   "damage_removed": false,
+   "facts_kept": false,
+   "success": false
+  },
+  "heldout": {
+   "hop1": {
+    "T1": [
+     0.2,
+     0.1,
+     0.3
+    ],
+    "T2": [
+     4.2,
+     3.6,
+     4.9
+    ],
+    "T3": [
+     3.2,
+     2.7,
+     3.8
+    ],
+    "T4": [
+     8.0,
+     7.2,
+     8.9
+    ]
+   },
+   "hop2": {
+    "T1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T2": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T3": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T4": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "minus_unmasked_A2_single": {
+   "T1": [
+    0.2,
+    0.1,
+    0.3
+   ],
+   "T2": [
+    4.2,
+    3.5,
+    4.8
+   ],
+   "T3": [
+    -5.6,
+    -6.5,
+    -4.7
+   ],
+   "T4": [
+    -5.2,
+    -6.3,
+    -4.1
+   ]
+  },
+  "by_attr_T4": {
+   "birth_city": {
+    "n": 800,
+    "acc": 0.0262
+   },
+   "birth_date": {
+    "n": 800,
+    "acc": 0.0013
+   },
+   "employer": {
+    "n": 800,
+    "acc": 0.0
+   },
+   "field": {
+    "n": 800,
+    "acc": 0.1138
+   },
+   "two_hop": {
+    "n": 800,
+    "acc": 0.0
+   },
+   "university": {
+    "n": 800,
+    "acc": 0.26
+   }
+  },
+  "arc_norm_minus_base": [
+   -2.0,
+   -3.6,
+   -0.6
+  ]
+ },
+ "F2": {
+  "heldout": {
+   "hop1": {
+    "T1": [
+     4.5,
+     3.8,
+     5.1
+    ],
+    "T2": [
+     15.0,
+     13.9,
+     16.1
+    ],
+    "T3": [
+     16.8,
+     15.7,
+     18.0
+    ],
+    "T4": [
+     14.8,
+     13.7,
+     15.8
+    ]
+   },
+   "hop2": {
+    "T1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T2": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T3": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T4": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "minus_final1_A2_single": {
+   "T1": [
+    4.5,
+    3.8,
+    5.1
+   ],
+   "T2": [
+    14.9,
+    13.8,
+    16.1
+   ],
+   "T3": [
+    8.0,
+    6.9,
+    9.1
+   ],
+   "T4": [
+    1.5,
+    0.4,
+    2.6
+   ]
+  },
+  "by_attr_T4": {
+   "birth_city": {
+    "n": 800,
+    "acc": 0.01
+   },
+   "birth_date": {
+    "n": 800,
+    "acc": 0.0025
+   },
+   "employer": {
+    "n": 800,
+    "acc": 0.0
+   },
+   "field": {
+    "n": 800,
+    "acc": 0.12
+   },
+   "two_hop": {
+    "n": 800,
+    "acc": 0.0
+   },
+   "university": {
+    "n": 800,
+    "acc": 0.605
+   }
+  },
+  "train": {
+   "steps": 1614,
+   "epochs_done": 6,
+   "stopped_early": false,
+   "minutes": 31.02,
+   "tokens_per_epoch": 347005,
+   "peak_mem_gb": 6.26,
+   "loop_counts": {
+    "1": 394,
+    "2": 424,
+    "3": 386,
+    "4": 410
+   }
+  },
+  "guard": {
+   "loops": 4,
+   "wikitext_ppl": 191.5104,
+   "arc_easy_acc": 0.546,
+   "arc_easy_acc_norm": 0.488
+  },
+  "dev_cloze": {
+   "T1": [
+    76.6,
+    74.0,
+    79.2
+   ],
+   "T2": [
+    86.2,
+    84.0,
+    88.3
+   ],
+   "T3": [
+    86.6,
+    84.4,
+    88.6
+   ],
+   "T4": [
+    86.3,
+    84.2,
+    88.4
+   ]
+  },
+  "reading": {
+   "single_by_T": {
+    "T1": 4.45,
+    "T2": 14.97,
+    "T3": 16.8,
+    "T4": 14.75
+   },
+   "reading": "artifact"
+  }
+ }
+}

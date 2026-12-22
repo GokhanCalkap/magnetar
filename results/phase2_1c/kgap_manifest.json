@@ -1,0 +1,1215 @@
+{
+ "salt": "kgap-split-2026-11-29:",
+ "files": {
+  "data/kgap/blender.jsonl": {
+   "sha256": "77af07c26b47cfc4b58bf8b7bc7721d673fa0713579887b3bb0d3c7f5f7dd399",
+   "n": 58,
+   "n_dev": 29
+  },
+  "data/kgap/python.jsonl": {
+   "sha256": "10994b6adbe762df1614094eec7483e836da41a61c3e9bc915988777546ab5c6",
+   "n": 50,
+   "n_dev": 25
+  },
+  "data/kgap/pandas.jsonl": {
+   "sha256": "a0c8f5c9e8b4f7f802e46ed01f1fe7c094d3fa924a2648f1e735e0144dbc9825",
+   "n": 50,
+   "n_dev": 25
+  },
+  "data/kgap/django.jsonl": {
+   "sha256": "ff2092948a9b040b27c6e1d4af4d0762d13cd09e005e953972775c2757509e35",
+   "n": 40,
+   "n_dev": 20
+  }
+ },
+ "items": {
+  "blender/nodegroup-interface": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "c8a943d156582c706d7111074cea2d5e3db187fcbef0934ae98e6ccc58abd7b3",
+   "change": "Changed in Blender 4.0: node group inputs/outputs moved to NodeTree.interface (NodeTree.inputs/outputs removed)."
+  },
+  "blender/nodegroup-panel": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "eb2c523a45cd4cf7c982f68738e0e3e5d880689be483d2658785967f9770384a",
+   "change": "New in Blender 4.0: node group interface panels (NodeTreeInterface.new_panel)."
+  },
+  "blender/nodegroup-list-inputs": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "cf1177138e2ba99a79bae1c4e7304c79105d693540a9779e67a744340313c034",
+   "change": "Changed in Blender 4.0: NodeTree.inputs removed; sockets are in NodeTree.interface.items_tree."
+  },
+  "blender/smooth-by-angle": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "bf8f33f059af489424a3bc8e71688b2f0413de0f83caa1792a0a8152808fa472",
+   "change": "Changed in Blender 4.1: Mesh.use_auto_smooth removed; use shade_smooth_by_angle / set_sharp_from_angle."
+  },
+  "blender/auto-smooth-modifier": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "0ef908467860a701deb5395978fde1a63416dfac55677b5717a7247091eab9b2",
+   "change": "Changed in Blender 4.1: auto smooth replaced by the 'Smooth by Angle' modifier (shade_auto_smooth)."
+  },
+  "blender/mesh-sharp-from-angle": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "d3484d4e222f5df2d4566c0832c4358e861b628b5542d764d49f1ca27cf0cd78",
+   "change": "New in Blender 4.1: Mesh.set_sharp_from_angle (auto smooth removed)."
+  },
+  "blender/edge-crease": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "af9723cd3ea53caed30c81f468b84db62f7fe904471b76dcbbfbea3f5bf985a8",
+   "change": "Changed in Blender 4.0: MeshEdge.crease removed; creases are the 'crease_edge' attribute."
+  },
+  "blender/bevel-weight": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "ac1ae2df74123d3939610c7d0bf0fa1d7df82ea10b495f35c6beef52534de73a",
+   "change": "Changed in Blender 4.0: MeshEdge.bevel_weight removed; use the 'bevel_weight_edge' attribute."
+  },
+  "blender/vertex-crease": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "2e48ca34ebd347d2f4f7b68ab7950050df13b7e746b04fb5449a42639a07d40a",
+   "change": "Changed in Blender 4.0: vertex creases became the 'crease_vert' attribute."
+  },
+  "blender/color-attribute": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "25439a425e4c41fb7954b7a2d60fb7f69b625de58ec0130174b61189967b507b",
+   "change": "Changed in Blender 3.2-4.x: vertex colors replaced by color attributes (Mesh.color_attributes)."
+  },
+  "blender/bone-collections": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "d71f48715b99e872fbc89349aa73ef8d98c7235430313a230a940ed84ff1ce24",
+   "change": "Changed in Blender 4.0: armature layers and bone groups replaced by bone collections."
+  },
+  "blender/bone-collection-hierarchy": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "8bf138930f674fe4f02f4e398cdff1c1b397aa60dba28b0063b369ddfc1493cf",
+   "change": "New in Blender 4.1: hierarchical bone collections."
+  },
+  "blender/bone-color": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "6a0a169cf82cb759ff05b28b1c64c0af818427285499cb3f8058c8fa411de18e",
+   "change": "New in Blender 4.0: per-bone colors (Bone.color, PoseBone.color) replacing bone group colors."
+  },
+  "blender/principled-coat-subsurface": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "aed96ced5a8533062be3214c0137d2868bb2111664516d66315e77939a00966f",
+   "change": "Changed in Blender 4.0: Principled BSDF inputs renamed (Subsurface Weight, Coat Weight, Emission Color, ...)."
+  },
+  "blender/principled-glass": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "0b4215264df29e6719065b0fce79f89cd0703c291ef0b438c588ef3bfe2afd1e",
+   "change": "Changed in Blender 4.0/4.2: 'Transmission Weight' input; thin film inputs added in 4.2."
+  },
+  "blender/render-method-blended": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "303ae8b6717b158303dd947591511bc26acc6dee87720195b2e17d4ba965c3ca",
+   "change": "Changed in Blender 4.2: Material.blend_method superseded by Material.surface_render_method."
+  },
+  "blender/eevee-raytracing": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "f8c1a4baae4f40d83d3dfdbd1e0ec527b283234c94ae7be249179c7c8343e74a",
+   "change": "Changed in Blender 4.2/5.0: EEVEE Next ray tracing options; engine id back to 'BLENDER_EEVEE' in 5.0."
+  },
+  "blender/light-shadow-jitter": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "29f7c12acf236f0040b78084e838e6272334798e7863d7e915c5bb72f938fa45",
+   "change": "New in Blender 4.2: EEVEE Next per-light shadow settings (use_shadow_jitter, shadow_filter_radius)."
+  },
+  "blender/compositor-group": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "90e5036c2ac08686fd146deee0e648ee427539d5d19b315a6fd931a16a1f8930",
+   "change": "Changed in Blender 5.0: compositor node tree is Scene.compositing_node_group (Scene.node_tree removed)."
+  },
+  "blender/vse-color-strip": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "68f1757e6f5ceae79a8047484f887880e31357faf215fca407d0932ff621c1b1",
+   "change": "Changed in Blender 5.0: SequenceEditor.sequences renamed to SequenceEditor.strips."
+  },
+  "blender/vse-list-strips": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "141258580075dfcece6cc1b033edd00b4e817d442bd0270d700b72743c5e44bb",
+   "change": "Changed in Blender 5.0: SequenceEditor.sequences_all renamed to strips_all."
+  },
+  "blender/action-fcurve-count": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "5eb13dfe251f0b9833f887e1eb0c74286a8045f9fb990995df75452e01802029",
+   "change": "Changed in Blender 4.4/5.0: layered actions; Action.fcurves removed, F-curves live in channelbags per slot."
+  },
+  "blender/action-build-manual": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "7d8bbb4fc29ae447f9c032bccfd4d8580130c5a6ca25553df2f6796b466520e7",
+   "change": "Changed in Blender 4.4/5.0: building actions needs slots, layers, strips and channelbags."
+  },
+  "blender/gp-stroke": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "481dad32f4314a93ffdde24d9fa87b50dfa7c74de910d7e80ed551a03efb71b3",
+   "change": "Changed in Blender 4.3: Grease Pencil v3 data API (layers -> frames -> drawing -> strokes)."
+  },
+  "blender/engine-and-view": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "61417c90c7d350034ed2332e8ba52a99b8bdaa1ba9adf86581a743432c675aa6",
+   "change": "Changed in Blender 4.0/5.0: AgX view transform and looks; EEVEE engine id 'BLENDER_EEVEE' again in 5.0."
+  },
+  "blender/gn-set-position-modifier": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "74074a30583d579a29e27192cdb32e62387e469dd4de8ef7c2136b793dbfc288",
+   "change": "Changed in Blender 4.0: group sockets via NodeTree.interface; modifier inputs keyed by socket identifier."
+  },
+  "blender/gn-repeat-zone": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "3d2f138dd6ccb6feaae429695d127c8ca82034146b260cfbcf60214113c2783b",
+   "change": "New in Blender 4.0: Repeat zones in Geometry Nodes (pair_with_output from Python)."
+  },
+  "blender/gn-menu-switch": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "54e521861cacaccca73121bff65739af48d049c648e30fde289b6ceda7f43ebb",
+   "change": "New in Blender 4.1: Menu Switch node."
+  },
+  "blender/temp-override-join": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "009d7ccfa4899ada9689f3837e4b25d7e46db8e3081aa0bc9dfa9546324be4cb",
+   "change": "Changed in Blender 4.0: context-dict operator overrides removed; use Context.temp_override."
+  },
+  "blender/light-linking": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "edd6dcbc0b6f638a18e652621c8dc047dae8ce1628383e08f72ebe15ac0de229",
+   "change": "New in Blender 4.0: light and shadow linking (Object.light_linking)."
+  },
+  "blender/shadow-linking": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "67458c2cb37e1facab063d450d0e4316314282bcf7d7dfb6d9a7f5cd89ee1fb1",
+   "change": "New in Blender 4.0: shadow linking (ObjectLightLinking.blocker_collection)."
+  },
+  "blender/corner-normals": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "5aafbebe5da2fb8451de79da79dd328ec1718dafd26dd530842f30a6e6dd980d",
+   "change": "Changed in Blender 4.1: calc_normals_split and MeshLoop.normal removed; use Mesh.corner_normals."
+  },
+  "blender/normals-domain": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "f76265eabad17ff1d0bc2801066712524d00d3011b9dda53c21bcdb020f1de3f",
+   "change": "New in Blender 4.1: Mesh.normals_domain."
+  },
+  "blender/custom-normals-up": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "1089c5e1f9613ce59b5cf338157befcb56b6c224f887c43a0e8fc9b0e27c7276",
+   "change": "Changed in Blender 4.1: custom normals work without auto smooth (use_auto_smooth removed)."
+  },
+  "blender/pointcloud": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "f4863424264daea56727f1aef822b3245a43043d26f256f4a2839c5864f3974f",
+   "change": "New in Blender 4.x: PointCloud data API (resize, points) for the point cloud object type."
+  },
+  "blender/curves-hair": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "01274beada1662942c86001ffdb53b5ecedf7d014905f0feee1feaf7da9bf0b7",
+   "change": "New in Blender 4.x: Curves.add_curves for the hair Curves data type."
+  },
+  "blender/snap-split": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "b7a17d82728dee47e06272a75f763b0ae9d2383ba2bdb0497bd85488f68eab46",
+   "change": "Changed in Blender 4.0: snap targets split into snap_elements_base and snap_elements_individual."
+  },
+  "blender/obj-export": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "f00982c505e4e1ae87779c8192f9e5533b42c64d5c4f2816102eeeddf0ad3e21",
+   "change": "Changed in Blender 4.0: export_scene.obj removed; use wm.obj_export."
+  },
+  "blender/stl-export": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "65150ccf39121c4d8cb5eede177df673c921fcad6211d4fa5d471e27418e20d9",
+   "change": "New in Blender 4.1: wm.stl_export (built-in STL exporter)."
+  },
+  "blender/ply-import-count": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "c3939eb46c591798492ee63cba9b989553d055960dca067b813198d4eec036c6",
+   "change": "Changed in Blender 4.0: import_mesh.ply removed; use wm.ply_import."
+  },
+  "blender/collection-exporter": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "2749d21c4b054d0b8b199ab6997e0670f797f7ffe56865a4a4a84f260a9aea80",
+   "change": "New in Blender 4.2: collection exporters (Collection.exporters, collection.exporter_add)."
+  },
+  "blender/vse-text-strip": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "970dde23087e31af5765b1cd651bc93d46d515e09cfd5787ddc2ca67a8db9e5a",
+   "change": "Changed in Blender 5.0: SequenceEditor.sequences renamed to strips (TextSequence -> TextStrip)."
+  },
+  "blender/action-keys-helper": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "3f7951328ec0d69be20f1862319e6db129ed20c59c8c8408bce22140e5695760",
+   "change": "Changed in Blender 4.4/5.0: Action.fcurves removed; use channelbags (anim_utils.action_get_channelbag_for_slot)."
+  },
+  "blender/action-shared-slots": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "273d155e62b293d174b2ef78168828cfd6536e0d5c70a16d50b207db8d7aebe8",
+   "change": "New in Blender 4.4: action slots let one action animate several data-blocks."
+  },
+  "blender/gp-layer-info": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "29c8c3952bfaded3a2b1222b1920acfa96b96a1a3e6bc24afeee611f4bc69eba",
+   "change": "Changed in Blender 4.3: Grease Pencil v3 layer/frame API (GreasePencilLayer.frames, frame_number)."
+  },
+  "blender/face-attribute-int": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "c11a3e0e1f7da33adedb4a8a162524e88041dc01f8bc45ba0310c92da9c1f93e",
+   "change": "Changed in Blender 4.0: more mesh data moved to generic attributes (sharp_face, crease_edge, bevel weights)."
+  },
+  "blender/sharp-face-attribute": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "cd75c9badce980f188c7f3a48a23654a0d5059cd95e81529ebbf7bb60913bbaa",
+   "change": "Changed in Blender 4.0: face smoothing stored as the 'sharp_face' attribute."
+  },
+  "blender/lightprobe-sphere": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "bb4df179dc709ce5ecccec2ae1bf9bf93903c2e4b18cd19d1091e1d53fa68b71",
+   "change": "Changed in Blender 4.1: LightProbe types renamed (CUBEMAP -> SPHERE, PLANAR -> PLANE, GRID -> VOLUME)."
+  },
+  "blender/lightprobe-volume": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "3804727d6b61869b64c7044c873d8acfb62a3055c0be286a8a8d4c708719cf4e",
+   "change": "Changed in Blender 4.1: irradiance volume probe type renamed GRID -> VOLUME."
+  },
+  "blender/lightprobe-plane": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "6c91f5b4c9e48a0e2f1847e5f83b49b5c4166375bdca1b383e96ae1ef9dc11b6",
+   "change": "Changed in Blender 4.1: planar probe type renamed PLANAR -> PLANE."
+  },
+  "blender/eevee-fast-gi": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "13af6454d5fe12292d27dba6223ef205c272cd2cfd980f5ca0f25597eca4c1fb",
+   "change": "Changed in Blender 4.2: SceneEEVEE.use_gtao removed; use use_fast_gi / fast_gi_distance."
+  },
+  "blender/motion-blur": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "decdc960333cecdf13a19cdbb5538ad303b46791c07c3c877b3ae33894c8db0c",
+   "change": "Changed in Blender 4.2: EEVEE motion blur moved from SceneEEVEE to RenderSettings."
+  },
+  "blender/world-sun": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "4bcfc91c9ff67c09dc523ed5b266a479b4fb159fc2d6aad1adecb299377607a8",
+   "change": "New in Blender 4.2: World.sun_threshold / sun_angle / use_sun_shadow (EEVEE Next)."
+  },
+  "blender/compositor-glare": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "ba14a06ab2d508732b04a256ae46b0569796100b495c59882da5a1f6363868ae",
+   "change": "Changed in Blender 5.0: compositor node options (e.g. Glare type, threshold) became input sockets."
+  },
+  "blender/gn-usage-flags": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "3896a02e3a5028a91a83171426afcb23584eb273ebeafc55742d658ed2fce0d5",
+   "change": "New in Blender 4.0: GeometryNodeTree.is_modifier / is_tool usage flags (node tools)."
+  },
+  "blender/gp-point-radius": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "3d466cc122ab592b9cc01ce652ed894150c4bf2e887c5e0687dce0eed3eb9d79",
+   "change": "Changed in Blender 4.3: Grease Pencil points use radius/opacity (v2 pressure/strength gone)."
+  },
+  "blender/gp-material": {
+   "split": "heldout",
+   "lib": "blender",
+   "sha256": "9c936cecf56b177f90513beead50d62b67f2cf60f41ffee1903298ce2cdf53cf",
+   "change": "Changed in Blender 4.3: Grease Pencil v3 strokes reference materials via stroke.material_index."
+  },
+  "blender/gp-extend-stroke": {
+   "split": "dev",
+   "lib": "blender",
+   "sha256": "e11cad65062183016f071a793cb8377e91ecc537b725c075f66f830b448fd4a1",
+   "change": "Changed in Blender 4.3: Grease Pencil v3 stroke API (add_points, cyclic)."
+  },
+  "python/frozendict-freeze": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "c1c61e6e58e4a6f275ce24accc9fb5a382aa6ffc4b0942874dfbb51a08b094e0",
+   "change": "New in Python 3.15 (PEP 814): the built-in immutable, hashable mapping type frozendict."
+  },
+  "python/json-immutable-load": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "03757703869918d6380e1f5993c502bfccbd0512158b36ca58dd8cb3edad4380",
+   "change": "New in Python 3.15: json.load/json.loads accept array_hook=, and the built-in frozendict type exists."
+  },
+  "python/sentinel-missing": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "d8bb32f5675a95a03eb37cbd8112f3b86bc509a3fd132efbbc599e5ae57df401",
+   "change": "New in Python 3.15 (PEP 661): the built-in sentinel type for unique marker values."
+  },
+  "python/lazy-import": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "05e1d8a311ce8234344420b4da48fe1ecb8ebb5d0e3ea5beea712df11fb5e508",
+   "change": "New in Python 3.15 (PEP 810): explicit lazy imports with the `lazy` soft keyword."
+  },
+  "python/counter-xor": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "48d82fb2c51c3b8f0676c90b97570f5e8d0cb6bccf710ad00e3c29f7af0aa2d2",
+   "change": "New in Python 3.15: collections.Counter supports ^ and ^= (multiset symmetric difference)."
+  },
+  "python/base32-unpadded": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "ddeecdb5369d70e6d1d6c09c43d397a87d20759cb5314aed943b1e6fe2adbfd0",
+   "change": "New in Python 3.15: base64 encoders and decoders take padded= to omit or not require '=' padding."
+  },
+  "python/pem-wrap": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "88c9687286ffded44f0be0ed60613bf02c19ea81c093746f24d9779ef5755875",
+   "change": "New in Python 3.15: base64 encoders take wrapcol= to insert line breaks."
+  },
+  "python/b64-canonical": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "b8a08e567fe991dea7797f50c7f7696ac43f659164ecc846356d09a105ec50f6",
+   "change": "New in Python 3.15: base64 decoders take canonical=True to reject non-zero padding bits."
+  },
+  "python/crypt-alphabet": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "19535cadd7ed61797972131d53cfcec5cdb9baaced36769cf24171c917b0cdb4",
+   "change": "New in Python 3.15: binascii base64 functions take alphabet= and padded=, and binascii exposes alphabet constants such as CRYPT_ALPHABET."
+  },
+  "python/float-classify": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "aec682c55311ba01b2db97f95ff2dfceb91c775280148a6ed64996bd4ee71a8c",
+   "change": "New in Python 3.15: math.isnormal, math.issubnormal, math.signbit, math.fmax and math.fmin."
+  },
+  "python/grapheme-truncate": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "b94d77ede8f0117b77e07a21d8da7c1c23ca7e49475cc9a638561d73fce43d5a",
+   "change": "New in Python 3.15: unicodedata.iter_graphemes splits text into extended grapheme clusters (UAX #29)."
+  },
+  "python/grapheme-reverse": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "599c263ed49068fe208cb63e6b63070c6752e68dae604ef307f70f7d4c13c464",
+   "change": "New in Python 3.15: unicodedata.iter_graphemes splits text into extended grapheme clusters (UAX #29)."
+  },
+  "python/unicode-blocks": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "b523a17a10fbba844bcd276e615493b25c681964c728a1041ec1b871af3d0505",
+   "change": "New in Python 3.15: unicodedata.block returns the Unicode block name of a character."
+  },
+  "python/xid-identifier": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "ffe3c06b2ee28c9c07bc317725b4323c65108d74f493f3983b36938659f37b39",
+   "change": "New in Python 3.15: unicodedata.isxidstart and unicodedata.isxidcontinue (UAX #31 properties)."
+  },
+  "python/synchronized-iterator": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "1096772fbeca91a4d8bad25c5e90d27c4b167427633306ce5ccd655d74e168c9",
+   "change": "New in Python 3.15: threading.serialize_iterator, threading.synchronized_iterator and threading.concurrent_tee."
+  },
+  "python/taskgroup-cancel": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "cc8cf294e617a4921662320f766a624801eef04ef8e60aec1bb508345edef9ac",
+   "change": "New in Python 3.15: asyncio.TaskGroup.cancel() stops a task group early without raising."
+  },
+  "python/pprint-expand": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "92d3bc4a055844be2d62554e8ed9aae55f836159c23c70387eba039c70be4443",
+   "change": "New in Python 3.15: pprint functions take expand=True for a JSON-like expanded layout."
+  },
+  "python/url-empty-components": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "484c3ac54f8721324dc094335725670e6f459711f27483b8cd4d2d0cd7bff27e",
+   "change": "New in Python 3.15: urllib.parse.urlsplit/urlparse/urldefrag take missing_as_none= and urlunsplit/urlunparse take keep_empty=."
+  },
+  "python/toml-11": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "ca27b9554c765853b79f558dcd11160f51724be8a10bd84e6c3765f967472695",
+   "change": "Changed in Python 3.15: tomllib parses TOML 1.1 (multi-line inline tables, trailing commas, \\e and \\xHH escapes, optional seconds)."
+  },
+  "python/crc-combine": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "5f59afd388f25b387c0a60361615db443c6dcd1dae84608e7c51bbd412608e16",
+   "change": "New in Python 3.15: zlib.crc32_combine and zlib.adler32_combine."
+  },
+  "python/wave-float": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "77ba3b4f0bbb2886577010a216be90ea2ae9fd2cd168da6f6ebb0761906e05b6",
+   "change": "New in Python 3.15: the wave module reads and writes IEEE float WAV files (WAVE_FORMAT_IEEE_FLOAT, setformat/getformat)."
+  },
+  "python/xml-valid": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "1771c9aff9f7656fe20d440b24625006bc81dbb369a94fcb19108d66fd646dc2",
+   "change": "New in Python 3.15: xml.is_valid_name and xml.is_valid_text."
+  },
+  "python/typeddict-closed": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "e68c8f4dd0d71bbf06df475486dbfd92c7432a5b1cf54488d83d6f76e2fdb530",
+   "change": "New in Python 3.15 (PEP 728): TypedDict accepts closed= and extra_items=, exposed as __closed__ and __extra_items__."
+  },
+  "python/getdoc-own": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "c22143b586651d85cc637e5782afc0aa0586474cd2187ff7e987bc7a9d374e87",
+   "change": "New in Python 3.15: inspect.getdoc takes inherit_class_doc= and fallback_to_class_doc=."
+  },
+  "python/array-complex": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "57fa3892d9c25a9a53a418477db13a42ac3ff7d771c4009e4279d1768db26717",
+   "change": "New in Python 3.15: array.array supports the complex type codes 'Zf' and 'Zd' (and the half-float code 'e')."
+  },
+  "python/shelve-json": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "17addd3d4a0be01359c8b9ade8081beaeab2c61e3217edd0dbff56f78549e35e",
+   "change": "New in Python 3.15: shelve accepts custom serializer/deserializer functions instead of pickle."
+  },
+  "python/annotations-string": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "077bb039199d2726f8ffeeb6f33278b7203f0cbedee064f461f21adc71132fbb",
+   "change": "New in Python 3.14 (PEP 649/749): annotations are evaluated lazily, and annotationlib.get_annotations can return them as source strings."
+  },
+  "python/annotations-forwardref": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "b2828a99b06b4336c366debe5367c5e3e1b17f424e67d15f3bba1914ca0f2e9a",
+   "change": "New in Python 3.14 (PEP 649/749): annotations are evaluated lazily, and annotationlib.get_annotations with Format.FORWARDREF returns ForwardRef objects for undefined names."
+  },
+  "python/tstring-sql": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "7db9a7316cba82762d9324d9b4900a2573e3b4c4f979ecec3aaece863ec92e33",
+   "change": "New in Python 3.14 (PEP 750): template string literals t\"...\" that produce string.templatelib.Template objects."
+  },
+  "python/tstring-html": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "e8adcfa79dc6bc1498c292bd07bd16e1a737b1d092dffb8d4eeb4f12a6eb693e",
+   "change": "New in Python 3.14 (PEP 750): template string literals t\"...\" that produce string.templatelib.Template objects."
+  },
+  "python/tstring-log": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "c99ac4d381c33ddd126945d2ea45d86663c518c7cd19b6f2dee73a770ba304ea",
+   "change": "New in Python 3.14 (PEP 750): template string literals t\"...\" that produce string.templatelib.Template objects."
+  },
+  "python/zstd-pack": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "9d1927d953007b89d78a2be5e2b685bf4b319e5f0be7dac139abf6fcf99668fb",
+   "change": "New in Python 3.14 (PEP 784): the compression package and the compression.zstd module for Zstandard."
+  },
+  "python/uuid7-ids": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "354d3516754590bb1798bc17b1273fcc371ac1c00bc6242d9656daceb3246edb",
+   "change": "New in Python 3.14: uuid.uuid6, uuid.uuid7, uuid.uuid8 and the uuid.NIL / uuid.MAX constants."
+  },
+  "python/uuid8-custom": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "ef4b8d8e454ab4a3d21106d888b203b1aed9781fac405a1241ed5479e8837353",
+   "change": "New in Python 3.14: uuid.uuid6, uuid.uuid7, uuid.uuid8 and the uuid.NIL / uuid.MAX constants."
+  },
+  "python/path-copy-into": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "be23ad4f1e6c83b9259774b684a54ead33bbf6128fea35f51ceaa7e038cbf902",
+   "change": "New in Python 3.14: pathlib.Path.copy, copy_into, move and move_into."
+  },
+  "python/heapq-max": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "6bd445aa32c75f74abbd155e84d5eaa6938cfeba43b3bdb136db75cf25eabf71",
+   "change": "New in Python 3.14: heapq has public max-heap functions (heapify_max, heappush_max, heappop_max, heappushpop_max, heapreplace_max)."
+  },
+  "python/partial-placeholder": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "cfb8ab46a6bde4f5e52a2286cf64d3a5d99d28356819e72e0ea02b1c19966385",
+   "change": "New in Python 3.14: functools.Placeholder leaves positional slots open in functools.partial."
+  },
+  "python/from-number": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "35853a39d879002eba080243d5e87e183ce8cafaff543216b1724488539d4e62",
+   "change": "New in Python 3.14: float.from_number, complex.from_number, fractions.Fraction.from_number and decimal.Decimal.from_number."
+  },
+  "python/contextvar-token": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "9d5e0d9ff6fa26376d53deee8fb9088752cfa26b9cdd20f3b0978528c2e180c3",
+   "change": "New in Python 3.14: contextvars.Token objects are context managers that reset the variable on exit."
+  },
+  "python/map-buffersize": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "89b6b442e5e2521242aed2429b5cc404561c481a1902785047a040194117062f",
+   "change": "New in Python 3.14: concurrent.futures.Executor.map takes buffersize= to consume its input lazily."
+  },
+  "python/decimal-ieee": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "698ac611e4c6f6a93bd2e143bc46cdea840f6938bf3963e203b82ee870f30d60",
+   "change": "New in Python 3.14: decimal.IEEEContext and decimal.IEEE_CONTEXT_MAX_BITS."
+  },
+  "python/dataclass-field-doc": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "701990e14c8e330ce7a6379a35920362c345440b76d39721f601285820235729",
+   "change": "New in Python 3.14: dataclasses.field accepts doc= and Field objects have a doc attribute."
+  },
+  "python/copy-replace": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "01395f9ca01b173f0cf85827278ae82ef07014310ecaaab573ce7090cd1c7e80",
+   "change": "New in Python 3.13: copy.replace() and the __replace__ protocol."
+  },
+  "python/z85": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "c2584675b15a21a776c3cb0346895ad677440540ac85a994b901a9fae2b40d0d",
+   "change": "New in Python 3.13: base64.z85encode and base64.z85decode."
+  },
+  "python/queue-shutdown": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "2f318be0ce86deaa4eda477917250898ac045f0d5dff2220fed145f5f7a5d163",
+   "change": "New in Python 3.13: queue.Queue.shutdown() and the queue.ShutDown exception."
+  },
+  "python/deprecated-decorator": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "ffa3e6e53f67a079353140403c4b2d356cfc2d957c92508f48d30183d5127e70",
+   "change": "New in Python 3.13 (PEP 702): the warnings.deprecated decorator."
+  },
+  "python/math-fma": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "4cd70d7675ea7b7846d45a08a59e7906cb9ecc0752ab29b4967c2a528ba9c7e7",
+   "change": "New in Python 3.13: math.fma (fused multiply-add with a single rounding)."
+  },
+  "python/statistics-kde": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "f8eafb6971ed009e01ac0bda4ba1a37f1614a6e85c7d45620b288d48c0bbe8c1",
+   "change": "New in Python 3.13: statistics.kde and statistics.kde_random."
+  },
+  "python/full-match": {
+   "split": "heldout",
+   "lib": "python",
+   "sha256": "8c8e738c09e4eef197c3ff48c184a1d118598959f947fb251dd04c6dde6eb4bd",
+   "change": "New in Python 3.13: pathlib.PurePath.full_match with recursive ** wildcards."
+  },
+  "python/glob-translate": {
+   "split": "dev",
+   "lib": "python",
+   "sha256": "86bd7a73a22132b0f5aff5f0c8325c01e57b0d009bec805bdd0b85f3d37b6abc",
+   "change": "New in Python 3.13: glob.translate converts a glob pattern into a regular expression."
+  },
+  "pandas/cow-chained-setitem": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "a11dd1b4a721441bcf988645530d792eaf0a44850e24786f00ab3e06bf5f6f12",
+   "change": "Changed in pandas 3.0: Copy-on-Write is the only mode, so chained assignment such as df[col][mask] = v no longer modifies df."
+  },
+  "pandas/cow-inplace-fillna-columns": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "d5db9935eab88e16cbbd1cbd18b6076593e0872b0cdad44e0346a29eb41b70ea",
+   "change": "Changed in pandas 3.0: under Copy-on-Write, df[col].fillna(v, inplace=True) acts on a temporary copy and leaves df unchanged."
+  },
+  "pandas/cow-update-column": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "e524f85d68b717ec933f1d6e058d4ff3003555973a830737d77431ae4c8cb7e3",
+   "change": "Changed in pandas 3.0: df[col].update(other) no longer modifies df under Copy-on-Write; update the DataFrame itself."
+  },
+  "pandas/cow-readonly-numpy": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "4b9b929a575926199878bc1d4febd687b8e8256e58b2c8ed23e7d3000dd552f0",
+   "change": "Changed in pandas 3.0: under Copy-on-Write the NumPy array returned by .values / .to_numpy() without a copy is read-only."
+  },
+  "pandas/str-dtype-select-columns": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "ea0aebcdac4330e34acbe7e3244b586e2757aa3e99f07d3c4b16f2fb21b71e0b",
+   "change": "Changed in pandas 3.0: text columns get the dedicated str dtype instead of object, so object-based dtype tests no longer find them."
+  },
+  "pandas/str-dtype-missing-is-nan": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "3103434d2515422942175285c7b648061704bc5af6cce80ee95746c08dc49e8f",
+   "change": "Changed in pandas 3.0: text defaults to the str dtype, whose missing value is always NaN, so None no longer survives in text Series."
+  },
+  "pandas/str-replace-dict": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "56607c09d05cc7af0699d61a8ff45249cd7220fc6dff95b0c4043b8296e82891",
+   "change": "New in pandas 3.0: Series.str.replace accepts a dict of pattern -> replacement pairs."
+  },
+  "pandas/str-isascii": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "dd5000216eb630f5d026c1d78bf47c0012f2c6c22c4aa06aed0b160c9aba5ff0",
+   "change": "New in pandas 3.0: Series.str.isascii() tests whether each string is pure ASCII."
+  },
+  "pandas/concat-union-categories": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "c48092cffba0ddcece7e1cbaa397448293e93b0e7af63dedd32f4306a5ede743",
+   "change": "New in pandas 3.1: pd.concat(..., union_categories=True) unions differing categories so the result stays categorical."
+  },
+  "pandas/col-expression-filter": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "f258bb90c05843d0f1d08b1c91d6819ec625058af178509cebdd8b6a0a048fa6",
+   "change": "New in pandas 3.0: pd.col() builds composable column expressions accepted by loc, getitem and assign."
+  },
+  "pandas/col-expression-assign": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "efa68eb84370099a6e7f68cde1b85a589a28ea8732ce12eeb31fb757089385f7",
+   "change": "New in pandas 3.0: pd.col() expressions can be passed to DataFrame.assign and combined with operators and Series methods."
+  },
+  "pandas/frame-select": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "0499f5f58c397d92a4754ef1f64bd46ba7be9469ed2e50ef2eb9bb2518c4ff41",
+   "change": "New in pandas 3.1: DataFrame.select returns only the named columns, including computed ones that may refer to earlier computed columns."
+  },
+  "pandas/filter-cond-na": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "0b53a92de54def26731ca53200fa08b58ae262da2061322f8bd0d8b9131c401a",
+   "change": "New in pandas 3.1: DataFrame.filter/Series.filter accept cond= (mask, callable or pd.col expression) and na= for missing mask values."
+  },
+  "pandas/merge-left-anti": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "e8df64dd5eadef4cf59dd6cfe08f6d4f723d1747b7f77579411e93475cf590ae",
+   "change": "New in pandas 3.0: merge/join accept how='left_anti' and how='right_anti'."
+  },
+  "pandas/merge-right-anti-multikey": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "a684554fd68c8d31d2079ecff33dd848f3b0669ce9abc7b58f9a1ce8f756a506",
+   "change": "New in pandas 3.0: merge/join accept how='right_anti' (and 'left_anti'), also with multi-column keys."
+  },
+  "pandas/rolling-first-last-time-window": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "13b7888a0da492de5d57116c777d0af9eb74dc10a167ffb019f9e90b94c946e6",
+   "change": "New in pandas 3.0: Rolling.first() and Rolling.last() (also for Expanding) give the first/last value in each window."
+  },
+  "pandas/rolling-nunique": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "b4e1873016eb34d50e6c5dbe848c33161df2c4b9f4f142b836d54f78757a487c",
+   "change": "New in pandas 3.0: Rolling.nunique() and Expanding.nunique() count distinct values per window."
+  },
+  "pandas/groupby-observed-default": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "c603d1878c46f06379c630c6f63711157c0b721d4e9b0bbe8345c208b5fc811e",
+   "change": "Changed in pandas 3.0: groupby uses observed=True by default, so unused categories no longer appear unless observed=False is passed."
+  },
+  "pandas/groupby-skipna": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "95649be0a53347d2a16ffa07818121012c2f3478cc5cb392bd506e268c2f3aff",
+   "change": "New in pandas 3.0: groupby reductions such as sum and mean accept skipna=False."
+  },
+  "pandas/groupby-apply-group-name": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "63cd9b1d98c073e90d66dcbecdf68e940f5ab8523bd27910b4dfb4716a29fc96",
+   "change": "Changed in pandas 3.0: DataFrameGroupBy.apply no longer passes the grouping columns to func (include_groups=True removed)."
+  },
+  "pandas/value-counts-first-appearance": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "dc30c96fb2803e43970768b33b67fd7524e8877ca2a9716838ea2b21c76ad55c",
+   "change": "Changed in pandas 3.0: DataFrame.value_counts(sort=False) keeps first-appearance order instead of sorting by labels."
+  },
+  "pandas/groupby-transform-named": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "db81385ea2b5975d0c19539f19b0e677d7099701d4c0299c449f9d91975686f0",
+   "change": "New in pandas 3.1: DataFrameGroupBy.transform accepts lists, dicts and named pd.NamedFunc arguments."
+  },
+  "pandas/from-arrow-capsule": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "62c046c24daf256e5143e975408a520ef0275fb9774de76880691789d230e059",
+   "change": "New in pandas 3.0: DataFrame.from_arrow / Series.from_arrow import any object implementing the Arrow PyCapsule interface."
+  },
+  "pandas/datetime-default-us-epoch-ns": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "208f5b6ed745878cf772be50e84ee687724e6bced3af3c1283d7edfa2dc10c78",
+   "change": "Changed in pandas 3.0: parsed datetimes default to microsecond resolution, so astype('int64') no longer gives nanoseconds."
+  },
+  "pandas/select-dtypes-datetime-unit": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "11efc0faa7c31d71449c1cf43e458bb4552bac75e3fa1c3fbf1f7501502f72f6",
+   "change": "Changed in pandas 3.1: select_dtypes matches datetime64/timedelta64 resolutions exactly ('datetime64[ns]' no longer matches us columns; unitless matches all)."
+  },
+  "pandas/strftime-nanoseconds": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "0b5c41704d2b9322df68b7f809bee6b2e531f6ce68550721644db7561154c9dd",
+   "change": "New in pandas 3.1: the %N directive formats and parses nine-digit nanosecond fractions."
+  },
+  "pandas/holiday-exclude-dates": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "a1dfad1cdb25c57ee9c870342fcb8f38434f49ad0e64715e929f71af99328a91",
+   "change": "New in pandas 3.0: Holiday accepts exclude_dates to drop specific dates from a recurring holiday."
+  },
+  "pandas/resample-hour-minute-aliases": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "812ce255b95915e1a333a43df3d9764631b1eace0911dad45352ae6c614c042b",
+   "change": "Changed in pandas 3.0: the frequency aliases 'H' and 'T' (and 'S', 'L', 'U', 'N') were removed; use 'h', 'min', 's', 'ms', 'us', 'ns'."
+  },
+  "pandas/resample-period-end-aliases": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "a266585a126327569eec0000983250752884c0bef19c3a93daed6d28148bb737",
+   "change": "Changed in pandas 3.0: 'M', 'Q', 'Y' and 'A' are no longer accepted as offset aliases; use 'ME', 'QE', 'YE'."
+  },
+  "pandas/half-year-offsets": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "de2644492535a4f52ea044516fd48d752005ce543044a3b11bbb3308610160b2",
+   "change": "New in pandas 3.0: HalfYearBegin/HalfYearEnd (and business variants) offsets for half-year periods."
+  },
+  "pandas/day-offset-calendar-day": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "4bc61254f5239eb46e7bad7ddc2cda0324b1dde182420bf2e112a46d31b8e778",
+   "change": "Changed in pandas 3.0: pd.offsets.Day is a calendar day that keeps wall-clock time across DST, not a fixed 24 hours."
+  },
+  "pandas/zoneinfo-key": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "8d2bd3dd9f7913237a3f5ab866e0ea98c63bbdbda80c5f3ae7c4c44d0d5300e3",
+   "change": "Changed in pandas 3.0: time zones are zoneinfo.ZoneInfo objects (key attribute) instead of pytz objects (zone attribute)."
+  },
+  "pandas/tz-localize-ambiguous-valueerror": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "c1564204434db42f5d9175d3a64606400a9c6439296ef45b9de2df0d9322d27b",
+   "change": "Changed in pandas 3.0: pytz is no longer used; ambiguous or nonexistent local times raise ValueError instead of pytz exceptions."
+  },
+  "pandas/stack-keeps-missing": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "f6d6a1375683d41a5ae095bd4ba0fafd24de83fe3632152f94a4727266bf6046",
+   "change": "Changed in pandas 3.0: DataFrame.stack uses the new implementation by default; it keeps NaN cells and rejects dropna=."
+  },
+  "pandas/dataframe-map-elementwise": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "2c6e51fd4aba3398779d4201f1158e0b2ecf5c10503c3ef622c9595a6112b294",
+   "change": "Removed in pandas 3.0: DataFrame.applymap; use DataFrame.map."
+  },
+  "pandas/ffill-limit-area": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "78c5d2df27a364ca10d5100c22733005a07b8464c528dd06c6b018b4295ee621",
+   "change": "Removed in pandas 3.0: the method= argument of fillna; use ffill/bfill, whose limit_area restricts filling to inner gaps."
+  },
+  "pandas/first-days-without-first": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "275387ef9d5481d061e62179c97e4930961af7279ae827534f50bad79f699fb2",
+   "change": "Removed in pandas 3.0: DataFrame.first and DataFrame.last (offset-based selection); use index comparisons or loc slicing."
+  },
+  "pandas/groupby-ffill-not-fillna": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "54035dd5bde5480d135dee9fa2f95f5810124395854e68681a79df303a1b8e18",
+   "change": "Removed in pandas 3.0: GroupBy.fillna; use groupby(...).ffill() / bfill()."
+  },
+  "pandas/read-csv-whitespace-sep": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "3e385f26fa14902c0b28b1ea25c7e6740892911e69c64e7841f670e8bca89a50",
+   "change": "Removed in pandas 3.0: read_csv(delim_whitespace=True); use sep=r'\\s+'."
+  },
+  "pandas/read-json-literal-string": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "944a1bf8ca3468d0b6938089283e29ceba64289119cdd10600d92d81ea0f00ae",
+   "change": "Removed in pandas 3.0: passing literal JSON (or HTML/XML/Excel bytes) to the readers; wrap it in io.StringIO / io.BytesIO."
+  },
+  "pandas/read-csv-date-format": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "c69ea68e14477fd36e0ed85c2701d1117e271838ca29f75e2668755c2e5e391d",
+   "change": "Removed in pandas 3.0: read_csv(date_parser=...); use date_format=."
+  },
+  "pandas/read-csv-combine-date-time": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "581e3da39e9304bbcc61f73f4f3b698b7037c001d6d63ae7700954b5c17f5b5d",
+   "change": "Removed in pandas 3.0: read_csv(parse_dates={...}) combining several columns into one; combine them after reading."
+  },
+  "pandas/replace-no-silent-downcast": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "19af8a942204ad55d8a69e106ded41c414870e03e8cd125742120c74bf2821ba",
+   "change": "Changed in pandas 3.0: replace/fillna/where no longer silently downcast object results (e.g. to bool); convert explicitly."
+  },
+  "pandas/setitem-no-upcast": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "21fb5e8b49b1e233395d2b05583fd3a24053a87dc158fc5c3dd1929648d795db",
+   "change": "Changed in pandas 3.0 (PDEP-6): setting values that need a wider dtype (e.g. floats into int64) raises TypeError instead of upcasting."
+  },
+  "pandas/to-numeric-errors-ignore-removed": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "16f3b97da1a071403737722b7e6e372e3408a9994e3dd5ab13b088ddff015595",
+   "change": "Removed in pandas 3.0: errors='ignore' in to_numeric/to_datetime/to_timedelta; catch the exception instead."
+  },
+  "pandas/periodindex-from-fields": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "376d415edae740cab066f434a52082211e0467dd265dbe060f3358e50263a3f9",
+   "change": "Removed in pandas 3.0: the year/quarter/month/... keywords of the PeriodIndex constructor; use PeriodIndex.from_fields."
+  },
+  "pandas/series-round-decimal": {
+   "split": "dev",
+   "lib": "pandas",
+   "sha256": "352a2d3dd7677e96f366dfe75067a38a2b2b8f33e2e96b73d8bc78f10181db03",
+   "change": "New in pandas 3.0: Series.round supports object dtype when the elements implement __round__ (e.g. Decimal)."
+  },
+  "pandas/easter-orthodox": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "b9072c1b705a514a90771dee2f7a580ad6ccba562a0c708d892c421413a28faf",
+   "change": "New in pandas 3.0: pd.offsets.Easter takes method= (Julian, Orthodox or Western calculation)."
+  },
+  "pandas/to-sql-delete-rows": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "b854ee9b15c420d223870ed15e8e67e9541505497f3b7288805cdc3348efbd66",
+   "change": "New in pandas 3.0: to_sql(if_exists='delete_rows') empties an existing table and inserts, keeping its definition."
+  },
+  "pandas/read-csv-category-keeps-text": {
+   "split": "heldout",
+   "lib": "pandas",
+   "sha256": "c998b1420ba7caa44751a79fbc2176ab0139e4519792f26d0bb470f396a62245",
+   "change": "Changed in pandas 3.1: read_csv(dtype='category') infers numeric/boolean categories, so leading zeros in codes are lost unless read as str first."
+  },
+  "django/composite-pk-model": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "b78a0e084389e23c66c2a365bf2805f615cf4a7cd0c51d64cf91c9a6931ff066",
+   "change": "New in Django 5.2: models can declare a multi-column primary key with models.CompositePrimaryKey."
+  },
+  "django/form-bound-field-class": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "4aba3f72cc698a556db772ecf933aee6246001b6583390f0f1d6dd268438e85b",
+   "change": "New in Django 5.2: Form.bound_field_class (also Field and renderer level) selects a custom BoundField without overriding get_bound_field()."
+  },
+  "django/reverse-query-fragment": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "0f20a4a93dd8779f6ac466af7e2c38dbe639293ec6df1718a3638382e1b33ef9",
+   "change": "New in Django 5.2: reverse() and reverse_lazy() accept query and fragment keyword arguments."
+  },
+  "django/simple-block-tag": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "7d5d1327b5157a03908ec0f9f37432f8cdee6a1d7dce910e6fda81f80b54f9be",
+   "change": "New in Django 5.2: Library.simple_block_tag() creates block tags that receive their rendered content."
+  },
+  "django/jsonarray-annotation": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "4fd7e9ec88bbb7c3f49dc76cb8413e9ce87f7062c36ce8b34db893a10bfb4214",
+   "change": "New in Django 5.2: the JSONArray database function builds a JSON array from fields or expressions."
+  },
+  "django/preferred-media-type": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "b0c51af666507e22b4a89514e0ffff4379e126ad3c6a60864ddd133f7d3b34ba",
+   "change": "New in Django 5.2: HttpRequest.get_preferred_type() picks the client's preferred media type from a list."
+  },
+  "django/async-user-perms": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "a0b0c68a884ddea641075432682277e96701432181da4a07b743c74492a42fbc",
+   "change": "New in Django 5.2: async auth methods such as UserManager.acreate_user() and User.ahas_perm()."
+  },
+  "django/format-html-join-mappings": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "d9c75950700453eac76bbfee70d67f6b2406ad26febf61275110acfe108670ad",
+   "change": "New in Django 5.2: format_html_join() accepts an iterable of mappings that fill named placeholders."
+  },
+  "django/partials-define-use": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "40027c44bcf3356e35181a5a449c11d0d428e9051019721e140e6380cd04874b",
+   "change": "New in Django 6.0: template partials with {% partialdef %} / {% partial %} and the template#partial name syntax."
+  },
+  "django/partial-load-by-name": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "ff43666f0914988add7a5919e6a46342ca23247e59ea39464c46b503a1f8ae7d",
+   "change": "New in Django 6.0: a template partial can be loaded on its own as \"template_name#partial_name\"."
+  },
+  "django/partial-inline": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "4d604f05269b22dc822f981d8fa2a34bd471586db880863a31ef9989edbe7e0f",
+   "change": "New in Django 6.0: {% partialdef name inline %} defines a template partial and renders it in place."
+  },
+  "django/forloop-length": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "b20feec72e6d5b794248d1b4cd7e7fbd6366b2d293109d163eb8637c729364dc",
+   "change": "New in Django 6.0: forloop.length gives the number of items inside a {% for %} loop."
+  },
+  "django/querystring-merge": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "7824207b860ca4ad3af2127b684854c9c88808326592837d3f579220bede8d79",
+   "change": "Changed in Django 6.0: {% querystring %} accepts several mapping arguments and always starts with '?'."
+  },
+  "django/task-immediate": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "9dbbb1db4d13ea65a1ef008c37ca4d805630011f9d954eb2e5d9b3feda9be1db",
+   "change": "New in Django 6.0: the built-in Tasks framework (django.tasks: @task, enqueue(), TaskResult, TASKS setting)."
+  },
+  "django/task-using-dummy": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "d2fa7b1f778ebc07ce8d089ef010dce8d4621913e80fa3797a25d7dc1d42ce06",
+   "change": "New in Django 6.0: django.tasks Task.using() sets priority, queue_name, run_after or backend for one enqueue."
+  },
+  "django/task-context": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "a6ba79c2e2a51fc135e1f3513e5d959d4f5b379e9ec18ec465b76b04dcd8a7d4",
+   "change": "New in Django 6.0: tasks declared with @task(takes_context=True) receive a TaskContext (attempt, task_result)."
+  },
+  "django/csp-override": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "b66e78132da8428a32b536277ce7643c707a70e2e01fad742136300c2d2c2ba6",
+   "change": "New in Django 6.0: built-in CSP support (SECURE_CSP, ContentSecurityPolicyMiddleware, csp_override decorators)."
+  },
+  "django/stringagg-ordered": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "749aa71bd871a783d0f3c33fc3ab59bcfc8548f819c4f8726114019c6e6f5200",
+   "change": "New in Django 6.0: StringAgg is a general aggregate for all databases, and aggregates accept order_by."
+  },
+  "django/anyvalue": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "8d254d371e62080544a4f5b48896e9d8aa3d69fbaa869fa7aee6f1f079063171",
+   "change": "New in Django 6.0: the AnyValue aggregate returns an arbitrary value of a group (SQL ANY_VALUE)."
+  },
+  "django/model-notupdated": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "0cc71f404fe85fff1e1ef3dba17df412263481270c482f335b3a3305910488c1",
+   "change": "New in Django 6.0: a forced update that affects no rows raises Model.NotUpdated instead of a generic DatabaseError."
+  },
+  "django/json-negative-index": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "4ca355f364f671dc2a39f9fd1916fabf626fd3b267cee58f8ea75dfe78fa11b5",
+   "change": "New in Django 6.0: JSONField supports negative array indexing (e.g. data__items__-1) on SQLite."
+  },
+  "django/async-paginator": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "94ec6bdf89df8fbb468d8277c05fd4e0ee9092ecedb05ccecdf2dc8b00a5bf10",
+   "change": "New in Django 6.0: AsyncPaginator and AsyncPage provide async pagination."
+  },
+  "django/email-mimepart": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "24daa3e4c1cd744e27987a628aadaca84e84fe49fe40caa9ff5de4f36d150c67",
+   "change": "New in Django 6.0: EmailMessage.attach() accepts a modern email.message.MIMEPart and message() returns email.message.EmailMessage; legacy MIME objects are deprecated."
+  },
+  "django/fetch-peers-deferred": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "fbd9ad6518f9ae8b8572e9f3e42e70e1bdf4ec409a34990cbe344ef5debf6daf",
+   "change": "New in Django 6.1: QuerySet.fetch_mode() with FETCH_ONE, FETCH_PEERS and FETCH_RAISE controls on-demand field loading."
+  },
+  "django/fetch-raise": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "df46b143f87b42e407504a1a8e5edf96c647844c0088ccadb646040283268162",
+   "change": "New in Django 6.1: QuerySet.fetch_mode(models.FETCH_RAISE) makes unloaded field access raise FieldFetchBlocked."
+  },
+  "django/db-cascade": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "c34ce111fd2a2fde030adfb2c9e35c5b30ca4758759546b950d262a5979d3607",
+   "change": "New in Django 6.1: ForeignKey.on_delete accepts database-level options DB_CASCADE, DB_SET_NULL, DB_SET_DEFAULT."
+  },
+  "django/db-set-null": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "28f65f783b018ef03a9b562abe3c8e1f49b26f7333a40d9d58fbde8f9a911235",
+   "change": "New in Django 6.1: on_delete=models.DB_SET_NULL makes the database set the foreign key to NULL (ON DELETE SET NULL)."
+  },
+  "django/mailers-using": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "954f589040a95d58c423ded63ce4ce30e278d7a446ef5fd1cf38599e1d5e88a3",
+   "change": "New in Django 6.1: the MAILERS setting defines several email backends by alias, chosen with using=."
+  },
+  "django/mailers-instance": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "9e5367b4778d92c7a7096525faef5fb929b9d4567fbe0275dd4408dfb5d6afd6",
+   "change": "New in Django 6.1: django.core.mail.mailers[alias] returns a backend instance for a MAILERS alias (get_connection() is deprecated)."
+  },
+  "django/jsonnull": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "c6b933805ef8a872c17798581d6eb03b448012dd6ebba453b6e997dcecbd3398",
+   "change": "New in Django 6.1: the JSONNull expression represents JSON null for saving and querying; using None for it in top-level queries is deprecated."
+  },
+  "django/totally-ordered": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "6df66dfb519124a0190c5113c92275886e8c7a4ccd7d56a4209cc39f7e01acd2",
+   "change": "New in Django 6.1: QuerySet.totally_ordered tells whether a queryset's ordering is deterministic."
+  },
+  "django/bit-aggregates": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "e52ba88066b7ede115e4017c479e7e2da38bcee548ed3cdde21dbdb2d41ac420",
+   "change": "New in Django 6.1: BitAnd, BitOr and BitXor are general aggregates in django.db.models (previously PostgreSQL only)."
+  },
+  "django/redirect-max-length": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "a0c020a0b81711fb31467c638fabb4ae33b4b1594adad684d45ffe9c851db3c7",
+   "change": "New in Django 6.1: HttpResponseRedirect and redirect() accept max_length to override the redirect URL length limit."
+  },
+  "django/redirectview-preserve": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "770f93d710f1fe16ce1f0f9de5b02a73820196c012f2f1a4db1aad66642899f5",
+   "change": "New in Django 6.1: RedirectView.preserve_request makes the view use 307/308 so the method and body are kept."
+  },
+  "django/parse-duration-weeks": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "cc8a9df7cec56340405e189c580e5a0e878587054c5074e372ec2b7d2abff0cc",
+   "change": "New in Django 6.1: parse_duration() accepts ISO 8601 durations in weeks (PnW)."
+  },
+  "django/csp-nonce-media": {
+   "split": "heldout",
+   "lib": "django",
+   "sha256": "a64e66f8885e4bc0350b8ffc45a3aec4486b36b23d1a7a8bc1204d340dab6a46",
+   "change": "New in Django 6.1: the {% csp_nonce_attr %} tag renders a CSP nonce attribute, or a Media object's assets with the nonce applied."
+  },
+  "django/form-media-stylesheet": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "ce89451152b3a0657659e459512f3d763574c5103bb6b7a0cf0c7c22c581f433",
+   "change": "New in Django 6.1: forms.Stylesheet media asset objects (like 5.2's forms.Script) carry custom HTML attributes."
+  },
+  "django/savepoint-create": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "1f95fe6488cbeb36c465ed33a1df0d1304a32d06f30a6db423ba4c0329dcefc4",
+   "change": "Deprecated in Django 6.1: transaction.savepoint() in favour of the new transaction.savepoint_create()."
+  },
+  "django/uuid7-db-default": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "855db0dc61f1fa5849813839ea4d50fa2227c3c5957fe5dbd853db32b23a2177",
+   "change": "New in Django 6.1: the UUID4 and UUID7 database functions (usable e.g. as db_default)."
+  },
+  "django/stringagg-distinct": {
+   "split": "dev",
+   "lib": "django",
+   "sha256": "366e2c54a23f3caacd06f956eb95108312a6f9922701e0f0317cfdd9178f72c7",
+   "change": "New in Django 6.1: StringAgg supports distinct=True on SQLite (with the default comma delimiter)."
+  }
+ }
+}

@@ -1,0 +1,4 @@
+budget 4500 k 4: items 196, lib detected 188, non-empty 194, mean chars 3816
+API-name recall (proxy): mean 0.304, all names 29, none 94 of 196
+own note in pool: rank 1 166, top 3 183, not retrievable 8 of 196
+by domain: {'3d': 0.32, 'data': 0.26, 'databases': 0.39, 'languages': 0.31, 'security': 0.25, 'web': 0.31}

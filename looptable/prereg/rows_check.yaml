@@ -1,0 +1,18 @@
+# Follow-up check after the Loopie round .
+# Written and pushed before the run. Exploratory: it does not change any result of prereg/loopie.yaml.
+question: >
+  Does the best table's held-out gain come from what its rows store (per n-gram), or from its dense part
+  (projections, norms, gate: the same for every table size)? One of two readings of H3's failure.
+table: table_2e18        # the best table of the round (named on dev passages)
+variants:
+  reset: "the trained head with every row put back to its initial value (init_rows, the training seed + 1)"
+  shuffled: "the trained head with the trained rows permuted (torch.randperm, seed 0): same values, wrong n-grams"
+evaluation: >
+  the 1,000 held-out passages, batch 8, fixed order, as in prereg/loopie.yaml; gain against the base's saved
+  held-out NLL (runs/loopie_final/base/eval.json), paired bootstrap as there (2,000 resamples, seed 0)
+measure: "share = held-out mean gain of the variant / held-out mean gain of the trained table (+7.94 %)"
+reading:
+  rows: "share of 'reset' <= 0.2: the rows carry most of the gain (supports 'too few tokens for the larger tables')"
+  dense: "share of 'reset' >= 0.5: the dense part carries most of the gain (supports 'the gain is not in the rows')"
+  both: "otherwise"
+  shuffled: "reported beside it without a threshold (a negative share means wrong rows hurt)"

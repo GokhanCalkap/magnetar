@@ -1,0 +1,17 @@
+# Follow-up dev check after the round, 2026-11-26. Written and pushed before the run.
+# Exploratory: it does not change any result of prereg/loopie.yaml.
+question: >
+  How much of the table's gain is kept when it is injected late in the model (after layer 16 of 18) instead of
+  early (after layer 2)? A late table could be trained on a target model's saved hidden states with only the last
+  layers in memory, so this decides whether that cheaper design is worth trying on the larger target model.
+run: {name: t_L16, arm: table, rows_log2: 18, layer: 16, site: layer, gate_bias: -4, lr: 1.0e-3, seed: 0}
+setup: >
+  exactly the dev runs of S3 (scripts/loopie/dev_grid.py, stage dev_late): the first 1,048,576 tokens of the
+  training stream, batch 4 x 1,024, then the 400 dev passages at batch 8; gain against the base of stage dev_a,
+  paired bootstrap as in scripts/loopie/analyze_dev.py
+compare_to: "dev_a/t_lr1e-3 (layer 2): mean gain +5.58 % [+5.17, +6.01] (also shown: layer 4 +5.54 %, layer 8 +4.12 %)"
+measure: "share = mean dev gain of t_L16 / +5.58 %"
+reading:
+  late_works: "share >= 0.7: a late table keeps most of the gain; the late design is worth trying on the target model"
+  late_weak: "share <= 0.4: a late table loses most of the gain; keep the early injection (needs a rented GPU)"
+  between: "otherwise"

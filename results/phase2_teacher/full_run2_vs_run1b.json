@@ -1,0 +1,16 @@
+{
+ "speed_ub1024": {
+  "texts": 41,
+  "positions": 16345,
+  "bit_equal_rows": 1.0,
+  "max_abs_dlp": 0.0,
+  "mean_abs_dlp": 0.0
+ },
+ "probe_fa_on": {
+  "texts": 3,
+  "positions": 900,
+  "bit_equal_rows": 0.0,
+  "max_abs_dlp": 1.1438980102539062,
+  "mean_abs_dlp": 0.029114123433828354
+ }
+}

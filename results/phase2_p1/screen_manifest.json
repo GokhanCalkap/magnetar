@@ -1,0 +1,1375 @@
+{
+ "salt": "kgap-split-2026-11-29:",
+ "files": {
+  "data/kgap/screen/languages.jsonl": {
+   "sha256": "610d5615134c060aa8b4f9f4112135311c001b23d79bb58de98e50a3a948d1df",
+   "n": 32,
+   "n_dev": 0
+  },
+  "data/kgap/screen/3d.jsonl": {
+   "sha256": "b1368872dfe8239ad5b7cc98cbb352391a4778dcee8411e04e6af978d7ae2cd6",
+   "n": 33,
+   "n_dev": 0
+  },
+  "data/kgap/screen/web.jsonl": {
+   "sha256": "d2a975151b2a7917e6ba00f18ef7f16a79585e4cfbd796171a1cd84f9e75bb5a",
+   "n": 32,
+   "n_dev": 0
+  },
+  "data/kgap/screen/databases.jsonl": {
+   "sha256": "e055594820455c63666851e2a40d422f1ac488470778c5c05d5330d6fb4d4e9a",
+   "n": 32,
+   "n_dev": 0
+  },
+  "data/kgap/screen/security.jsonl": {
+   "sha256": "7f05f93f237d781b048a0a9c3c201ff9cdf15ef552b0c575e8f9ace9351c7321",
+   "n": 35,
+   "n_dev": 0
+  },
+  "data/kgap/screen/data.jsonl": {
+   "sha256": "55fefb977fbf5812636584099ca82228a09b6ba2cea3765e8d34fe616a3baa98",
+   "n": 32,
+   "n_dev": 0
+  }
+ },
+ "items": {
+  "languages/node-sqlite-udf": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "6526ffb41d91725f411ba2a6db98043f905915dc7fd2ca4f164cb82411b16fe9",
+   "change": "node:sqlite (Node.js 22.5+) gained database.function() and database.aggregate() in 2024-2025 and is available without a flag in Node.js 24; there is no npm dependency.",
+   "domain": "languages"
+  },
+  "languages/node-sqlite-tagstore": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "7ae5edc0ea7eddb9b40fa49a9de39cd4f31d8e5868e123097ea64df10fdc87d8",
+   "change": "database.createTagStore() (an LRU cache of prepared statements used through tagged templates) was added to node:sqlite in Node.js 24.9 / 25.0 (autumn 2025).",
+   "domain": "languages"
+  },
+  "languages/node-resource-mgmt": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "534428a32b325bf7929cf560cf5dda5459f276d86460ea4114ff574350403a9a",
+   "change": "Explicit resource management (using, DisposableStack, SuppressedError) is part of ES2026 and shipped in V8 13.4, so it is available in Node.js 24 without flags.",
+   "domain": "languages"
+  },
+  "languages/node-float16": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "3147c2b57af3f8e1d476177e1f199224ca354c60bc2aae01e654cc345efc5539",
+   "change": "Float16Array, Math.f16round and DataView getFloat16/setFloat16 are ES2025 additions available in Node.js 24 (V8 13.x); before, binary16 had to be encoded by hand.",
+   "domain": "languages"
+  },
+  "languages/node-error-iserror": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "dd03672ca8b660dfac0f196efe13ac33d7c154f23cd323a23a05dd03f553b624",
+   "change": "Error.isError is an ES2026 addition (V8 13.4, Chrome 134), available in Node.js 24.",
+   "domain": "languages"
+  },
+  "languages/node-zstd": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "09a3cc51d16adff06359e2a0553503c3515387b8ca62754ec73a471738cf2801",
+   "change": "Zstandard support in node:zlib (zstdCompress*, zstdDecompress*, ZSTD_* constants) was added in Node.js 23.8 and 22.15 (2025).",
+   "domain": "languages"
+  },
+  "languages/node-urlpattern": {
+   "split": "screen",
+   "lib": "node",
+   "sha256": "51eac6c8d667fe69f164b1dbe7d60c69071616b5c875188d06274552a784f0b9",
+   "change": "URLPattern became a global in Node.js 24 (it was only in browsers and Deno before; Node.js users relied on the urlpattern-polyfill package).",
+   "domain": "languages"
+  },
+  "languages/typescript-erasable-syntax": {
+   "split": "screen",
+   "lib": "typescript",
+   "sha256": "a667ed4ad9d192fdad1a149095ca57b373177fcd8de8607b6f1be2c6a7776e0c",
+   "change": "TypeScript 5.8 added --erasableSyntaxOnly (kept in TypeScript 7) to match Node.js type stripping, which is on by default since Node.js 23.6/22.18 and rejects enums, namespaces and parameter properties.",
+   "domain": "languages"
+  },
+  "languages/typescript-json-import-attributes": {
+   "split": "screen",
+   "lib": "typescript",
+   "sha256": "a8ecd1a5f6768970e448cd7b2b601dca5c2ad9c3b5257b885b245eed453f2f59",
+   "change": "Import attributes (with) replaced import assertions (assert); Node.js 22+ rejects assert, and TypeScript 5.8+/7 reports TS2880 for it, while JSON imports under nodenext require with { type: \"json\" }.",
+   "domain": "languages"
+  },
+  "languages/typescript-type-imports": {
+   "split": "screen",
+   "lib": "typescript",
+   "sha256": "652d90e615dc6b29087912ce8ce0c6ce61e7d74dd18b0a301af36ef35925fa95",
+   "change": "Node.js type stripping (default since 23.6/22.18) needs explicit .ts extensions and type-only imports; TypeScript checks this with --verbatimModuleSyntax and --allowImportingTsExtensions / --rewriteRelativeImportExtensions (5.7).",
+   "domain": "languages"
+  },
+  "languages/rust-async-closure-retry": {
+   "split": "screen",
+   "lib": "rust",
+   "sha256": "043a9b063aaf02235d8a8bea21fa7e8e0f5f6c214180ec65ae470a6a212705a3",
+   "change": "Rust 1.85 (February 2025) stabilized async closures and the AsyncFn/AsyncFnMut/AsyncFnOnce traits.",
+   "domain": "languages"
+  },
+  "languages/rust-vec-extract-if": {
+   "split": "screen",
+   "lib": "rust",
+   "sha256": "5642a6302213fd7fbd2613fe769da541517bb84977a02831fce76b29e5245df1",
+   "change": "Rust 1.87 stabilized Vec::extract_if with a mandatory range argument (the unstable predecessor was drain_filter, closure only).",
+   "domain": "languages"
+  },
+  "languages/rust-hashmap-disjoint-mut": {
+   "split": "screen",
+   "lib": "rust",
+   "sha256": "364c6113fcc1ab3cb288709ad1df6afbd9546481c06bde1063d6adf21b8e8523",
+   "change": "Rust 1.86 stabilized get_disjoint_mut on slices and HashMap (renamed from the unstable get_many_mut, with a different return type).",
+   "domain": "languages"
+  },
+  "languages/rust-lazylock-get": {
+   "split": "screen",
+   "lib": "rust",
+   "sha256": "814083e86a1ff06dcf1fe72ea423910f4c343ce70dda7fddf0fda0a826d05f5d",
+   "change": "Rust 1.94 (March 2026) stabilized LazyLock::get/get_mut/force_mut and the LazyCell equivalents.",
+   "domain": "languages"
+  },
+  "languages/rust-peekable-next-if-map": {
+   "split": "screen",
+   "lib": "rust",
+   "sha256": "030802a84d4ad5a490f9c2702196e80e97fb8d2381b64d7183e6e3e3782de453",
+   "change": "Rust 1.94 (March 2026) stabilized Peekable::next_if_map (Result-returning closure) and next_if_map_mut.",
+   "domain": "languages"
+  },
+  "languages/rust-array-windows": {
+   "split": "screen",
+   "lib": "rust",
+   "sha256": "e218536cc0632de80a5255f3bc827a45397092cc791848ce504709101281ef99",
+   "change": "Rust 1.94 (March 2026) stabilized slice::array_windows and slice::element_offset.",
+   "domain": "languages"
+  },
+  "languages/go-generic-methods": {
+   "split": "screen",
+   "lib": "go",
+   "sha256": "d4da7ef903cde06c048b2aeda3a40ea5d11e22cbf0b1d216f26fef23c3ce0ac4",
+   "change": "Go 1.27 (August 2026) allows methods to declare their own type parameters; before, only package-level functions could.",
+   "domain": "languages"
+  },
+  "languages/go-json-v2": {
+   "split": "screen",
+   "lib": "go",
+   "sha256": "e48d20db5fac9f2a4dc06cd9b97f58e8f26964695dbe70f04381d0f126f3093d",
+   "change": "Go 1.27 (August 2026) added encoding/json/v2 and encoding/json/jsontext to the standard library, with stricter defaults (duplicate names rejected, nil slices as [], unsorted maps unless Deterministic).",
+   "domain": "languages"
+  },
+  "languages/go-uuid": {
+   "split": "screen",
+   "lib": "go",
+   "sha256": "c3463a3d39a89389a2ca1a91a97ff75c0d7c6be15a3dd1e9045ffd84526bf4c4",
+   "change": "Go 1.27 (August 2026) added the uuid package (New, NewV4, NewV7, Parse, Compare) to the standard library.",
+   "domain": "languages"
+  },
+  "languages/go-iter-seq": {
+   "split": "screen",
+   "lib": "go",
+   "sha256": "c92b9023c5b342c084080cbf8b76989752ff882bccc3758cfd866c729f364912",
+   "change": "Go 1.23 added range-over-func iterators and package iter; Go 1.24 added strings.Lines, SplitSeq and FieldsSeq.",
+   "domain": "languages"
+  },
+  "languages/go-big-int-divide": {
+   "split": "screen",
+   "lib": "go",
+   "sha256": "116f5ece5ec616757506727f338ba90276b426e2a5dc3b68cc35eb7baa20d955",
+   "change": "Go 1.27 (August 2026) added (*big.Int).Divide with rounding modes Trunc, Floor, Round and Ceil.",
+   "domain": "languages"
+  },
+  "languages/cpp-expected-monadic": {
+   "split": "screen",
+   "lib": "cpp",
+   "sha256": "4704c74a2330fb58b6759d1fa1bb2394608e4dcbc26a22191d297716cf9b20ee",
+   "change": "C++23 added std::expected with monadic operations (and_then, transform, or_else, transform_error); GCC 12/13 implement it.",
+   "domain": "languages"
+  },
+  "languages/cpp-format-ranges": {
+   "split": "screen",
+   "lib": "cpp",
+   "sha256": "f0af260fc0f547e056cd33f796b201067bb78136c42b63203fd22c2bb9137b71",
+   "change": "C++23 added formatting of ranges, pairs and tuples to std::format and the std::print/std::println functions; libstdc++ completed range formatting in GCC 15.",
+   "domain": "languages"
+  },
+  "languages/cpp-mdspan": {
+   "split": "screen",
+   "lib": "cpp",
+   "sha256": "91113528571b8435dabf0578a04f4da7afaaca2e83eb71b4cd2f211bcedac44a",
+   "change": "C++23 added std::mdspan and the multidimensional subscript operator; libstdc++ ships <mdspan> since GCC 15.",
+   "domain": "languages"
+  },
+  "languages/cpp-flat-map": {
+   "split": "screen",
+   "lib": "cpp",
+   "sha256": "bd4120a555e4eed93062856e7a844a10e589acb546bc9de97f98ff63c0c35bc4",
+   "change": "C++23 added the flat container adaptors (flat_map, flat_set, ...); libstdc++ implements them since GCC 15.",
+   "domain": "languages"
+  },
+  "languages/cpp-generator": {
+   "split": "screen",
+   "lib": "cpp",
+   "sha256": "202dbda0b1e22b7c58cb015c46a9031f2e3e7167f980c6506ee2c29fd5d5250f",
+   "change": "C++23 added std::generator and std::ranges::elements_of (P2502); libstdc++ implements them since GCC 14.",
+   "domain": "languages"
+  },
+  "languages/bash-funsub": {
+   "split": "screen",
+   "lib": "bash",
+   "sha256": "bc7f51e8cac87c5643e41a4c62a107245b2f122cc17351e3611f709e7eddabb7",
+   "change": "Bash 5.3 (July 2025) added ${ command; } and ${| command; }, command substitutions that run in the current shell without a subshell.",
+   "domain": "languages"
+  },
+  "languages/bash-globsort": {
+   "split": "screen",
+   "lib": "bash",
+   "sha256": "401cf3850cd20ec4d961c403fac016c4f30976c2860815f605ef7fd5899871c9",
+   "change": "Bash 5.3 (July 2025) added the GLOBSORT variable to sort glob results by name, size, mtime, atime, ctime, blocks, numeric or not at all.",
+   "domain": "languages"
+  },
+  "languages/bash-fltexpr": {
+   "split": "screen",
+   "lib": "bash",
+   "sha256": "3bab9ee5ac07fd836110f79c31b34cccb6a9eb28ad6f7dc482bfbac7f7bed9f8",
+   "change": "Bash 5.3 (July 2025) added the fltexpr loadable builtin for floating-point arithmetic.",
+   "domain": "languages"
+  },
+  "languages/powershell-test-json-options": {
+   "split": "screen",
+   "lib": "powershell",
+   "sha256": "6998b810baadb107c5576ec4a0d05ed16193e4009a89f286af0c9e6b658e432a",
+   "change": "PowerShell 7.5 added IgnoreComments and AllowTrailingCommas as values of Test-Json's -Options parameter.",
+   "domain": "languages"
+  },
+  "languages/powershell-guid-v7": {
+   "split": "screen",
+   "lib": "powershell",
+   "sha256": "4809fffa22f250ecb7615b9f00451a3d47f7e82a8d75ed6ee8f40a377846cbef",
+   "change": "PowerShell 7.7 changed New-Guid to generate RFC 9562 version 7 (time-ordered) UUIDs by default; .NET 9 added Guid.Version and Guid.CreateVersion7.",
+   "domain": "languages"
+  },
+  "languages/powershell-wildcard-toregex": {
+   "split": "screen",
+   "lib": "powershell",
+   "sha256": "1f0e10f105e35324a5144a38c424c6cd951f8f43322ff45468824c043e188bd6",
+   "change": "PowerShell 7.7 added the ToRegex() method to System.Management.Automation.WildcardPattern.",
+   "domain": "languages"
+  },
+  "3d/threejs-tsl-mix-uv": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "2407f4da02e0a3caad2e100f4ae7d34319759a260d67cb1fb8088363d05a9b7a",
+   "change": "WebGPURenderer and TSL node materials matured from r16x; since r171 they are imported from 'three/webgpu' and 'three/tsl' (older code used ShaderMaterial / GLSL or 'three/nodes').",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-uniform-displace": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "4a6660afb319c3c9e5617c31db9ba7516876cb96f3e92a7d6a3f423f760bfa37",
+   "change": "TSL uniforms and NodeMaterial.positionNode replace onBeforeCompile shader patching for WebGPURenderer (r16x+; import paths 'three/webgpu' and 'three/tsl' since r171).",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-fn-layout": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "f52dc4ae4643c6b0514fc34ad957fe76204ee0527de26a9a24267a03f8cec8d4",
+   "change": "TSL's Fn() (formerly tslFn, renamed in r168) and .setLayout() control whether a function is inlined or emitted as a named WGSL/GLSL function.",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-blend-screen": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "404db8c030819de106df5b5c3e666e829f22aff7dee9e9c2c9f9cfe1ec4bf6f0",
+   "change": "Changed in three.js r171: TSL burn(), dodge(), screen(), overlay() renamed to blendBurn(), blendDodge(), blendScreen(), blendOverlay().",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-range-fog": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "e9544ad429c4f2be2c4da83d8e032ceade7a8de4ff5c7eac3fc34f2961cb57be",
+   "change": "Changed in three.js r172: rangeFog() / densityFog() deprecated (later removed); use fog(color, rangeFogFactor(near, far)) or fog(color, densityFogFactor(density)).",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-texture-tiling": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "4b3b3144cd7de07ce84c894b32c7dbc3d66448efc9914905e14652a2c643b29e",
+   "change": "Changed in three.js r172: TextureNode.uv() renamed to TextureNode.sample().",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-select": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "b300702252aad006e7d55f4643bf63a1e4c7aebad49c8918a9fb7a8e0b5d70b9",
+   "change": "TSL's ternary was renamed from cond() to select() (r168); cond is no longer exported in r187.",
+   "domain": "3d"
+  },
+  "3d/threejs-tsl-loop": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "40571ade755708a4a7fc43eb8f4711bc3cdd8936f01a0c87980304130f129973",
+   "change": "TSL control flow uses Loop()/If() (capitalised; the old loop() helper was removed); mutable variables via .toVar().",
+   "domain": "3d"
+  },
+  "3d/threejs-color-display-p3": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "bb0fcceabf61e912cd11dd4d14ccd4cae0036a6f17b3aa7b8005770c065cccd8",
+   "change": "Display P3 moved from core to the ColorSpaces addon (r16x, registered with ColorManagement.define); r177 renamed ColorManagement.fromWorkingColorSpace/toWorkingColorSpace to workingToColorSpace/colorSpaceToWorking.",
+   "domain": "3d"
+  },
+  "3d/threejs-batchedmesh-instances": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "09d8305d3e0f6a3b7132146023109c45be8e4ebce8377282635b21a113114eb2",
+   "change": "Changed in three.js r166: BatchedMesh geometries need addInstance(geometryId) to be drawn; setMatrixAt etc. take instance ids (before r166 addGeometry returned an id used directly as the instance).",
+   "domain": "3d"
+  },
+  "3d/threejs-timer": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "72fdee36d09f421663d844e8bcfe4a359a0cf6873ee0ff86072ca4501dc4d506",
+   "change": "three.js r179 moved Timer from addons (three/addons/misc/Timer.js) into core; r183 deprecated Clock in favour of Timer.",
+   "domain": "3d"
+  },
+  "3d/threejs-iridescence-thickness": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "164a7f5892ef2410550a8824fdb4290f3a46987ab823894138646721e85039e3",
+   "change": "Changed in three.js r187: MeshPhysicalMaterial.iridescenceThicknessRange deprecated, replaced by iridescenceThicknessMinimum and iridescenceThicknessMaximum.",
+   "domain": "3d"
+  },
+  "3d/threejs-render-pipeline": {
+   "split": "screen",
+   "lib": "threejs",
+   "sha256": "cba4ef84892be8dd92e996cd5dac372c02489209b31c5e52860ac3915c781be9",
+   "change": "Changed in three.js r183: PostProcessing renamed to RenderPipeline (PostProcessing is a deprecated alias that warns).",
+   "domain": "3d"
+  },
+  "3d/gltf-materials-dispersion": {
+   "split": "screen",
+   "lib": "gltf",
+   "sha256": "ba32a17dfdfbf4a90c262bc8248a6935e1775e2d985a156b83e2770a5ebe18b3",
+   "change": "KHR_materials_dispersion (ratified 2024) is supported by glTF-Transform 4.x as KHRMaterialsDispersion; in 4.x NodeIO writes only extensions registered with io.registerExtensions (others are dropped with a warning).",
+   "domain": "3d"
+  },
+  "3d/gltf-diffuse-transmission": {
+   "split": "screen",
+   "lib": "gltf",
+   "sha256": "88bc133d83ef53481b4312dbd64e3110fdadcb40d5127c4a0f45e0c0af03be2b",
+   "change": "KHR_materials_diffuse_transmission was ratified in 2025 (successor of the KHR_materials_translucency draft); glTF-Transform 4.x implements it as KHRMaterialsDiffuseTransmission.",
+   "domain": "3d"
+  },
+  "3d/gltf-texture-transform": {
+   "split": "screen",
+   "lib": "gltf",
+   "sha256": "7b8b954c2b0f4f89b1a07b228c7a2a0428dd9268bc2b3062fd17c6afe6bf0cf9",
+   "change": "glTF-Transform v3+ names the class KHRTextureTransform (v2: TextureTransform); the transform belongs on the TextureInfo, not on the Texture.",
+   "domain": "3d"
+  },
+  "3d/gltf-node-visibility": {
+   "split": "screen",
+   "lib": "gltf",
+   "sha256": "7a512d62b1f7126237c5b42b50796ef784cf0c1c6cdff9a93f85d41fdee56cca",
+   "change": "KHR_node_visibility was ratified in 2025; glTF-Transform 4.x implements it as KHRNodeVisibility.",
+   "domain": "3d"
+  },
+  "3d/gltf-gpu-instancing": {
+   "split": "screen",
+   "lib": "gltf",
+   "sha256": "d48e31e87c8b8dbcb43d501c136e17733b5086ee350ac4053a9529d393a0fddc",
+   "change": "EXT_mesh_gpu_instancing support in glTF-Transform (EXTMeshGPUInstancing, InstancedMesh); stable but niche.",
+   "domain": "3d"
+  },
+  "3d/trimesh-pointcloud-normals": {
+   "split": "screen",
+   "lib": "trimesh",
+   "sha256": "f1b3c5a907fef0fa64ececffc742101e7f2ba4f506f212a6ec2c034a49ad44e0",
+   "change": "New in trimesh 5.1.1: PointCloud.estimate_normals(cluster_size=30).",
+   "domain": "3d"
+  },
+  "3d/trimesh-sample-seed": {
+   "split": "screen",
+   "lib": "trimesh",
+   "sha256": "139eefc6f10eaab9a3d8aef75f02df865c1da4c04fed55177abeb42f1e68b9df",
+   "change": "trimesh 4.x added the `seed` argument to the samplers and switched them to numpy Generators, so numpy.random.seed() no longer makes sampling reproducible.",
+   "domain": "3d"
+  },
+  "3d/trimesh-boolean-manifold": {
+   "split": "screen",
+   "lib": "trimesh",
+   "sha256": "12a35df97e465f34c55a80d5237de048bd81d63ef94b8fbc7fa8c73b8103aa7f",
+   "change": "trimesh 4.x+ boolean engines are 'manifold' (manifold3d, default) and 'blender'; the scad/cork engines were removed.",
+   "domain": "3d"
+  },
+  "3d/trimesh-slice-cap": {
+   "split": "screen",
+   "lib": "trimesh",
+   "sha256": "95ebb05905f5546e49f2372dfa6d94a9f293c78d0c287078ceb1fa20102ef66f",
+   "change": "Stable but niche: slice_plane keeps the side the normal points to; cap=True closes the cut.",
+   "domain": "3d"
+  },
+  "3d/open3d-raycast-signed-distance": {
+   "split": "screen",
+   "lib": "open3d",
+   "sha256": "f47878bbe2f5092a1f6f49545e373d40b2112c157c3c4af738dfe6cc2e79e1a8",
+   "change": "RaycastingScene works on tensor geometry (o3d.t); legacy meshes must be converted with from_legacy; signed distance and occupancy queries (0.16+).",
+   "domain": "3d"
+  },
+  "3d/open3d-cast-rays": {
+   "split": "screen",
+   "lib": "open3d",
+   "sha256": "e51c381914ccd3dae4d4815b85307c8e59c85f1d968fe9b30743eaf2beb77f94",
+   "change": "Open3D's tensor RaycastingScene (0.14+, extended through 0.20) replaces ad-hoc ray casting; rays are a single (..., 6) tensor.",
+   "domain": "3d"
+  },
+  "3d/open3d-pointcloud-metrics": {
+   "split": "screen",
+   "lib": "open3d",
+   "sha256": "6ab9f468833e5354267ea770c475018645fb86b007937d9d405de65c141099d7",
+   "change": "New in Open3D 0.19: compute_metrics (Chamfer, Hausdorff, F-score) for tensor PointCloud and TriangleMesh.",
+   "domain": "3d"
+  },
+  "3d/open3d-pointcloud-taubin": {
+   "split": "screen",
+   "lib": "open3d",
+   "sha256": "53346a3a217483b847eca0af468f6a913542418132899db1f6fd01e7a063d5f0",
+   "change": "New in Open3D 0.20: point-cloud smoothing (smooth_mls, smooth_laplacian, smooth_taubin, smooth_bilateral).",
+   "domain": "3d"
+  },
+  "3d/open3d-obb-minimal": {
+   "split": "screen",
+   "lib": "open3d",
+   "sha256": "ac6f81581c21712a3c0d043b6a81b0081101b0847e87e1f87cb2bd971aff8233",
+   "change": "Open3D 0.19/0.20: tensor OrientedBoundingBox.create_from_points gained the method argument with MINIMAL_JYLANKI (exact minimum-volume box).",
+   "domain": "3d"
+  },
+  "3d/open3d-isosurface": {
+   "split": "screen",
+   "lib": "open3d",
+   "sha256": "1ddf61e92ee65264625884d0dc4c367168d3de55575a873a79ea2337d1ff88a6",
+   "change": "New in Open3D 0.19: TriangleMesh.create_isosurfaces (Flying Edges); volume indexed [z, y, x].",
+   "domain": "3d"
+  },
+  "3d/blender-gn-repeat-zone-item": {
+   "split": "screen",
+   "lib": "blender-gn",
+   "sha256": "4bafe67f9636326b9c47f8b0899b1cfd429d7eada2dfce1f0fd9b1fe2de49092",
+   "change": "Repeat zones are new in Blender 4.0 (pair_with_output, repeat_items); not in models trained on 3.x.",
+   "domain": "3d"
+  },
+  "3d/blender-gn-transform-matrix": {
+   "split": "screen",
+   "lib": "blender-gn",
+   "sha256": "9188fd080508f74ebde941cafde286d8f879fa19dfc71abae13abcf483ad96dd",
+   "change": "Blender 4.2 added matrix sockets and Combine Transform; in Blender 5.x Transform Geometry's mode is a 'Mode' menu input socket (no longer a node property).",
+   "domain": "3d"
+  },
+  "3d/blender-gn-menu-switch": {
+   "split": "screen",
+   "lib": "blender-gn",
+   "sha256": "a9e868865cf87544876d9f0d9f655547eebbb73e62cb0316e72caf12d911fc07",
+   "change": "The Menu Switch node and menu sockets are new in Blender 4.1.",
+   "domain": "3d"
+  },
+  "3d/blender-gn-foreach-element-zone": {
+   "split": "screen",
+   "lib": "blender-gn",
+   "sha256": "87105fac75fee43abfbd9ca28c1ad69ab2030c066ccdc8c30bdf1a711ae2e96f",
+   "change": "The For Each Geometry Element zone is new in Blender 4.3.",
+   "domain": "3d"
+  },
+  "3d/blender-gn-sdf-grid-offset": {
+   "split": "screen",
+   "lib": "blender-gn",
+   "sha256": "fd93d3e4628823ec5ee7431555a23039a829103ede8198cb2da01d81cd4657ef",
+   "change": "Volume grid sockets and the SDF grid nodes (Mesh to SDF Grid, SDF Grid Offset, Grid to Mesh) are new in Blender 4.5/5.0.",
+   "domain": "3d"
+  },
+  "web/fastapi-sse-stream": {
+   "split": "screen",
+   "lib": "fastapi",
+   "sha256": "337589c14dd05188ca028f27012846e95856b10b6c938eb2ac83ba7a48425675",
+   "change": "New in FastAPI 0.135.0 (2026-03-01): built-in SSE with response_class=EventSourceResponse and ServerSentEvent (fastapi.sse); no sse-starlette needed.",
+   "domain": "web"
+  },
+  "web/fastapi-jsonl-stream": {
+   "split": "screen",
+   "lib": "fastapi",
+   "sha256": "c1d4572b5a195f10528873e50661c8ea5511d265e090b76834c4b26ee196f4fb",
+   "change": "New in FastAPI 0.134.0 (2026-02-27): yielding items from a path operation streams JSON Lines (application/jsonl) with an OpenAPI itemSchema.",
+   "domain": "web"
+  },
+  "web/fastapi-max-body-size": {
+   "split": "screen",
+   "lib": "fastapi",
+   "sha256": "60df50c278657126b11469d1b9bfdb1dfc48842f4e374b0dfc803872335717cb",
+   "change": "New in FastAPI 0.164.0 (2026-11-18): built-in max_body_size limits at app, router and path operation level, counted on received bytes.",
+   "domain": "web"
+  },
+  "web/fastapi-depends-max-concurrency": {
+   "split": "screen",
+   "lib": "fastapi",
+   "sha256": "b2e1bfa0cd7f0765d6ccf2c2f08ca7580084971fce27cf3187a2b06b64e2416b",
+   "change": "New in FastAPI 0.163.0 (2026-11-14): Depends(max_concurrency=N) limits concurrent calls of a dependency, shared per Depends object.",
+   "domain": "web"
+  },
+  "web/fastapi-query-param-models": {
+   "split": "screen",
+   "lib": "fastapi",
+   "sha256": "ee61bac6f351475a0f0ff3034e9f309f1a199f6d925934e371a62445c76d4dce",
+   "change": "Changed in FastAPI 0.157.0-0.159.0 (2026-10-21): several query/header/cookie/form models per operation and optional model groups (Model | None).",
+   "domain": "web"
+  },
+  "web/pydantic-exclude-if": {
+   "split": "screen",
+   "lib": "pydantic",
+   "sha256": "5af140bab45293eb7f65a39382f20abb918f90b7c144a914de8c836d942965de",
+   "change": "New in Pydantic 2.12: Field(exclude_if=...) drops a field from serialisation based on its value (computed fields since 2.13).",
+   "domain": "web"
+  },
+  "web/pydantic-missing-sentinel": {
+   "split": "screen",
+   "lib": "pydantic",
+   "sha256": "bca39f17271d45b379386454f3dfcc03dae31b681f7d2de604a7c9a8b2043e2f",
+   "change": "New in Pydantic 2.12 (experimental) and stable in 2.14 as `from pydantic import MISSING`: a 'not provided' sentinel omitted from dumps.",
+   "domain": "web"
+  },
+  "web/pydantic-polymorphic-serialization": {
+   "split": "screen",
+   "lib": "pydantic",
+   "sha256": "6826dbee071532387d2a8a04a413c28321ea73d60e1bebfd524a7e97bf8cef0a",
+   "change": "New in Pydantic 2.13: the polymorphic_serialization config option makes subclass instances dump with their own fields.",
+   "domain": "web"
+  },
+  "web/pydantic-alias-config": {
+   "split": "screen",
+   "lib": "pydantic",
+   "sha256": "67577d0954a67233e69e6380e0ac5fd95aac1fbd6be7e9f0c1548b0a6b7c0260",
+   "change": "New in Pydantic 2.11 (validate_by_name/validate_by_alias/serialize_by_alias) and 2.12 (ser_json_temporal, val_temporal_unit).",
+   "domain": "web"
+  },
+  "web/pydantic-v2-validators": {
+   "split": "screen",
+   "lib": "pydantic",
+   "sha256": "c9fd73d27735354d3ea01f99ccf114cbbee451af10ef9ebb46f01ee7e36e68f5",
+   "change": "Pydantic 2 replaced @validator/@root_validator/parse_raw_as with field_validator, model_validator, computed_field and TypeAdapter; v1 forms warn (errors here).",
+   "domain": "web"
+  },
+  "web/httpx-asgi-transport": {
+   "split": "screen",
+   "lib": "httpx",
+   "sha256": "9bdb4db5087b8b774f60891b3b291644550513e14efb2640057e066d0d040720",
+   "change": "Removed in httpx 0.28: the Client/AsyncClient app= argument; use transport=httpx.ASGITransport(app=...) (0.29 is the current release).",
+   "domain": "web"
+  },
+  "web/httpx-mock-transport-hooks": {
+   "split": "screen",
+   "lib": "httpx",
+   "sha256": "fedb48e2871e0ca00bfdb05ae6ed72ab856acecd2a3a8058209630047f493efa",
+   "change": "Stable but niche in httpx 0.28/0.29: MockTransport and event hooks replace the removed app= shortcut for tests.",
+   "domain": "web"
+  },
+  "web/httpx-httpx2-sse": {
+   "split": "screen",
+   "lib": "httpx",
+   "sha256": "2a8566a89ba57fbbf3426f9af14904828be1b7c55f8a52de71fba0980c459438",
+   "change": "New in httpx2 (fork of httpx by Pydantic, first released 2026-05): built-in Client.sse()/AsyncClient.sse(); httpx-sse's connect_sse is not needed.",
+   "domain": "web"
+  },
+  "web/playwright-clock": {
+   "split": "screen",
+   "lib": "playwright",
+   "sha256": "4e4bb6c14644c3e3f40b485325d7b3f0c15b5ec72efcb67ca7bf37f207822ad5",
+   "change": "Clock API added in Playwright 1.45 and refined since (pause_at, run_for, fast_forward); models often know only sinon-style fakes.",
+   "domain": "web"
+  },
+  "web/playwright-console-messages": {
+   "split": "screen",
+   "lib": "playwright",
+   "sha256": "f8cf163d5b0da5137fd21bb554c4e212a1c53d2f898ff09f14f4c1ba05ef349a",
+   "change": "New in Playwright 1.56: page.console_messages(), page.page_errors() and page.requests() return recent history without listeners.",
+   "domain": "web"
+  },
+  "web/playwright-aria-snapshot": {
+   "split": "screen",
+   "lib": "playwright",
+   "sha256": "e4505392d114d97a5a875703371aa6b1f5b35c332a7727ce40bff06b8089c0c9",
+   "change": "ARIA snapshots added in Playwright 1.49 and extended since; page.accessibility was removed in 1.57.",
+   "domain": "web"
+  },
+  "web/playwright-locator-within": {
+   "split": "screen",
+   "lib": "playwright",
+   "sha256": "8c2a2e80eb7e35a5c77fb30198e11af34c88f05b2cca947a88d31856abed5181",
+   "change": "New in Playwright 1.64 (2026): Locator.within() applies a locator, including nth/first, inside each matched parent.",
+   "domain": "web"
+  },
+  "web/mcp-py-structured-tool": {
+   "split": "screen",
+   "lib": "mcp-py",
+   "sha256": "2b186535a65561b32e6305d4e3588cac98f9c864718eea7df1d471a67e9eb5df",
+   "change": "Changed in mcp 2.0 (2026-07-28): FastMCP renamed to MCPServer (mcp.server.mcpserver), snake_case result fields, ToolError needed for visible error text.",
+   "domain": "web"
+  },
+  "web/mcp-py-resources-prompts": {
+   "split": "screen",
+   "lib": "mcp-py",
+   "sha256": "652e97b9ec875296f0d6369bed554b1a86d1550b750fb5e77aaaba57276da135",
+   "change": "Changed in mcp 2.0 (2026-07-28): MCPServer replaces FastMCP; missing resources must raise ResourceNotFoundError (-32602); template matching rules changed.",
+   "domain": "web"
+  },
+  "web/mcp-py-inprocess-client": {
+   "split": "screen",
+   "lib": "mcp-py",
+   "sha256": "37704391191c71ba3634aeaecf39c39e96215d4e31174c5e00ed01ae82d549e9",
+   "change": "New in mcp 2.0 (2026-07-28): mcp.Client connects to URLs, stdio or in-process servers; create_connected_server_and_client_session and camelCase fields are gone.",
+   "domain": "web"
+  },
+  "web/mcp-ts-register-tool": {
+   "split": "screen",
+   "lib": "mcp-ts",
+   "sha256": "3ffd5acf9124e68e3e6883885c67fdfb1b8042915ce2bf4a0a572607d542ae92",
+   "change": "New in MCP TypeScript SDK v2 (2026): split packages, registerTool with schema objects (z.object), .tool() removed, zod 3 unsupported.",
+   "domain": "web"
+  },
+  "web/mcp-ts-client": {
+   "split": "screen",
+   "lib": "mcp-ts",
+   "sha256": "28c592ecbffad60b58f16c1033a501120edf282c7a64a5703ce1b6d33aa62da3",
+   "change": "New in MCP TypeScript SDK v2 (2026): client lives in @modelcontextprotocol/client; callTool/request no longer take a result schema.",
+   "domain": "web"
+  },
+  "web/react-prerender-use": {
+   "split": "screen",
+   "lib": "react",
+   "sha256": "7a1afa8f0520a3b2d09cd10c95e2505f51e425d770e3e61ca95b7787c3a6cc3e",
+   "change": "New in React 19: use() for promises and the react-dom/static prerender APIs that wait for all data (renderToString shows fallbacks).",
+   "domain": "web"
+  },
+  "web/react-document-metadata": {
+   "split": "screen",
+   "lib": "react",
+   "sha256": "e2d6174c763ed2a23a3605a09aa64fd4e7ff8217f467a7c4b0efbf5fc8f93abb",
+   "change": "New in React 19: title, meta and link elements rendered in components are hoisted into <head> (react-helmet not needed).",
+   "domain": "web"
+  },
+  "web/react-use-action-state": {
+   "split": "screen",
+   "lib": "react",
+   "sha256": "0e97b3348001dc70dc2e67f743eeb8f394f765d90d6f45b494b82f1dff7d75df",
+   "change": "New in React 19: form actions and useActionState (state, dispatch, isPending), replacing react-dom's canary useFormState.",
+   "domain": "web"
+  },
+  "web/react-activity": {
+   "split": "screen",
+   "lib": "react",
+   "sha256": "3012388f578e2a299c61ad23aed0f8edd82e1d54f9dc725b0884081c4937abe8",
+   "change": "New in React 19.2 (October 2025): <Activity mode='visible'|'hidden'> keeps state and DOM of hidden UI and unmounts its effects.",
+   "domain": "web"
+  },
+  "web/git-history-reword": {
+   "split": "screen",
+   "lib": "git",
+   "sha256": "85756a43fb2bfad485ad0b6b1ebc4c00ebb7df4bebbbd4f00235d61cdf364393",
+   "change": "New in git 2.54 (2026): experimental `git history reword|split` rewrites commits and updates all containing branches without touching the working tree.",
+   "domain": "web"
+  },
+  "web/git-replay-bare": {
+   "split": "screen",
+   "lib": "git",
+   "sha256": "d14622d0b7ab2640020076fcb6e876e9fa933f7cadcc1f44b1e4558a9f8326bd",
+   "change": "git replay (experimental since 2.44) updates refs itself by default since git 2.54 (--ref-action); it works in bare repositories, unlike rebase.",
+   "domain": "web"
+  },
+  "web/git-rebase-update-refs": {
+   "split": "screen",
+   "lib": "git",
+   "sha256": "abdfb6055d30156404bff6622d2b5e0a64a2cb902c3eafdf0c2dd805e949be3d",
+   "change": "Stable but niche: git rebase --update-refs (2.38+) moves intermediate stacked branches; models usually rebase each branch separately.",
+   "domain": "web"
+  },
+  "web/gha-case-anchors": {
+   "split": "screen",
+   "lib": "gha",
+   "sha256": "f8051e96fb0808a342f5ebf3ab76c6c115ba546c5bc4e2cda0e8768e3a78481a",
+   "change": "New in GitHub Actions: YAML anchors in workflows (2025, no merge keys; actionlint 1.7.10) and the case() expression function (early 2026; actionlint 1.7.11).",
+   "domain": "web"
+  },
+  "web/gha-reusable-workflow": {
+   "split": "screen",
+   "lib": "gha",
+   "sha256": "534e7142bdb60ed4f584cadcddd8b11d023607e12a6c05d703a580bff31a114d",
+   "change": "Stable but niche: typed workflow_call inputs/secrets/outputs with job and step output plumbing; models often mix up outputs or use ::set-output.",
+   "domain": "web"
+  },
+  "web/gha-schedule-timezone": {
+   "split": "screen",
+   "lib": "gha",
+   "sha256": "242b814123fedafdbd1f376489947676e59f4feefeb4f035026592a10d7d5ad1",
+   "change": "New in GitHub Actions (early 2026; actionlint 1.7.12 of 2026-03-30): on.schedule timezone (IANA names) and environment.deployment: false.",
+   "domain": "web"
+  },
+  "databases/postgres-merge-returning-action": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "1464deefc2ff81ed11530139aaf5a231202c1c7c74729fed15fc8e3a328556f0",
+   "change": "New in PostgreSQL 17: MERGE supports RETURNING and the merge_action() function.",
+   "domain": "databases"
+  },
+  "databases/postgres-upsert-returning-old-new": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "5d9f1f290331ac7f970412e85b83f3ceac124f14dc2e1bac40ff28119c09712e",
+   "change": "New in PostgreSQL 18: RETURNING can reference old and new row values (old.col, new.col).",
+   "domain": "databases"
+  },
+  "databases/postgres-virtual-generated-column": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "5f6813cf3a76ab022598d09ba931a179aa911eb16f613e5f615dc0ca16ae21ed",
+   "change": "New in PostgreSQL 18: virtual generated columns (computed on read), now the default kind.",
+   "domain": "databases"
+  },
+  "databases/postgres-uuidv7-default": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "342e6284e2f4a533d783611333da8e83ba6136bb4ea07815316e65f3d0ad6d27",
+   "change": "New in PostgreSQL 18: the uuidv7() function generates time-ordered version 7 UUIDs (uuidv4() alias added).",
+   "domain": "databases"
+  },
+  "databases/postgres-temporal-primary-key": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "6c1677f2a17641dfee66e1e85c3d1fc1edeefec171157ec42f70aa72a935e71b",
+   "change": "New in PostgreSQL 18: temporal PRIMARY KEY / UNIQUE constraints with WITHOUT OVERLAPS (and PERIOD foreign keys).",
+   "domain": "databases"
+  },
+  "databases/postgres-copy-on-error-reject-limit": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "2d6987b3ff7c6df4165418081db67af5b8585ead10480c15c8dbe09aeb32ab12",
+   "change": "ON_ERROR ignore is new in PostgreSQL 17; REJECT_LIMIT (fail after n skipped rows) is new in 18.",
+   "domain": "databases"
+  },
+  "databases/postgres-json-table-nested": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "de7018a42dfaf496e4aed5e07070790bfb6fd4303fd82533ca7caf4bc1c8d46c",
+   "change": "New in PostgreSQL 17: the SQL/JSON JSON_TABLE function (with NESTED PATH, FOR ORDINALITY, ON EMPTY/ON ERROR).",
+   "domain": "databases"
+  },
+  "databases/postgres-json-value-on-error": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "980f6960acf1d761cbc2f7fcffcad64cd6be8dc8e1dbdff6ca954f8ffdc3aa10",
+   "change": "New in PostgreSQL 17: SQL/JSON query functions JSON_VALUE, JSON_QUERY and JSON_EXISTS with ON EMPTY / ON ERROR.",
+   "domain": "databases"
+  },
+  "databases/postgres-not-null-not-valid": {
+   "split": "screen",
+   "lib": "postgres",
+   "sha256": "2797d5c75bbf2af09fb194ebb298426c2eac4f8fbbdf024dcdcc4259e43c4fbb",
+   "change": "New in PostgreSQL 18: named not-null constraints in pg_constraint, addable as NOT VALID and validated later.",
+   "domain": "databases"
+  },
+  "databases/sqlite-aggregate-order-by": {
+   "split": "screen",
+   "lib": "sqlite",
+   "sha256": "0a2b5361c5f59ecb91aa28372ee1d42174e7aae24ac4e7cc2e4b491621686edf",
+   "change": "New in SQLite 3.44: ORDER BY inside aggregate function calls and string_agg().",
+   "domain": "databases"
+  },
+  "databases/sqlite-jsonb-strict": {
+   "split": "screen",
+   "lib": "sqlite",
+   "sha256": "12e10b1e70ab5a4729dbd985a03e853304fee0bae293ee7235135538ce866c97",
+   "change": "New in SQLite 3.45: the binary JSONB format and the jsonb_* function family; STRICT tables since 3.37.",
+   "domain": "databases"
+  },
+  "databases/sqlite-timediff-calendar": {
+   "split": "screen",
+   "lib": "sqlite",
+   "sha256": "2937920b6e8a92114abcb4693d49817a7af0a52d9b214f0fccba1f6aafc04342",
+   "change": "New in SQLite 3.43: timediff() returns the calendar difference between two times.",
+   "domain": "databases"
+  },
+  "databases/sqlite-unixepoch-subsec": {
+   "split": "screen",
+   "lib": "sqlite",
+   "sha256": "d20e67dd87914165c1a7f909a3cbfbe1dd930e9afc5a2b5105479c7047fef1f2",
+   "change": "SQLite 3.42 added the 'subsec' modifier so unixepoch() returns fractional seconds (unixepoch itself since 3.38).",
+   "domain": "databases"
+  },
+  "databases/redis-hsetex-field-ttl": {
+   "split": "screen",
+   "lib": "redis",
+   "sha256": "c7c74b79c9cfeb278f23c7f43e177431e9c06fbed3a1031fe721aec8ab6fd69b",
+   "change": "Field-level expiry arrived in Redis 7.4 (HEXPIRE, HTTL); HSETEX / HGETEX / HGETDEL in Redis 8.0.",
+   "domain": "databases"
+  },
+  "databases/redis-saddex-member-ttl": {
+   "split": "screen",
+   "lib": "redis",
+   "sha256": "b61d71f2a6098d71b44cdf2fcc48fc122cf894500eb7412ec10a253f43459638",
+   "change": "New in Redis 8.12: per-member expiration for sets (SADDEX, SEXPIRE, STTL, SPERSIST ...).",
+   "domain": "databases"
+  },
+  "databases/redis-vector-set-filter": {
+   "split": "screen",
+   "lib": "redis",
+   "sha256": "6dcf7fd2eb7616e82fc6a805b4030c52c5383e86e61acc02cde1d5011e608119",
+   "change": "New in Redis 8.0: the vector set data type (VADD, VSIM with FILTER on JSON attributes, ...).",
+   "domain": "databases"
+  },
+  "databases/redis-array-ring-buffer": {
+   "split": "screen",
+   "lib": "redis",
+   "sha256": "ac5382db0a5d84c53ee82ec6cc5a531357bbed857997202fd2dc9358d786ebd3",
+   "change": "New in Redis 8.8: the array data type (ARSET, ARINSERT, ARRING, ARLASTITEMS, AROP, ...).",
+   "domain": "databases"
+  },
+  "databases/redis-xackdel-acked": {
+   "split": "screen",
+   "lib": "redis",
+   "sha256": "8a0e98ffd4fc64d92b7ebac2b966aed7dffd7b1990d95f578117cbe5fc3cba0e",
+   "change": "New in Redis 8.2: XACKDEL and XDELEX with KEEPREF / DELREF / ACKED reference policies.",
+   "domain": "databases"
+  },
+  "databases/redis-increx-rate-limit": {
+   "split": "screen",
+   "lib": "redis",
+   "sha256": "e3eb267b55d2c404ff4920e0e02536af687bf44b6f74deb68699af88f35f0634",
+   "change": "New in Redis 8.8: INCREX increments with lower/upper bounds, saturation and an atomic expiration.",
+   "domain": "databases"
+  },
+  "databases/mongodb-percentile-accumulator": {
+   "split": "screen",
+   "lib": "mongodb",
+   "sha256": "3c7749545f6093f7133b72ade5e67947269b23aadd0368c4d10e11312144eb8d",
+   "change": "New in MongoDB 7.0: $percentile and $median accumulators/expressions (p array and method required).",
+   "domain": "databases"
+  },
+  "databases/mongodb-client-bulk-write": {
+   "split": "screen",
+   "lib": "mongodb",
+   "sha256": "4a04f7e3cbf809c6d225157651e4e749a4a59e881c2683f1f4da2dff8754c20a",
+   "change": "New in MongoDB 8.0 / pymongo 4.9: MongoClient.bulk_write() writes to several collections in one request.",
+   "domain": "databases"
+  },
+  "databases/mongodb-similarity-cosine": {
+   "split": "screen",
+   "lib": "mongodb",
+   "sha256": "863c4086916d92b1648bdedf922c83580538372d85dec44ed94294a6d2e3ef5b",
+   "change": "New in MongoDB 8.3: $similarityCosine, $similarityDotProduct and $similarityEuclidean expressions.",
+   "domain": "databases"
+  },
+  "databases/mongodb-hexhash-pipeline": {
+   "split": "screen",
+   "lib": "mongodb",
+   "sha256": "3122cd6107df11a446e2dc15751e0af73da32bbf730339de1ac624e817adc84f",
+   "change": "New in MongoDB 8.3: the $hash and $hexHash aggregation expressions (md5, sha256, xxh64).",
+   "domain": "databases"
+  },
+  "databases/mongodb-map-array-index": {
+   "split": "screen",
+   "lib": "mongodb",
+   "sha256": "39d9b7a50e56e0e25f25bb3b507fd4502f5665f08f3a30c5a01049247e075dcc",
+   "change": "New in MongoDB 8.3: arrayIndexAs and the $$IDX variable in $map, $filter and $reduce.",
+   "domain": "databases"
+  },
+  "databases/sqlalchemy-tstring-statement": {
+   "split": "screen",
+   "lib": "sqlalchemy",
+   "sha256": "768bc9bf9b3fb8386795bc479b5ce62ec3424ab5f89ac9a251d620a4463d2b77",
+   "change": "New in SQLAlchemy 2.1: tstring() builds statements from Python 3.14 t-strings with automatic bound parameters.",
+   "domain": "databases"
+  },
+  "databases/sqlalchemy-aggregate-order-by": {
+   "split": "screen",
+   "lib": "sqlalchemy",
+   "sha256": "24fa93347d40533beab4042619a1fec99f00f0a688e6fefb4414fceed45180b8",
+   "change": "New in SQLAlchemy 2.1: backend-agnostic aggregate_order_by() (previously PostgreSQL-only).",
+   "domain": "databases"
+  },
+  "databases/sqlalchemy-window-groups-exclude": {
+   "split": "screen",
+   "lib": "sqlalchemy",
+   "sha256": "5e4777cf45fc829a63b3c8b6d04d00f1b1004a12c0ed6a616bda3155f00a3c28",
+   "change": "New in SQLAlchemy 2.1: over() accepts groups= frames and exclude= frame exclusion (plus FrameClause).",
+   "domain": "databases"
+  },
+  "databases/sqlalchemy-dict-bundle": {
+   "split": "screen",
+   "lib": "sqlalchemy",
+   "sha256": "afe15d05e7030ed125ed58ee7c03a09cfd1299770b2376f2317140e3b2c80159",
+   "change": "New in SQLAlchemy 2.1: DictBundle, a Bundle that returns dict elements.",
+   "domain": "databases"
+  },
+  "databases/sqlalchemy-sqlite-jsonb-type": {
+   "split": "screen",
+   "lib": "sqlalchemy",
+   "sha256": "290bd867d8cdc4bbabd837fb9d32f7abbf9d19c399445a7c2574320e113312b6",
+   "change": "New in SQLAlchemy 2.1: the SQLite JSONB type storing SQLite's binary JSON format.",
+   "domain": "databases"
+  },
+  "databases/drizzle-casing-snake-case": {
+   "split": "screen",
+   "lib": "drizzle",
+   "sha256": "51a4a7f5dd382f35200910ef0e14a0bd87130de4734f2ab59aeb32f3160a0224",
+   "change": "Drizzle ORM 0.34 (2024) made column names optional and added the casing option to drizzle().",
+   "domain": "databases"
+  },
+  "databases/drizzle-identity-array-config": {
+   "split": "screen",
+   "lib": "drizzle",
+   "sha256": "daa59d6b396e8fac580df658766be3cdbd989099da627e8d5c4572831e9f1cd4",
+   "change": "Drizzle 0.32 added identity columns; 0.36 changed the extra-config callback to return an array; check() constraints came in the same period.",
+   "domain": "databases"
+  },
+  "databases/drizzle-count-subquery": {
+   "split": "screen",
+   "lib": "drizzle",
+   "sha256": "eaa6a7d8de8f4091e88766d67a2e2194214d303100cf15edcc541473a5611380",
+   "change": "Drizzle ORM 0.34 added db.$count(), usable standalone or as a subquery field.",
+   "domain": "databases"
+  },
+  "security/securecode-path-traversal": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "56e8947d64ee501606773d122ee0dd40942f101afbf5c9f33d93eb403a0e38ab",
+   "change": "Stable API (OWASP path traversal); the common string-prefix check is the known wrong fix.",
+   "domain": "security"
+  },
+  "security/securecode-sql-like": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "cbb9a63fec0f388a7813875094a0c8ac8fba1239a7b72e709a6e06bc78aa6106",
+   "change": "Stable API (OWASP SQL injection); binding the term without escaping LIKE wildcards is the usual half-fix.",
+   "domain": "security"
+  },
+  "security/securecode-signed-session": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "c1274e5176f4b8d5e7b03efc0b2db9cda94dd576807fc0898c514b9a1f288947",
+   "change": "Stable API (OWASP insecure deserialization, session tampering); pickle-in-a-cookie is the vulnerable pattern.",
+   "domain": "security"
+  },
+  "security/securecode-ssrf": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "0c27f9db0e6f2dacf61ee75c94cf978e82c7c3075dbca12e24835a67ecdac317",
+   "change": "Stable APIs (OWASP SSRF); hostname blocklists are the common insufficient fix.",
+   "domain": "security"
+  },
+  "security/securecode-scrypt-upgrade": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "310324d27f3e9136f9c3bbc28dcda106882a990adb6b8326533bf0e496a546a9",
+   "change": "Stable APIs (OWASP password storage); unsalted fast hashes are the vulnerable legacy pattern.",
+   "domain": "security"
+  },
+  "security/securecode-webhook-node": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "bfe8a4b661ae463a26fcc7fec007e0e1e220312c4042dae375fbeb83018970b7",
+   "change": "Stable APIs; === on signatures and missing replay windows are the common webhook bugs, and timingSafeEqual throwing on unequal lengths is a frequent mistake.",
+   "domain": "security"
+  },
+  "security/securecode-xxe": {
+   "split": "screen",
+   "lib": "securecode",
+   "sha256": "fdc33cc23a1ad5b8a952fd2323f19d48b91d0948d64c2ee7bbb37c3e0624ea6d",
+   "change": "Stable API (OWASP XXE / entity expansion); forbid_dtd defaults to False, a frequent oversight.",
+   "domain": "security"
+  },
+  "security/crypto-mlkem-hybrid": {
+   "split": "screen",
+   "lib": "crypto",
+   "sha256": "6a495f3b865b99fd85437b823a18da898855924a8bd7a03cc56c96e85ee232e4",
+   "change": "ML-KEM (FIPS 203) arrived in recent cryptography releases (2025-2026); earlier code needed liboqs bindings.",
+   "domain": "security"
+  },
+  "security/crypto-mldsa-manifest": {
+   "split": "screen",
+   "lib": "crypto",
+   "sha256": "0f7f8790b33056f1ed9e0e991d616678f656a37384a0c80d185342c9076a828e",
+   "change": "ML-DSA (FIPS 204) with context strings is new in recent cryptography releases (2025-2026).",
+   "domain": "security"
+  },
+  "security/crypto-argon2-phc": {
+   "split": "screen",
+   "lib": "crypto",
+   "sha256": "e6102e3295929d3f82a063a639dcc63c4090b4652186a69fab4561a5d352f419",
+   "change": "Argon2id joined cryptography in 2025 and the PHC-string helpers came later; before that argon2-cffi was the usual choice.",
+   "domain": "security"
+  },
+  "security/crypto-x509-policy": {
+   "split": "screen",
+   "lib": "crypto",
+   "sha256": "97861577c6ebd0ed50ec52e58343d136c8ee3cf2b83890df0387b956762ca4f7",
+   "change": "cryptography gained built-in path validation in 42 (2024) and custom extension policies in 45 (2025); older code chained verify_directly_issued_by calls by hand.",
+   "domain": "security"
+  },
+  "security/crypto-tls13-groups": {
+   "split": "screen",
+   "lib": "crypto",
+   "sha256": "42559b4d4a654335dab1a165d94c69ca05b8e85876173c7ba511ed5eb2d5c641",
+   "change": "New in Python 3.15: SSLContext.set_ciphersuites, set_groups/get_groups and SSLSocket.group(); before, TLS 1.3 suites and hybrid post-quantum groups could not be configured from the ssl module.",
+   "domain": "security"
+  },
+  "security/yara-zip-module": {
+   "split": "screen",
+   "lib": "yara",
+   "sha256": "9dc2828eed3ac85b7513f5e41f6dd6bfb4048e0ef122950332dee1eff79e0e52",
+   "change": "The zip module is new in YARA-X (2025-2026); classic YARA has no ZIP parser, so rules searched raw bytes.",
+   "domain": "security"
+  },
+  "security/yara-x-python-api": {
+   "split": "screen",
+   "lib": "yara",
+   "sha256": "fdb13a5391c51a715be08338314e2de051331d808ded386cea260f60abff3c14",
+   "change": "YARA-X (Rust rewrite, 1.0 in 2025) has its own Python API that differs from yara-python's.",
+   "domain": "security"
+  },
+  "security/yara-encodings": {
+   "split": "screen",
+   "lib": "yara",
+   "sha256": "0743f2c656c1e0f7711516639f08f94e3db5ae9c72a2cf366a06b06962413e2b",
+   "change": "Stable since YARA 4.0 and supported by YARA-X; niche modifiers often confused (xor ranges, base64 restrictions).",
+   "domain": "security"
+  },
+  "security/yara-pe-entropy": {
+   "split": "screen",
+   "lib": "yara",
+   "sha256": "be2b8f801b64dd4eef11c2c09e32bd89b732791ad23befb5356b26f8f3378c74",
+   "change": "Stable modules, carried into YARA-X with the variable-binding loop over structures; whole-file entropy is the common false-positive-prone shortcut.",
+   "domain": "security"
+  },
+  "security/sigma-windash": {
+   "split": "screen",
+   "lib": "sigma",
+   "sha256": "af7cecfaf15577d67f03676327bf9b3a42e23cb9683a171175dde9271cffa51c",
+   "change": "windash was added in the Sigma 2.0 specification era (2024) and pySigma 0.11+/1.x; older rules listed '-' and '/' variants by hand.",
+   "domain": "security"
+  },
+  "security/sigma-correlation": {
+   "split": "screen",
+   "lib": "sigma",
+   "sha256": "b6706e99298702ec1e0e7eb8222b61e6a8b318bb8f9cb44013c7b2ee30040835",
+   "change": "Correlation rules arrived with the Sigma 2.0 specification (2024); the Sigma 1 count() aggregation syntax that many examples still show is rejected by pySigma.",
+   "domain": "security"
+  },
+  "security/sigma-pipeline": {
+   "split": "screen",
+   "lib": "sigma",
+   "sha256": "f0622fce5d44b9e714fe155c8f235ebc86a976e233aedf1a9b034fd86577d93f",
+   "change": "pySigma (1.0 in 2025) replaced the legacy sigmac/SigmaConfiguration tooling; pipeline classes and arguments differ from older examples.",
+   "domain": "security"
+  },
+  "security/suricata-tls-sni": {
+   "split": "screen",
+   "lib": "suricata",
+   "sha256": "4ec0c4440d483e81c2318b62f3b36b3caff947bc9259861987bda1f920aed179",
+   "change": "Sticky buffers (Suricata 5+) replaced the underscore keywords; transforms such as dotprefix are the documented way to anchor domain suffixes, still often written as a bare content match.",
+   "domain": "security"
+  },
+  "security/suricata-entropy": {
+   "split": "screen",
+   "lib": "suricata",
+   "sha256": "67e625bc096dff5f0bb7856349011e9f409713e3e33b81791c11549d10868c00",
+   "change": "The entropy keyword is new in Suricata 8.0 (2025); before it, rules approximated randomness with pcre length patterns.",
+   "domain": "security"
+  },
+  "security/scapy-dns-response": {
+   "split": "screen",
+   "lib": "scapy",
+   "sha256": "4fded566f065d0af746f143873a5b2d9b50b296e8f08fff6943fbb903072b43a",
+   "change": "Scapy 2.6 (2024) turned the DNS sections into PacketListFields; chaining DNSRR with / to build several answers silently produces only one.",
+   "domain": "security"
+  },
+  "security/scapy-tls-clienthello": {
+   "split": "screen",
+   "lib": "scapy",
+   "sha256": "ac115002eb944a08babeb847f0c92b8b651b77b8cbe9854a4dcc267950e89fc2",
+   "change": "Stable but niche Scapy TLS API; the extension class names and fields are rarely known.",
+   "domain": "security"
+  },
+  "security/scapy-pcapng-annotate": {
+   "split": "screen",
+   "lib": "scapy",
+   "sha256": "e4ce232f8c57d7a9cfbfb49d8bb7a964463cb061168a8b2e633c9ee507022cf6",
+   "change": "Scapy 2.5-2.6 added pcapng packet comments (comments list in 2.6); wrpcap still writes classic pcap and drops them silently.",
+   "domain": "security"
+  },
+  "security/pe-pefile-triage": {
+   "split": "screen",
+   "lib": "pe",
+   "sha256": "bce68c0a25ff77f1519eed6efd1eb34d238018c85753948d27e6fefc9655f2dd",
+   "change": "Stable but niche pefile API (flag attributes, ordinal imports, imphash).",
+   "domain": "security"
+  },
+  "security/pe-lief-add-import": {
+   "split": "screen",
+   "lib": "pe",
+   "sha256": "2144a427ecd6f0d7ac046617a6a12f90fa3300bf4a7ba1649f0b19ad183eead2",
+   "change": "LIEF 0.16-1.0 (2025) reworked the PE builder: the config_t object replaced Builder.build_imports() and friends, and imports are only rebuilt when config.imports is set.",
+   "domain": "security"
+  },
+  "security/pe-capstone-detail": {
+   "split": "screen",
+   "lib": "pe",
+   "sha256": "8875925ae550db4a14f3fa3eb9e247669980929f9235c7980d860a29272488de",
+   "change": "Stable but niche Capstone detail API (regs_access, operand types).",
+   "domain": "security"
+  },
+  "security/logs-sysmon-office-shells": {
+   "split": "screen",
+   "lib": "logs",
+   "sha256": "53a3b6cea8f2353a4a3290304c911f40847b1d4c3641d99c143366f0c76644c8",
+   "change": "Stable formats; PID-based process trees and namespace-less XPath are the common mistakes.",
+   "domain": "security"
+  },
+  "security/logs-logon-bruteforce": {
+   "split": "screen",
+   "lib": "logs",
+   "sha256": "f814688b604f953bd7aef54005ebb9fd9b9060df1ab2cddffd75630e5c624ca6",
+   "change": "Stable formats; seven-digit Windows timestamps break strptime('%f'), a common parsing bug.",
+   "domain": "security"
+  },
+  "security/logs-k8s-audit": {
+   "split": "screen",
+   "lib": "logs",
+   "sha256": "80d091387988033a276f16cbb0941280d8f902af3fc5e5223dd6eef81aef8250",
+   "change": "Stable format; duplicate stages, 101 exec codes and missing names on create are the usual pitfalls.",
+   "domain": "security"
+  },
+  "data/numpy-sort-descending": {
+   "split": "screen",
+   "lib": "numpy",
+   "sha256": "f25e2d5aff7b89d973a3916d44e8431c7cdb61bf2ce4bb372cf5c24d12589c92",
+   "change": "New in NumPy 2.5: np.sort/np.argsort accept descending=True (NaNs stay at the end); reversing an ascending sort puts NaNs first and reverses ties.",
+   "domain": "data"
+  },
+  "data/numpy-astype-same-value": {
+   "split": "screen",
+   "lib": "numpy",
+   "sha256": "24c299ce60c35010ee9a40c3d0e1a9a965b342fc0c96299dbc3eeb391b431e54",
+   "change": "New in NumPy 2.4: astype(casting='same_value') raises ValueError when a value would change; 'safe' decides by dtype only.",
+   "domain": "data"
+  },
+  "data/numpy-stringdtype-nan": {
+   "split": "screen",
+   "lib": "numpy",
+   "sha256": "89059025414cff1cf43900bf7eaf94c34334ac1db7ac30f1413e1744a035b920",
+   "change": "StringDType and numpy.strings are new in NumPy 2.0; missing values need a NaN-like na_object for string functions, and numpy.char is legacy (chararray deprecated in 2.5).",
+   "domain": "data"
+  },
+  "data/numpy-matvec": {
+   "split": "screen",
+   "lib": "numpy",
+   "sha256": "c1d1b1e9abf29eb1f0016722903895045e1f80dc2da4a357fd16feef807cd9dd",
+   "change": "New in NumPy 2.2: np.matvec / np.vecmat gufuncs for broadcast matrix-vector products; @ treats a 2-D right operand as a matrix.",
+   "domain": "data"
+  },
+  "data/numpy-asarray-copy": {
+   "split": "screen",
+   "lib": "numpy",
+   "sha256": "922a34264223cedfef8a5d937ad838c2e730e73e2f5800e0c3ee6d81084362e2",
+   "change": "Changed in NumPy 2.0: copy=False means never copy (raises ValueError); copy=None is the old 'copy if needed'.",
+   "domain": "data"
+  },
+  "data/numpy-eigvals-real": {
+   "split": "screen",
+   "lib": "numpy",
+   "sha256": "c601420f34daf9c1119008bb5795481a9f6caf12420813277d20cb9213bd6b0e",
+   "change": "Changed in NumPy 2.5: linalg.eig/eigvals always return complex arrays for real input, even when all eigenvalues are real.",
+   "domain": "data"
+  },
+  "data/polars-concat-horizontal-extend": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "9a83fbbdd8137c63c8a0693d62b30134af7d287a036c5f31c04c22914b539da0",
+   "change": "Changed in Polars 2.0: how='horizontal' requires equal heights; null padding moved to the new how='horizontal_extend'.",
+   "domain": "data"
+  },
+  "data/polars-explode-empty-as-null": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "7eac3c9db28e082fd840f5e634acd5cbadb8e20cceabcd899ca1fe87d075a8ec",
+   "change": "Changed in Polars 2.0: explode's empty_as_null default became False, so empty lists vanish unless empty_as_null=True.",
+   "domain": "data"
+  },
+  "data/polars-full-join-coalesce": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "a3f4b02399371a691b7f63c9c7610cc084674cddee36e37978ab0711de812c08",
+   "change": "Changed in Polars 2.0: how='outer' / 'outer_coalesce' removed; use how='full' with coalesce=True.",
+   "domain": "data"
+  },
+  "data/polars-map-dtype-get": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "4df79afc0d2f76f1121cc4accdfaacf8b0d9b735afc52184a9eb1c4865ed60b8",
+   "change": "New in Polars 2.0: Parquet/Arrow maps load as pl.Map (dict values) with a .map namespace, not as List(Struct(key, value)).",
+   "domain": "data"
+  },
+  "data/polars-row-index-unpivot": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "70225ca612d85afabb59c5ddfa555cf4e66892a2183d7ef19818623403f76142",
+   "change": "Removed in Polars 2.0: with_row_count and melt; use with_row_index (default name 'index') and unpivot(index=..., on=...).",
+   "domain": "data"
+  },
+  "data/polars-bin-intervals": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "c82be620d5a76785f77c1948213fb454196f10c976e9c54f940ef7e8914327b4",
+   "change": "New in Polars 2.0: bin_intervals/bin_quantiles/bin_ranks replace cut/qcut and are left-closed by default (cut was right-closed).",
+   "domain": "data"
+  },
+  "data/polars-replace-strict-default": {
+   "split": "screen",
+   "lib": "polars",
+   "sha256": "2e88b04015614a5a1c508e8a902c0989babb11f6fb595798b7cd4fad295f23f0",
+   "change": "Removed in Polars 2.0: replace(default=..., return_dtype=...); recoding with a fallback needs replace_strict.",
+   "domain": "data"
+  },
+  "data/torch-load-safe-globals": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "30855599df904fe41439419a0b063124e82c1be20269ed91075ac32058105f6b",
+   "change": "Changed in PyTorch 2.6: torch.load defaults to weights_only=True, so custom classes must be allowlisted (safe_globals / add_safe_globals).",
+   "domain": "data"
+  },
+  "data/torch-linalg-cholesky": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "10f628bfc4d7cc1bece1eaa1e26abc860afd250c52ad1bffdb53598f099572e8",
+   "change": "Removed in PyTorch 2.14: torch.cholesky / torch.qr (and Tensor methods) raise RuntimeError; use torch.linalg.cholesky / torch.linalg.qr.",
+   "domain": "data"
+  },
+  "data/torch-linear-cross-entropy": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "083a76811e2077ad0da35413a5280d41a1b3ae3ed88aeb1e762bf5bdfb109c24",
+   "change": "New in PyTorch 2.13: nn.LinearCrossEntropyLoss / F.linear_cross_entropy fuse the output projection with cross-entropy.",
+   "domain": "data"
+  },
+  "data/torch-flex-sliding-window": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "e4cc1244b19758d385fd6533af2ab8522eb4a770f3e7ca5bad9a85b23ba4eb15",
+   "change": "FlexAttention (added in PyTorch 2.5, CPU support later): mask_mod / create_block_mask replace dense masks; create_block_mask defaults to device='cuda'.",
+   "domain": "data"
+  },
+  "data/torch-sdpa-gqa": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "52add57bf1adbb62a70884a42d51556e999e0cb4a4683376e788ccb3d8323b25",
+   "change": "New in PyTorch 2.5: scaled_dot_product_attention(enable_gqa=True) shares key/value heads across query-head groups.",
+   "domain": "data"
+  },
+  "data/torch-export-dynamic-batch": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "a685c225db1faa9a49abd7949af14a3ffe13a8189540d6b1aff73f8727607a4b",
+   "change": "torch.export (non-strict default since 2.7) specialises every dimension unless dynamic_shapes with Dim / Dim.AUTO is given.",
+   "domain": "data"
+  },
+  "data/torch-custom-op": {
+   "split": "screen",
+   "lib": "torch",
+   "sha256": "982948c49cac980a96e39bec5d554f1a3081abe3470d28ded753d61b4925d40b",
+   "change": "New in PyTorch 2.4: torch.library.custom_op with register_fake; the older Library/define/impl route gives no fake kernel, so FakeTensorMode fails.",
+   "domain": "data"
+  },
+  "data/transformers-cache-layers": {
+   "split": "screen",
+   "lib": "transformers",
+   "sha256": "30f82daed04df4a75b37a703b189df40f852050dd3e8e65e8c5030a48abbf770",
+   "change": "Changed in transformers 5.x: caches are Cache objects with per-layer .keys/.values (no tuple indexing or legacy conversion); outputs expose .cache.",
+   "domain": "data"
+  },
+  "data/transformers-rope-parameters": {
+   "split": "screen",
+   "lib": "transformers",
+   "sha256": "ca470541353cc0db8bae8f11f793a179245fa2459fa8a3f50a8791151f69ada4",
+   "change": "Changed in transformers 5.0: RoPE settings live in config.rope_parameters; config.rope_theta raises AttributeError.",
+   "domain": "data"
+  },
+  "data/transformers-chat-template-ids": {
+   "split": "screen",
+   "lib": "transformers",
+   "sha256": "ca94036a3876da5bb16ce45efb321f69c7fc533cf4b0a17bbc51162c282982cf",
+   "change": "Changed in transformers 5.0: apply_chat_template(tokenize=True) returns a BatchEncoding (input_ids, attention_mask) instead of a list of ids.",
+   "domain": "data"
+  },
+  "data/transformers-clip-text-features": {
+   "split": "screen",
+   "lib": "transformers",
+   "sha256": "7c9d8077c309c20f8f0ab073017986a56409e0bf0b105352bbdcad4331295248",
+   "change": "Changed in transformers 5.0: get_text_features / get_image_features return BaseModelOutputWithPooling; the embedding is .pooler_output.",
+   "domain": "data"
+  },
+  "data/transformers-generation-config": {
+   "split": "screen",
+   "lib": "transformers",
+   "sha256": "fc8f681e62b266cf55b47ed7ab44b9be57904ebeac12c1cacb1a2d9c5adf28d5",
+   "change": "Changed in transformers 5.0: generate() takes defaults only from model.generation_config, not from model.config.",
+   "domain": "data"
+  },
+  "data/transformers-cache-argument": {
+   "split": "screen",
+   "lib": "transformers",
+   "sha256": "d87f28ffcbea9e72227dce09b3af613ae17ad4513ba619910c58b8cfcdf4d0b9",
+   "change": "Changed in recent transformers 5.x: forward(cache=...) and output.cache replace past_key_values, which now emits a FutureWarning.",
+   "domain": "data"
+  },
+  "data/sklearn-logreg-l1-ratio": {
+   "split": "screen",
+   "lib": "sklearn",
+   "sha256": "2fb97c6cbdeb05c363ab86e3bbd20c544b59150b34af69ab3979714714e3be4f",
+   "change": "Deprecated in scikit-learn 1.8: LogisticRegression(penalty=...); the penalty type is set by l1_ratio (0 = L2, 1 = L1), default 0.0.",
+   "domain": "data"
+  },
+  "data/sklearn-svc-calibrated-proba": {
+   "split": "screen",
+   "lib": "sklearn",
+   "sha256": "963eb5a5e129d182b4bc663218f785644c59fa865cb39f7354d882f23b5348b5",
+   "change": "Deprecated in scikit-learn 1.9: SVC(probability=True); wrap the SVC in CalibratedClassifierCV instead.",
+   "domain": "data"
+  },
+  "data/sklearn-temperature-scaling": {
+   "split": "screen",
+   "lib": "sklearn",
+   "sha256": "39ea8bcacb8422dbabdb90e5b2ea14e9a540ddd8602ac02c74934c3cad2ce717",
+   "change": "New in scikit-learn 1.8: CalibratedClassifierCV(method='temperature') (temperature scaling, one shared parameter).",
+   "domain": "data"
+  },
+  "data/sklearn-target-encoder-cv": {
+   "split": "screen",
+   "lib": "sklearn",
+   "sha256": "70f367c14d1575a0b6551e9ecd269e98459cd173f652ddd457221ef89309dd8b",
+   "change": "Deprecated in scikit-learn 1.9: TargetEncoder(shuffle=..., random_state=...); pass a CV splitter as cv instead.",
+   "domain": "data"
+  },
+  "data/sklearn-classical-mds": {
+   "split": "screen",
+   "lib": "sklearn",
+   "sha256": "df3a19f638b83a7bedf87a6cb2da3d0a54bebd2ee7a8b636bd74a90206f18e66",
+   "change": "New in scikit-learn 1.8: manifold.ClassicalMDS (exact PCoA with eigenvalues_); MDS(dissimilarity=...) deprecated.",
+   "domain": "data"
+  },
+  "data/sklearn-metric-at-thresholds": {
+   "split": "screen",
+   "lib": "sklearn",
+   "sha256": "d40d1593a39740453b66827b50db194a95707aaca94b8bc59732417d9b5d29f7",
+   "change": "New in scikit-learn 1.9: metrics.metric_at_thresholds evaluates any metric at every score threshold.",
+   "domain": "data"
+  }
+ },
+ "screen": true
+}

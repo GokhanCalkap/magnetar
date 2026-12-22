@@ -1,0 +1,17 @@
+{
+ "positions": 3231,
+ "target_lp_max_abs_diff": 3.8903656005859375,
+ "target_lp_mean_abs_diff": 0.03913959488272667,
+ "top1_agree": 0.9870009285051068,
+ "topk_overlap": 0.9004178272980501,
+ "topk_kl_mean": 0.0033342198359203458,
+ "topk_kl_max": 0.2586008298839141,
+ "nll_a": 0.567931056022644,
+ "nll_b": 0.5681927800178528,
+ "check": "1d real: QModel (bf16, GPU) vs llama.cpp CPU records",
+ "load_s": 39.0,
+ "forward_s": 79.8,
+ "peak_gb": 10.19,
+ "streamed_gb": 84.36,
+ "pass": true
+}

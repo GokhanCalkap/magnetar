@@ -1,0 +1,606 @@
+{
+ "rule": "same library, dev split, no shared API, none of the task's API names (last name, or last two if the last is under 6 chars) in the placebo docs, closest docs length (ties: lowest id)",
+ "map": {
+  "blender/action-build-manual": "blender/gp-extend-stroke",
+  "blender/action-keys-helper": "blender/gn-menu-switch",
+  "blender/action-shared-slots": "blender/nodegroup-interface",
+  "blender/bone-color": "blender/light-linking",
+  "blender/collection-exporter": "blender/gn-repeat-zone",
+  "blender/color-attribute": "blender/collection-exporter",
+  "blender/corner-normals": "blender/eevee-raytracing",
+  "blender/curves-hair": "blender/snap-split",
+  "blender/eevee-raytracing": "blender/corner-normals",
+  "blender/face-attribute-int": "blender/smooth-by-angle",
+  "blender/gn-menu-switch": "blender/nodegroup-panel",
+  "blender/gn-repeat-zone": "blender/collection-exporter",
+  "blender/gn-set-position-modifier": "blender/vse-text-strip",
+  "blender/gn-usage-flags": "blender/vse-list-strips",
+  "blender/gp-extend-stroke": "blender/nodegroup-list-inputs",
+  "blender/gp-layer-info": "blender/mesh-sharp-from-angle",
+  "blender/gp-stroke": "blender/nodegroup-list-inputs",
+  "blender/light-linking": "blender/bone-color",
+  "blender/light-shadow-jitter": "blender/render-method-blended",
+  "blender/lightprobe-volume": "blender/gp-layer-info",
+  "blender/mesh-sharp-from-angle": "blender/gp-layer-info",
+  "blender/nodegroup-interface": "blender/gn-menu-switch",
+  "blender/nodegroup-list-inputs": "blender/gp-stroke",
+  "blender/nodegroup-panel": "blender/gn-menu-switch",
+  "blender/render-method-blended": "blender/light-shadow-jitter",
+  "blender/smooth-by-angle": "blender/face-attribute-int",
+  "blender/snap-split": "blender/vse-text-strip",
+  "blender/vse-list-strips": "blender/gn-usage-flags",
+  "blender/vse-text-strip": "blender/snap-split",
+  "django/anyvalue": "django/json-negative-index",
+  "django/async-paginator": "django/fetch-peers-deferred",
+  "django/db-cascade": "django/task-immediate",
+  "django/db-set-null": "django/fetch-peers-deferred",
+  "django/email-mimepart": "django/db-cascade",
+  "django/fetch-peers-deferred": "django/async-paginator",
+  "django/fetch-raise": "django/redirectview-preserve",
+  "django/form-media-stylesheet": "django/task-immediate",
+  "django/json-negative-index": "django/anyvalue",
+  "django/jsonarray-annotation": "django/redirect-max-length",
+  "django/mailers-using": "django/uuid7-db-default",
+  "django/partial-inline": "django/json-negative-index",
+  "django/partial-load-by-name": "django/jsonarray-annotation",
+  "django/redirect-max-length": "django/partial-load-by-name",
+  "django/redirectview-preserve": "django/fetch-raise",
+  "django/savepoint-create": "django/email-mimepart",
+  "django/stringagg-distinct": "django/uuid7-db-default",
+  "django/task-context": "django/partial-inline",
+  "django/task-immediate": "django/form-media-stylesheet",
+  "django/uuid7-db-default": "django/mailers-using",
+  "pandas/col-expression-assign": "pandas/read-csv-whitespace-sep",
+  "pandas/cow-inplace-fillna-columns": "pandas/half-year-offsets",
+  "pandas/cow-update-column": "pandas/half-year-offsets",
+  "pandas/day-offset-calendar-day": "pandas/merge-left-anti",
+  "pandas/ffill-limit-area": "pandas/read-csv-combine-date-time",
+  "pandas/first-days-without-first": "pandas/periodindex-from-fields",
+  "pandas/frame-select": "pandas/read-csv-whitespace-sep",
+  "pandas/from-arrow-capsule": "pandas/str-dtype-missing-is-nan",
+  "pandas/groupby-ffill-not-fillna": "pandas/value-counts-first-appearance",
+  "pandas/groupby-observed-default": "pandas/replace-no-silent-downcast",
+  "pandas/groupby-skipna": "pandas/rolling-nunique",
+  "pandas/groupby-transform-named": "pandas/stack-keeps-missing",
+  "pandas/half-year-offsets": "pandas/read-csv-date-format",
+  "pandas/merge-left-anti": "pandas/day-offset-calendar-day",
+  "pandas/periodindex-from-fields": "pandas/first-days-without-first",
+  "pandas/read-csv-combine-date-time": "pandas/ffill-limit-area",
+  "pandas/read-csv-date-format": "pandas/ffill-limit-area",
+  "pandas/read-csv-whitespace-sep": "pandas/ffill-limit-area",
+  "pandas/replace-no-silent-downcast": "pandas/periodindex-from-fields",
+  "pandas/rolling-nunique": "pandas/groupby-skipna",
+  "pandas/series-round-decimal": "pandas/rolling-nunique",
+  "pandas/stack-keeps-missing": "pandas/groupby-transform-named",
+  "pandas/str-dtype-missing-is-nan": "pandas/from-arrow-capsule",
+  "pandas/strftime-nanoseconds": "pandas/value-counts-first-appearance",
+  "pandas/value-counts-first-appearance": "pandas/strftime-nanoseconds",
+  "python/annotations-forwardref": "python/tstring-sql",
+  "python/annotations-string": "python/tstring-sql",
+  "python/array-complex": "python/uuid8-custom",
+  "python/b64-canonical": "python/float-classify",
+  "python/contextvar-token": "python/copy-replace",
+  "python/copy-replace": "python/queue-shutdown",
+  "python/counter-xor": "python/b64-canonical",
+  "python/crc-combine": "python/xml-valid",
+  "python/float-classify": "python/b64-canonical",
+  "python/glob-translate": "python/url-empty-components",
+  "python/grapheme-reverse": "python/contextvar-token",
+  "python/grapheme-truncate": "python/contextvar-token",
+  "python/json-immutable-load": "python/grapheme-reverse",
+  "python/lazy-import": "python/shelve-json",
+  "python/queue-shutdown": "python/copy-replace",
+  "python/shelve-json": "python/lazy-import",
+  "python/taskgroup-cancel": "python/lazy-import",
+  "python/tstring-html": "python/typeddict-closed",
+  "python/tstring-sql": "python/typeddict-closed",
+  "python/typeddict-closed": "python/tstring-html",
+  "python/url-empty-components": "python/glob-translate",
+  "python/uuid8-custom": "python/array-complex",
+  "python/wave-float": "python/typeddict-closed",
+  "python/xid-identifier": "python/queue-shutdown",
+  "python/xml-valid": "python/crc-combine"
+ },
+ "detail": {
+  "blender/action-build-manual": {
+   "placebo": "blender/gp-extend-stroke",
+   "docs_chars": 2646,
+   "placebo_chars": 3226
+  },
+  "blender/action-keys-helper": {
+   "placebo": "blender/gn-menu-switch",
+   "docs_chars": 1465,
+   "placebo_chars": 1656
+  },
+  "blender/action-shared-slots": {
+   "placebo": "blender/nodegroup-interface",
+   "docs_chars": 1769,
+   "placebo_chars": 1711
+  },
+  "blender/bone-color": {
+   "placebo": "blender/light-linking",
+   "docs_chars": 688,
+   "placebo_chars": 684
+  },
+  "blender/collection-exporter": {
+   "placebo": "blender/gn-repeat-zone",
+   "docs_chars": 973,
+   "placebo_chars": 1009
+  },
+  "blender/color-attribute": {
+   "placebo": "blender/collection-exporter",
+   "docs_chars": 895,
+   "placebo_chars": 973
+  },
+  "blender/corner-normals": {
+   "placebo": "blender/eevee-raytracing",
+   "docs_chars": 729,
+   "placebo_chars": 736
+  },
+  "blender/curves-hair": {
+   "placebo": "blender/snap-split",
+   "docs_chars": 1150,
+   "placebo_chars": 1172
+  },
+  "blender/eevee-raytracing": {
+   "placebo": "blender/corner-normals",
+   "docs_chars": 736,
+   "placebo_chars": 729
+  },
+  "blender/face-attribute-int": {
+   "placebo": "blender/smooth-by-angle",
+   "docs_chars": 1058,
+   "placebo_chars": 1052
+  },
+  "blender/gn-menu-switch": {
+   "placebo": "blender/nodegroup-panel",
+   "docs_chars": 1656,
+   "placebo_chars": 1661
+  },
+  "blender/gn-repeat-zone": {
+   "placebo": "blender/collection-exporter",
+   "docs_chars": 1009,
+   "placebo_chars": 973
+  },
+  "blender/gn-set-position-modifier": {
+   "placebo": "blender/vse-text-strip",
+   "docs_chars": 1182,
+   "placebo_chars": 1175
+  },
+  "blender/gn-usage-flags": {
+   "placebo": "blender/vse-list-strips",
+   "docs_chars": 482,
+   "placebo_chars": 474
+  },
+  "blender/gp-extend-stroke": {
+   "placebo": "blender/nodegroup-list-inputs",
+   "docs_chars": 3226,
+   "placebo_chars": 3746
+  },
+  "blender/gp-layer-info": {
+   "placebo": "blender/mesh-sharp-from-angle",
+   "docs_chars": 556,
+   "placebo_chars": 553
+  },
+  "blender/gp-stroke": {
+   "placebo": "blender/nodegroup-list-inputs",
+   "docs_chars": 3745,
+   "placebo_chars": 3746
+  },
+  "blender/light-linking": {
+   "placebo": "blender/bone-color",
+   "docs_chars": 684,
+   "placebo_chars": 688
+  },
+  "blender/light-shadow-jitter": {
+   "placebo": "blender/render-method-blended",
+   "docs_chars": 777,
+   "placebo_chars": 764
+  },
+  "blender/lightprobe-volume": {
+   "placebo": "blender/gp-layer-info",
+   "docs_chars": 578,
+   "placebo_chars": 556
+  },
+  "blender/mesh-sharp-from-angle": {
+   "placebo": "blender/gp-layer-info",
+   "docs_chars": 553,
+   "placebo_chars": 556
+  },
+  "blender/nodegroup-interface": {
+   "placebo": "blender/gn-menu-switch",
+   "docs_chars": 1711,
+   "placebo_chars": 1656
+  },
+  "blender/nodegroup-list-inputs": {
+   "placebo": "blender/gp-stroke",
+   "docs_chars": 3746,
+   "placebo_chars": 3745
+  },
+  "blender/nodegroup-panel": {
+   "placebo": "blender/gn-menu-switch",
+   "docs_chars": 1661,
+   "placebo_chars": 1656
+  },
+  "blender/render-method-blended": {
+   "placebo": "blender/light-shadow-jitter",
+   "docs_chars": 764,
+   "placebo_chars": 777
+  },
+  "blender/smooth-by-angle": {
+   "placebo": "blender/face-attribute-int",
+   "docs_chars": 1052,
+   "placebo_chars": 1058
+  },
+  "blender/snap-split": {
+   "placebo": "blender/vse-text-strip",
+   "docs_chars": 1172,
+   "placebo_chars": 1175
+  },
+  "blender/vse-list-strips": {
+   "placebo": "blender/gn-usage-flags",
+   "docs_chars": 474,
+   "placebo_chars": 482
+  },
+  "blender/vse-text-strip": {
+   "placebo": "blender/snap-split",
+   "docs_chars": 1175,
+   "placebo_chars": 1172
+  },
+  "django/anyvalue": {
+   "placebo": "django/json-negative-index",
+   "docs_chars": 831,
+   "placebo_chars": 805
+  },
+  "django/async-paginator": {
+   "placebo": "django/fetch-peers-deferred",
+   "docs_chars": 1065,
+   "placebo_chars": 1056
+  },
+  "django/db-cascade": {
+   "placebo": "django/task-immediate",
+   "docs_chars": 1122,
+   "placebo_chars": 1113
+  },
+  "django/db-set-null": {
+   "placebo": "django/fetch-peers-deferred",
+   "docs_chars": 1034,
+   "placebo_chars": 1056
+  },
+  "django/email-mimepart": {
+   "placebo": "django/db-cascade",
+   "docs_chars": 1132,
+   "placebo_chars": 1122
+  },
+  "django/fetch-peers-deferred": {
+   "placebo": "django/async-paginator",
+   "docs_chars": 1056,
+   "placebo_chars": 1065
+  },
+  "django/fetch-raise": {
+   "placebo": "django/redirectview-preserve",
+   "docs_chars": 985,
+   "placebo_chars": 988
+  },
+  "django/form-media-stylesheet": {
+   "placebo": "django/task-immediate",
+   "docs_chars": 1112,
+   "placebo_chars": 1113
+  },
+  "django/json-negative-index": {
+   "placebo": "django/anyvalue",
+   "docs_chars": 805,
+   "placebo_chars": 831
+  },
+  "django/jsonarray-annotation": {
+   "placebo": "django/redirect-max-length",
+   "docs_chars": 870,
+   "placebo_chars": 863
+  },
+  "django/mailers-using": {
+   "placebo": "django/uuid7-db-default",
+   "docs_chars": 962,
+   "placebo_chars": 960
+  },
+  "django/partial-inline": {
+   "placebo": "django/json-negative-index",
+   "docs_chars": 779,
+   "placebo_chars": 805
+  },
+  "django/partial-load-by-name": {
+   "placebo": "django/jsonarray-annotation",
+   "docs_chars": 910,
+   "placebo_chars": 870
+  },
+  "django/redirect-max-length": {
+   "placebo": "django/partial-load-by-name",
+   "docs_chars": 863,
+   "placebo_chars": 910
+  },
+  "django/redirectview-preserve": {
+   "placebo": "django/fetch-raise",
+   "docs_chars": 988,
+   "placebo_chars": 985
+  },
+  "django/savepoint-create": {
+   "placebo": "django/email-mimepart",
+   "docs_chars": 1221,
+   "placebo_chars": 1132
+  },
+  "django/stringagg-distinct": {
+   "placebo": "django/uuid7-db-default",
+   "docs_chars": 958,
+   "placebo_chars": 960
+  },
+  "django/task-context": {
+   "placebo": "django/partial-inline",
+   "docs_chars": 714,
+   "placebo_chars": 779
+  },
+  "django/task-immediate": {
+   "placebo": "django/form-media-stylesheet",
+   "docs_chars": 1113,
+   "placebo_chars": 1112
+  },
+  "django/uuid7-db-default": {
+   "placebo": "django/mailers-using",
+   "docs_chars": 960,
+   "placebo_chars": 962
+  },
+  "pandas/col-expression-assign": {
+   "placebo": "pandas/read-csv-whitespace-sep",
+   "docs_chars": 960,
+   "placebo_chars": 982
+  },
+  "pandas/cow-inplace-fillna-columns": {
+   "placebo": "pandas/half-year-offsets",
+   "docs_chars": 1645,
+   "placebo_chars": 1040
+  },
+  "pandas/cow-update-column": {
+   "placebo": "pandas/half-year-offsets",
+   "docs_chars": 1700,
+   "placebo_chars": 1040
+  },
+  "pandas/day-offset-calendar-day": {
+   "placebo": "pandas/merge-left-anti",
+   "docs_chars": 891,
+   "placebo_chars": 893
+  },
+  "pandas/ffill-limit-area": {
+   "placebo": "pandas/read-csv-combine-date-time",
+   "docs_chars": 987,
+   "placebo_chars": 986
+  },
+  "pandas/first-days-without-first": {
+   "placebo": "pandas/periodindex-from-fields",
+   "docs_chars": 885,
+   "placebo_chars": 878
+  },
+  "pandas/frame-select": {
+   "placebo": "pandas/read-csv-whitespace-sep",
+   "docs_chars": 969,
+   "placebo_chars": 982
+  },
+  "pandas/from-arrow-capsule": {
+   "placebo": "pandas/str-dtype-missing-is-nan",
+   "docs_chars": 928,
+   "placebo_chars": 928
+  },
+  "pandas/groupby-ffill-not-fillna": {
+   "placebo": "pandas/value-counts-first-appearance",
+   "docs_chars": 781,
+   "placebo_chars": 756
+  },
+  "pandas/groupby-observed-default": {
+   "placebo": "pandas/replace-no-silent-downcast",
+   "docs_chars": 837,
+   "placebo_chars": 859
+  },
+  "pandas/groupby-skipna": {
+   "placebo": "pandas/rolling-nunique",
+   "docs_chars": 667,
+   "placebo_chars": 671
+  },
+  "pandas/groupby-transform-named": {
+   "placebo": "pandas/stack-keeps-missing",
+   "docs_chars": 907,
+   "placebo_chars": 909
+  },
+  "pandas/half-year-offsets": {
+   "placebo": "pandas/read-csv-date-format",
+   "docs_chars": 1040,
+   "placebo_chars": 989
+  },
+  "pandas/merge-left-anti": {
+   "placebo": "pandas/day-offset-calendar-day",
+   "docs_chars": 893,
+   "placebo_chars": 891
+  },
+  "pandas/periodindex-from-fields": {
+   "placebo": "pandas/first-days-without-first",
+   "docs_chars": 878,
+   "placebo_chars": 885
+  },
+  "pandas/read-csv-combine-date-time": {
+   "placebo": "pandas/ffill-limit-area",
+   "docs_chars": 986,
+   "placebo_chars": 987
+  },
+  "pandas/read-csv-date-format": {
+   "placebo": "pandas/ffill-limit-area",
+   "docs_chars": 989,
+   "placebo_chars": 987
+  },
+  "pandas/read-csv-whitespace-sep": {
+   "placebo": "pandas/ffill-limit-area",
+   "docs_chars": 982,
+   "placebo_chars": 987
+  },
+  "pandas/replace-no-silent-downcast": {
+   "placebo": "pandas/periodindex-from-fields",
+   "docs_chars": 859,
+   "placebo_chars": 878
+  },
+  "pandas/rolling-nunique": {
+   "placebo": "pandas/groupby-skipna",
+   "docs_chars": 671,
+   "placebo_chars": 667
+  },
+  "pandas/series-round-decimal": {
+   "placebo": "pandas/rolling-nunique",
+   "docs_chars": 688,
+   "placebo_chars": 671
+  },
+  "pandas/stack-keeps-missing": {
+   "placebo": "pandas/groupby-transform-named",
+   "docs_chars": 909,
+   "placebo_chars": 907
+  },
+  "pandas/str-dtype-missing-is-nan": {
+   "placebo": "pandas/from-arrow-capsule",
+   "docs_chars": 928,
+   "placebo_chars": 928
+  },
+  "pandas/strftime-nanoseconds": {
+   "placebo": "pandas/value-counts-first-appearance",
+   "docs_chars": 737,
+   "placebo_chars": 756
+  },
+  "pandas/value-counts-first-appearance": {
+   "placebo": "pandas/strftime-nanoseconds",
+   "docs_chars": 756,
+   "placebo_chars": 737
+  },
+  "python/annotations-forwardref": {
+   "placebo": "python/tstring-sql",
+   "docs_chars": 1540,
+   "placebo_chars": 1439
+  },
+  "python/annotations-string": {
+   "placebo": "python/tstring-sql",
+   "docs_chars": 1539,
+   "placebo_chars": 1439
+  },
+  "python/array-complex": {
+   "placebo": "python/uuid8-custom",
+   "docs_chars": 1056,
+   "placebo_chars": 1069
+  },
+  "python/b64-canonical": {
+   "placebo": "python/float-classify",
+   "docs_chars": 1017,
+   "placebo_chars": 1036
+  },
+  "python/contextvar-token": {
+   "placebo": "python/copy-replace",
+   "docs_chars": 1174,
+   "placebo_chars": 1190
+  },
+  "python/copy-replace": {
+   "placebo": "python/queue-shutdown",
+   "docs_chars": 1190,
+   "placebo_chars": 1198
+  },
+  "python/counter-xor": {
+   "placebo": "python/b64-canonical",
+   "docs_chars": 997,
+   "placebo_chars": 1017
+  },
+  "python/crc-combine": {
+   "placebo": "python/xml-valid",
+   "docs_chars": 1267,
+   "placebo_chars": 1241
+  },
+  "python/float-classify": {
+   "placebo": "python/b64-canonical",
+   "docs_chars": 1036,
+   "placebo_chars": 1017
+  },
+  "python/glob-translate": {
+   "placebo": "python/url-empty-components",
+   "docs_chars": 1356,
+   "placebo_chars": 1355
+  },
+  "python/grapheme-reverse": {
+   "placebo": "python/contextvar-token",
+   "docs_chars": 1148,
+   "placebo_chars": 1174
+  },
+  "python/grapheme-truncate": {
+   "placebo": "python/contextvar-token",
+   "docs_chars": 1148,
+   "placebo_chars": 1174
+  },
+  "python/json-immutable-load": {
+   "placebo": "python/grapheme-reverse",
+   "docs_chars": 1114,
+   "placebo_chars": 1148
+  },
+  "python/lazy-import": {
+   "placebo": "python/shelve-json",
+   "docs_chars": 1327,
+   "placebo_chars": 1321
+  },
+  "python/queue-shutdown": {
+   "placebo": "python/copy-replace",
+   "docs_chars": 1198,
+   "placebo_chars": 1190
+  },
+  "python/shelve-json": {
+   "placebo": "python/lazy-import",
+   "docs_chars": 1321,
+   "placebo_chars": 1327
+  },
+  "python/taskgroup-cancel": {
+   "placebo": "python/lazy-import",
+   "docs_chars": 1341,
+   "placebo_chars": 1327
+  },
+  "python/tstring-html": {
+   "placebo": "python/typeddict-closed",
+   "docs_chars": 1404,
+   "placebo_chars": 1393
+  },
+  "python/tstring-sql": {
+   "placebo": "python/typeddict-closed",
+   "docs_chars": 1439,
+   "placebo_chars": 1393
+  },
+  "python/typeddict-closed": {
+   "placebo": "python/tstring-html",
+   "docs_chars": 1393,
+   "placebo_chars": 1404
+  },
+  "python/url-empty-components": {
+   "placebo": "python/glob-translate",
+   "docs_chars": 1355,
+   "placebo_chars": 1356
+  },
+  "python/uuid8-custom": {
+   "placebo": "python/array-complex",
+   "docs_chars": 1069,
+   "placebo_chars": 1056
+  },
+  "python/wave-float": {
+   "placebo": "python/typeddict-closed",
+   "docs_chars": 1379,
+   "placebo_chars": 1393
+  },
+  "python/xid-identifier": {
+   "placebo": "python/queue-shutdown",
+   "docs_chars": 1209,
+   "placebo_chars": 1198
+  },
+  "python/xml-valid": {
+   "placebo": "python/crc-combine",
+   "docs_chars": 1241,
+   "placebo_chars": 1267
+  }
+ },
+ "length_ratio": {
+  "min": 0.611764705882353,
+  "median": 1.0,
+  "max": 1.219198790627362
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "sbx-py315": {"kind": "pyexec", "image": "kgap-sbx:1", "cmd": ["/opt/kgap/bin/python3.15", "-I"], "timeout": 60,
+                "note": "sandbox: CPython 3.15.1 (python-build-standalone via uv), standard library only"},
+  "sbx-py314": {"kind": "pyexec", "image": "kgap-sbx:1", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "timeout": 90,
+                "note": "sandbox: CPython 3.14.5 venv with Django 6.1.3, httpx 0.29.0, mcp 2.3.0, FastAPI, Pydantic 2.14, polars 2.2.0, yara-x 1.25.0, pefile 2024.8.26, LIEF 1.0.0, Capstone 5.0.9 (scripts/kgap/docker/sbx-req314.txt); Windows PE samples in /opt/kgap/pe/{amd64,win32}"},
+  "sbx-py313": {"kind": "pyexec", "image": "kgap-sbx:1", "cmd": ["/opt/kgap/bin/python3.13", "-I"], "timeout": 90,
+                "note": "sandbox: CPython 3.13.12 venv with Open3D 0.20.0, trimesh 5.2.2, numpy 2.5.5, scipy 1.18.1 (sbx-req313.txt)"},
+  "sbx-redis": {"kind": "pyexec", "image": "kgap-sbx:1", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "timeout": 90,
+                "services": ["redis"],
+                "note": "sandbox: py314 venv with redis-py 8.2.0; Redis 8.12.0 with its bundled modules (JSON, search, time series, probabilistic) on 127.0.0.1:6379 inside the container"},
+  "sbx-pg": {"kind": "driver", "image": "kgap-sbx:1", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "timeout": 90,
+             "services": ["pg"],
+             "note": "sandbox driver: SQL answers run by the check through psycopg 3.3.9 against PostgreSQL 18.7 on 127.0.0.1:5432 inside the container (user postgres, no password, database postgres)"},
+  "sbx-driver": {"kind": "driver", "image": "kgap-sbx:1", "cmd": ["/opt/kgap/bin/python3.14", "-I"], "timeout": 120,
+                 "note": "sandbox driver (py314 venv as the driver's interpreter): rustc 1.94.1 on PATH (edition 2024, std only, no cargo crates, gcc as linker); also for rule or text answers checked from Python (YARA-X rules)"},
+  "sbx-blender": {"kind": "pyexec", "image": "kgap-sbx-blender:5.1.2",
+                  "cmd": ["blender", "-b", "--factory-startup", "--python-exit-code", "1", "--python"],
+                  "timeout": 120, "memory": "4g",
+                  "note": "sandbox: Blender 5.1.2 for Linux, background mode, factory settings"}
+}

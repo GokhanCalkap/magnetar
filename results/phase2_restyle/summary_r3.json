@@ -1,0 +1,126 @@
+{
+ "round": 3,
+ "n_expected": 172,
+ "n_restyled": 154,
+ "usable_share": 0.8953488372093024,
+ "c1_pass_share": 1.0,
+ "c2_median_chars": 1441.5,
+ "c2_p90_chars": 2774,
+ "c2_max_chars": 15613,
+ "c2_median_ratio_to_local": 0.8642086330935251,
+ "c2_p90_ratio_to_local": 0.6734644331148337,
+ "c3_share_with_unknown_names": 0.006493506493506494,
+ "c4_texts_with_leak_words": 23,
+ "c4_texts_with_leak_phrases": 5,
+ "phrase_leaks": {
+  "3d/threejs-iridescence-thickness": [
+   "doc says"
+  ],
+  "languages/powershell-test-json-options": [
+   "according to"
+  ],
+  "security/crypto-argon2-phc": [
+   "docs say"
+  ],
+  "security/yara-zip-module": [
+   "documentation says"
+  ],
+  "web/mcp-py-resources-prompts": [
+   "docs example",
+   "docs say"
+  ]
+ },
+ "median_chars_to_target_ratio": 0.9438749609437105,
+ "texts_with_code_fence": 16,
+ "cost_usd": 0.172607904,
+ "cost_per_text": 0.0011208305454545454,
+ "failed": [],
+ "unknown_names": {
+  "databases/sqlalchemy-sqlite-jsonb-type": [
+   "metadata.create_all"
+  ]
+ },
+ "leaks": {
+  "3d/gltf-diffuse-transmission": [
+   "doc"
+  ],
+  "3d/gltf-node-visibility": [
+   "doc"
+  ],
+  "3d/threejs-iridescence-thickness": [
+   "doc"
+  ],
+  "data/torch-load-safe-globals": [
+   "reference"
+  ],
+  "databases/mongodb-client-bulk-write": [
+   "doc"
+  ],
+  "databases/mongodb-similarity-cosine": [
+   "doc",
+   "docs"
+  ],
+  "databases/postgres-json-table-nested": [
+   "doc"
+  ],
+  "databases/postgres-json-value-on-error": [
+   "doc"
+  ],
+  "databases/sqlite-jsonb-strict": [
+   "doc",
+   "docs"
+  ],
+  "languages/bash-globsort": [
+   "doc"
+  ],
+  "languages/cpp-flat-map": [
+   "reference"
+  ],
+  "languages/cpp-generator": [
+   "reference"
+  ],
+  "languages/powershell-test-json-options": [
+   "documentation",
+   "documented"
+  ],
+  "languages/rust-array-windows": [
+   "docs",
+   "reference"
+  ],
+  "languages/rust-lazylock-get": [
+   "provided"
+  ],
+  "security/crypto-argon2-phc": [
+   "docs"
+  ],
+  "security/securecode-signed-session": [
+   "provided"
+  ],
+  "security/securecode-sql-like": [
+   "rewrite"
+  ],
+  "security/securecode-webhook-node": [
+   "rewrite"
+  ],
+  "security/securecode-xxe": [
+   "docs",
+   "rewrite"
+  ],
+  "security/sigma-correlation": [
+   "reference"
+  ],
+  "security/yara-zip-module": [
+   "doc",
+   "documentation"
+  ],
+  "web/mcp-py-resources-prompts": [
+   "docs"
+  ]
+ },
+ "criteria": {
+  "1 all pass": true,
+  "2 length": false,
+  "3 grounded (<= 5 % with unknown names)": true,
+  "4 no leaks": false
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "texts_expected": 3336,
+ "texts_present": 3336,
+ "missing": 0,
+ "count_mismatch": 0,
+ "records": 1198945,
+ "finite": true,
+ "nll": {
+  "all": {
+   "texts": 3336,
+   "tokens": 1198945,
+   "nll": 0.6850590272322749
+  },
+  "area/blender": {
+   "texts": 348,
+   "tokens": 167512,
+   "nll": 0.5742240928351399
+  },
+  "area/django": {
+   "texts": 178,
+   "tokens": 57888,
+   "nll": 0.688594137869679
+  },
+  "area/httpx": {
+   "texts": 179,
+   "tokens": 58453,
+   "nll": 0.7006349271209347
+  },
+  "area/mcp-py": {
+   "texts": 191,
+   "tokens": 87526,
+   "nll": 0.5203313112218086
+  },
+  "area/open3d": {
+   "texts": 197,
+   "tokens": 83941,
+   "nll": 0.6062026026018275
+  },
+  "area/pe": {
+   "texts": 267,
+   "tokens": 112626,
+   "nll": 0.6931063933816345
+  },
+  "area/polars": {
+   "texts": 354,
+   "tokens": 120338,
+   "nll": 0.7042261235436853
+  },
+  "area/postgres": {
+   "texts": 250,
+   "tokens": 83425,
+   "nll": 0.764607172729997
+  },
+  "area/python": {
+   "texts": 301,
+   "tokens": 91848,
+   "nll": 0.73235077647853
+  },
+  "area/redis": {
+   "texts": 319,
+   "tokens": 109198,
+   "nll": 0.7920210907159473
+  },
+  "area/rust": {
+   "texts": 508,
+   "tokens": 157699,
+   "nll": 0.7015917488950473
+  },
+  "area/yara-x": {
+   "texts": 244,
+   "tokens": 68491,
+   "nll": 0.8311842375640598
+  },
+  "domain/3d": {
+   "texts": 545,
+   "tokens": 251453,
+   "nll": 0.5848992809948576
+  },
+  "domain/data": {
+   "texts": 354,
+   "tokens": 120338,
+   "nll": 0.7042261235436853
+  },
+  "domain/databases": {
+   "texts": 569,
+   "tokens": 192623,
+   "nll": 0.7801481258676274
+  },
+  "domain/languages": {
+   "texts": 809,
+   "tokens": 249547,
+   "nll": 0.7129128834528168
+  },
+  "domain/security": {
+   "texts": 511,
+   "tokens": 181117,
+   "nll": 0.7453217548656389
+  },
+  "domain/web": {
+   "texts": 548,
+   "tokens": 203867,
+   "nll": 0.6198063894303637
+  }
+ }
+}

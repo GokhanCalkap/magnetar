@@ -1,0 +1,27 @@
+{
+ "n_cases": 495,
+ "n_wrong_verdict": 0,
+ "by_lib_kind": {
+  "blender/right": "29/29",
+  "blender/other": "29/29",
+  "blender/thinking": "29/29",
+  "blender/syntax": "29/29",
+  "blender/noblock": "29/29",
+  "python/right": "25/25",
+  "python/other": "25/25",
+  "python/thinking": "25/25",
+  "python/syntax": "25/25",
+  "python/noblock": "25/25",
+  "pandas/right": "25/25",
+  "pandas/other": "25/25",
+  "pandas/thinking": "25/25",
+  "pandas/syntax": "25/25",
+  "pandas/noblock": "25/25",
+  "django/right": "20/20",
+  "django/other": "20/20",
+  "django/thinking": "20/20",
+  "django/syntax": "20/20",
+  "django/noblock": "20/20"
+ },
+ "wrong": []
+}

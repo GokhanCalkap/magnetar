@@ -1,0 +1,14 @@
+{
+ "a": "data/teacher/test/real_share",
+ "b": "data/teacher/test/real_noshare",
+ "positions": 3231,
+ "target_lp_max_abs_diff": 0.0,
+ "target_lp_mean_abs_diff": 0.0,
+ "top1_agree": 1.0,
+ "topk_overlap": 1.0,
+ "topk_kl_mean": -1.8282431163119713e-10,
+ "topk_kl_max": 1.1264171531601643e-07,
+ "nll_a": 0.567931056022644,
+ "nll_b": 0.567931056022644,
+ "texts": 9
+}

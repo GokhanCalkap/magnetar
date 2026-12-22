@@ -1,0 +1,107 @@
+{
+ "run": "trial2",
+ "calls_planned": 12,
+ "calls_ok": 12,
+ "tasks_parsed": 55,
+ "tasks_verified": 55,
+ "tasks_kept": 18,
+ "verify_drops": {
+  "ref_fails": 22,
+  "empty_passes": 0,
+  "old_passes": 0,
+  "eval_overlap": 17
+ },
+ "answers": 54,
+ "answers_pass": 54,
+ "answers_truncated": 0,
+ "answer_tokens_mean": 661.5555555555555,
+ "restyled_ok": 54,
+ "restyle_calls": 54,
+ "final_texts": 53,
+ "finish_drops": {
+  "source phrase": 1
+ },
+ "final_tokens_total": 19876,
+ "final_tokens_mean": 375.0188679245283,
+ "final_tokens_median": 314,
+ "cost_usd": {
+  "write": 0.0895252736,
+  "answer": 0.0185561712,
+  "restyle": 0.0385930328,
+  "total": 0.1466744776
+ },
+ "by_area": {
+  "tasks_kept": {
+   "blender": 1,
+   "django": 3,
+   "httpx": 2,
+   "open3d": 3,
+   "pe": 1,
+   "polars": 3,
+   "python": 1,
+   "rust": 1,
+   "yara-x": 3
+  },
+  "tasks_verified": {
+   "django": 5,
+   "blender": 5,
+   "httpx": 5,
+   "mcp-py": 5,
+   "open3d": 5,
+   "pe": 5,
+   "polars": 5,
+   "python": 5,
+   "redis": 5,
+   "rust": 5,
+   "yara-x": 5
+  },
+  "answers_pass": {
+   "django": 9,
+   "blender": 3,
+   "httpx": 6,
+   "open3d": 9,
+   "pe": 3,
+   "polars": 9,
+   "python": 3,
+   "yara-x": 9,
+   "rust": 3
+  },
+  "answers": {
+   "django": 9,
+   "blender": 3,
+   "httpx": 6,
+   "open3d": 9,
+   "pe": 3,
+   "polars": 9,
+   "python": 3,
+   "yara-x": 9,
+   "rust": 3
+  },
+  "final_texts": {
+   "blender": 3,
+   "django": 9,
+   "httpx": 6,
+   "open3d": 9,
+   "pe": 3,
+   "polars": 9,
+   "python": 2,
+   "rust": 3,
+   "yara-x": 9
+  }
+ },
+ "tokenizer": "tokenizer.json",
+ "unit": {
+  "usd_per_final_text": 0.0027674429735849056,
+  "usd_per_1k_final_tokens": 0.007379476635137854,
+  "final_texts_per_kept_task": 2.9444444444444446,
+  "usd_per_kept_task_all_stages": 0.008148582088888889
+ },
+ "projection": {
+  "s_cap_usd": 12.0,
+  "spent_all_s_runs_usd": 0.2332406776,
+  "remaining_usd": 11.7667593224,
+  "more_final_texts_affordable": 4251,
+  "more_tokens_affordable": 1594524,
+  "more_kept_tasks_affordable": 1444
+ }
+}

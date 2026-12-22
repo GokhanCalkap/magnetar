@@ -1,0 +1,22 @@
+[project]
+name = "looptable-loopie-env"
+version = "0.0.1.dev0"
+description = "Environment for LoopTable's round on Loopie-6B-A0.6B: the authors' transformers fork and 4-bit experts."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "looptable",
+    "torch==2.14.0",
+    # The authors' fork (Apache-2.0, version 5.8.0.dev0); Loopie's in-layer loop lives in its qwen3_moe modeling code.
+    "transformers @ git+https://github.com/zitian-gao/transformers@90ce33bdfdcdd921c9536f4506f4a28cff840db1",
+    "bitsandbytes",
+    "accelerate",
+    "safetensors",
+    "huggingface-hub",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+looptable = { path = "../..", editable = true }

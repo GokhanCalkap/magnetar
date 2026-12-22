@@ -1,0 +1,40 @@
+{
+ "note": "exploratory, not preregistered",
+ "first_n": 500,
+ "L": {
+  "texts": 60,
+  "think_tokens_mean": 610.6833333333333,
+  "answer_tokens_mean": 185.36666666666667,
+  "think_nll": 0.4716100453556126,
+  "answer_nll": 0.02010371388773377,
+  "think_teacher_entropy": 0.5547405911410714,
+  "answer_teacher_entropy": 0.022692095395194352,
+  "first500_think_nll": 0.4668026268482208,
+  "first500_think_entropy": 0.5412787199020386,
+  "total_nats_per_text": 292.00360107421875
+ },
+ "D": {
+  "texts": 60,
+  "think_tokens_mean": 3882.8333333333335,
+  "answer_tokens_mean": 199.5,
+  "think_nll": 0.6183011090483753,
+  "answer_nll": 0.013724914907711988,
+  "think_teacher_entropy": 0.5791130564021119,
+  "answer_teacher_entropy": 0.006721992460806965,
+  "first500_think_nll": 0.7515844702720642,
+  "first500_think_entropy": 0.5741109251976013,
+  "total_nats_per_text": 2403.584228515625
+ },
+ "R": {
+  "texts": 60,
+  "think_tokens_mean": 522.75,
+  "answer_tokens_mean": 199.5,
+  "think_nll": 0.8999837473098996,
+  "answer_nll": 0.040127341669603696,
+  "think_teacher_entropy": 0.5389839764666029,
+  "answer_teacher_entropy": 0.02342780678094977,
+  "first500_think_nll": 0.9662998914718628,
+  "first500_think_entropy": 0.5176175832748413,
+  "total_nats_per_text": 478.83343505859375
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "samples_used": [
+  0,
+  1
+ ],
+ "n_items": 191,
+ "missing_items": [],
+ "cost_usd": 0.6190681504,
+ "providers": [
+  "\"DeepInfra\""
+ ],
+ "pooled": {
+  "n_items": 191,
+  "pass1_api": 0.9293193717277487,
+  "pass1_local": 0.806282722513089,
+  "api-local": 0.12303664921465969,
+  "api-local_ci95": [
+   0.07068062827225131,
+   0.17539267015706805
+  ],
+  "api>local_items": 30,
+  "local>api_items": 7,
+  "local_fail_api_pass_items": 30,
+  "local_fail_items": 37,
+  "api_tokens_mean": 3754.910994764398,
+  "api_reasoning_tokens_mean": 3596.8219895287957,
+  "local_tokens_mean": 941.0890052356021,
+  "api_no_code": 8,
+  "api_truncated": 8
+ },
+ "by_domain": {
+  "languages": {
+   "n_items": 32,
+   "pass1_api": 0.921875,
+   "pass1_local": 0.8125,
+   "api-local": 0.109375,
+   "api-local_ci95": [
+    -0.03125,
+    0.265625
+   ],
+   "api>local_items": 5,
+   "local>api_items": 2,
+   "local_fail_api_pass_items": 5,
+   "local_fail_items": 6,
+   "api_tokens_mean": 4630.421875,
+   "api_reasoning_tokens_mean": 4488.953125,
+   "local_tokens_mean": 903.125,
+   "api_no_code": 3,
+   "api_truncated": 3
+  },
+  "3d": {
+   "n_items": 33,
+   "pass1_api": 0.8333333333333334,
+   "pass1_local": 0.6060606060606061,
+   "api-local": 0.22727272727272727,
+   "api-local_ci95": [
+    0.10606060606060606,
+    0.36363636363636365
+   ],
+   "api>local_items": 9,
+   "local>api_items": 0,
+   "local_fail_api_pass_items": 9,
+   "local_fail_items": 13,
+   "api_tokens_mean": 4001.560606060606,
+   "api_reasoning_tokens_mean": 3786.9848484848485,
+   "local_tokens_mean": 1729.6060606060605,
+   "api_no_code": 0,
+   "api_truncated": 0
+  },
+  "web": {
+   "n_items": 32,
+   "pass1_api": 0.984375,
+   "pass1_local": 0.9375,
+   "api-local": 0.046875,
+   "api-local_ci95": [
+    -0.03125,
+    0.140625
+   ],
+   "api>local_items": 2,
+   "local>api_items": 1,
+   "local_fail_api_pass_items": 2,
+   "local_fail_items": 2,
+   "api_tokens_mean": 2371.34375,
+   "api_reasoning_tokens_mean": 2245.546875,
+   "local_tokens_mean": 666.15625,
+   "api_no_code": 1,
+   "api_truncated": 1
+  },
+  "databases": {
+   "n_items": 32,
+   "pass1_api": 0.953125,
+   "pass1_local": 0.75,
+   "api-local": 0.203125,
+   "api-local_ci95": [
+    0.0625,
+    0.359375
+   ],
+   "api>local_items": 7,
+   "local>api_items": 1,
+   "local_fail_api_pass_items": 7,
+   "local_fail_items": 8,
+   "api_tokens_mean": 2030.0625,
+   "api_reasoning_tokens_mean": 1947.515625,
+   "local_tokens_mean": 604.4375,
+   "api_no_code": 0,
+   "api_truncated": 0
+  },
+  "security": {
+   "n_items": 30,
+   "pass1_api": 0.8833333333333333,
+   "pass1_local": 0.7666666666666667,
+   "api-local": 0.11666666666666667,
+   "api-local_ci95": [
+    -0.05,
+    0.2833333333333333
+   ],
+   "api>local_items": 6,
+   "local>api_items": 3,
+   "local_fail_api_pass_items": 6,
+   "local_fail_items": 7,
+   "api_tokens_mean": 7279.283333333334,
+   "api_reasoning_tokens_mean": 6968.616666666667,
+   "local_tokens_mean": 1110.8,
+   "api_no_code": 4,
+   "api_truncated": 4
+  },
+  "data": {
+   "n_items": 32,
+   "pass1_api": 1.0,
+   "pass1_local": 0.96875,
+   "api-local": 0.03125,
+   "api-local_ci95": [
+    0.0,
+    0.09375
+   ],
+   "api>local_items": 1,
+   "local>api_items": 0,
+   "local_fail_api_pass_items": 1,
+   "local_fail_items": 1,
+   "api_tokens_mean": 2429.359375,
+   "api_reasoning_tokens_mean": 2348.109375,
+   "local_tokens_mean": 618.375,
+   "api_no_code": 0,
+   "api_truncated": 0
+  }
+ },
+ "side_wafer_vs_deepinfra": {
+  "n_items": 85,
+  "pass1_wafer": 0.9647058823529412,
+  "pass1_deepinfra": 0.9647058823529412,
+  "pass1_local": 0.8235294117647058,
+  "wafer_tokens_mean": 3259.858823529412,
+  "deepinfra_tokens_mean": 3159.0588235294117,
+  "wafer_cost": 0.159438219,
+  "deepinfra_cost": 0.11917262
+ },
+ "decision_rule": "clearly better if API - local >= 0.10 pooled and its 95 % interval lies above 0; otherwise not clearly better",
+ "decision": "API CLEARLY BETTER"
+}

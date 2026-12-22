@@ -1,0 +1,115 @@
+{
+ "note": "first score per (id, sample); a duplicate run wrote some answers twice (see RESULTS)",
+ "keys": 18,
+ "dupe_keys": 10,
+ "totals": {
+  "base": 15,
+  "table": 3,
+  "silent_peek": 5,
+  "v2mini": 11
+ },
+ "items": {
+  "heldout/polars/unnest-separator": {
+   "0": {
+    "pass": false,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'flatten'",
+    "tokens": 833
+   },
+   "1": {
+    "pass": true,
+    "error": "",
+    "tokens": 493
+   },
+   "2": {
+    "pass": true,
+    "error": "",
+    "tokens": 849
+   }
+  },
+  "heldout/rust/integer-sqrt": {
+   "0": {
+    "pass": true,
+    "error": "",
+    "tokens": 1636
+   },
+   "1": {
+    "pass": true,
+    "error": "",
+    "tokens": 826
+   },
+   "2": {
+    "pass": true,
+    "error": "",
+    "tokens": 452
+   }
+  },
+  "heldout/mcp-py/structured-dataclass-list": {
+   "0": {
+    "pass": false,
+    "error": "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migratio",
+    "tokens": 616
+   },
+   "1": {
+    "pass": false,
+    "error": "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migratio",
+    "tokens": 1158
+   },
+   "2": {
+    "pass": false,
+    "error": "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migratio",
+    "tokens": 1292
+   }
+  },
+  "heldout/pe/offset-to-rva": {
+   "0": {
+    "pass": true,
+    "error": "",
+    "tokens": 1077
+   },
+   "1": {
+    "pass": true,
+    "error": "",
+    "tokens": 1218
+   },
+   "2": {
+    "pass": true,
+    "error": "",
+    "tokens": 913
+   }
+  },
+  "heldout/httpx/wsgi-remote-addr": {
+   "0": {
+    "pass": false,
+    "error": "TypeError: WSGITransport.__init__() got an unexpected keyword argument 'client'",
+    "tokens": 1279
+   },
+   "1": {
+    "pass": true,
+    "error": "",
+    "tokens": 3833
+   },
+   "2": {
+    "pass": true,
+    "error": "",
+    "tokens": 1203
+   }
+  },
+  "python/heapq-max": {
+   "0": {
+    "pass": true,
+    "error": "",
+    "tokens": 958
+   },
+   "1": {
+    "pass": false,
+    "error": "TypeError: _heapq.heappush() takes no keyword arguments",
+    "tokens": 3346
+   },
+   "2": {
+    "pass": false,
+    "error": "AssertionError",
+    "tokens": 2707
+   }
+  }
+ }
+}

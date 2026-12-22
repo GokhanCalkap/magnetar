@@ -1,0 +1,16 @@
+{
+ "check": "fastfwd vs reference (tiny, CPU, fp32)",
+ "hidden_max_abs": 0.0,
+ "loss_ref": 12.232090950012207,
+ "loss_fast": 12.232090950012207,
+ "grad_rel": {
+  "gate_bias": 2.2565515678252268e-07,
+  "conv": 1.6292445081944606e-07,
+  "key.weight": 1.6277110148621432e-07,
+  "value.weight": 1.6318115569902147e-07,
+  "qnorm.weight": 1.4546495208378474e-07,
+  "knorm.weight": 1.597404519770862e-07
+ },
+ "rows_grad_rel": 2.736928036028985e-05,
+ "pass": true
+}

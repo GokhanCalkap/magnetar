@@ -1,0 +1,89 @@
+# Pre-registration of LoopTable's round on Loopie-6B-A0.6B in 4 bits.
+# Written and pushed before S4 (the final training runs); never edited after its runs start.
+written: "2026-11-24 03:50 (Turkey), after S3, before any S4 run"
+status: fixed before S4
+question: >
+  Does an n-gram table trained for one frozen 4-bit looped MoE (Loopie-6B-A0.6B), kept outside the model, lower
+  its held-out perplexity on general English text and code without damaging it, does the gain grow with the
+  table's size, and can the largest table be read from the SSD without slowing generation by more than 10 %?
+
+model:
+  name: "zitian-gao/Loopie-6B-A0.6B-preview (MIT); NF4 experts, the rest bf16 (looptable/loopie.py)"
+  frozen: true
+
+data:
+  notes: the design notes
+  manifest: results/loopie/data_manifest.json
+
+training:
+  tokens: 10485760    # 2,560 steps; the first 5,242,880 tokens of each of the text and code streams
+  batch: 4            # 2 text + 2 code sequences per step
+  seq: 1024
+  schedule: "linear warm-up over 2 % of the steps, then cosine decay to 10 % of the peak lr"
+  table_optimizer: "rows by row-wise Adagrad (lr = row_lr_mult x lr); projections and gate by AdamW (0.9, 0.95), no decay"
+  lora_optimizer: "AdamW (0.9, 0.95), no decay"
+  seed: 0
+
+# Settings chosen on dev passages only (S3). The three tables differ only in their size.
+arms:
+  table_2e18: {arm: table, rows_log2: 18, layer: 2, site: layer, gate_bias: -4.0, lr: 1.0e-3, row_lr_mult: 10.0, seed: 0}
+  table_2e20: {arm: table, rows_log2: 20, layer: 2, site: layer, gate_bias: -4.0, lr: 1.0e-3, row_lr_mult: 10.0, seed: 0}
+  table_2e22: {arm: table, rows_log2: 22, layer: 2, site: layer, gate_bias: -4.0, lr: 1.0e-3, row_lr_mult: 10.0, seed: 0}
+  lora: {arm: lora, rank: 16, lr: 1.0e-3, seed: 0}    # alpha = rank; q, k, v, o of all 18 layers
+training_order: [table_2e18, table_2e20, table_2e22, lora]
+
+evaluation:
+  heldout: "all 1,000 held-out passages (500 text, 500 code), batch 8, fixed order; no passage dropped"
+  dev: "the 400 dev passages, the same way (used only to name the best table)"
+  perplexity: "per domain, exp(sum of NLL / number of tokens) over the domain's passages"
+  gain: "1 - ppl_arm / ppl_base per domain; the measure of H1 and H3 is the mean of the text and code gains"
+  intervals: >
+    paired bootstrap over passages, resampled within each domain, the same resamples for both arms, 2,000
+    resamples, seed 0, 2.5 and 97.5 percentiles
+  noise_floor: "the base scored at batch 4 against batch 8 (reported; scoring at a fixed batch is deterministic)"
+  best_table: >
+    the table arm with the highest mean gain on the dev passages; tables within 0.3 points of the best count as
+    tied and the smallest of them is taken (named before the held-out numbers are read)
+  guard:
+    wikitext: "200 WikiText-103 test passages (first 1,024 tokens each), perplexity"
+    arc_easy: "500 ARC-Easy test items, log-likelihood, accuracy normalised by the continuation's token count"
+    mmlu: "500 MMLU test items (seed 1), log-likelihood of ' A' to ' D' after the question and options, accuracy"
+    intervals: "paired bootstrap over items (reported; not part of the thresholds)"
+
+speed:                  # H4, measured in S5
+  table_arm: table_2e22 # if 2^22 is never trained (scale-down), the largest trained table, said so
+  storage: "raw bf16 row file on the NVMe SSD (WSL ext4), evicted from the page cache before every prompt"
+  read: "synchronous, one pread per row (a prefetch thread did not help)"
+  prompt_passages: [0, 1, 200, 201]    # dev passages: two text, two code
+  prompt_tokens: 64
+  new_tokens: 128
+  prefetch: false
+  rounds: 6             # base and table interleaved, the order alternating; medians; GPU temperature recorded
+
+hypotheses:
+  H1: "the best table's held-out mean gain >= 3 %, and the lower end of its interval > 1 %"
+  H2: >
+    for the best table: WikiText perplexity <= 1.02 x the base's, and ARC-Easy and MMLU each at most 2 points
+    below the base (point estimates)
+  H3: "held-out mean gain of table_2e22 minus that of table_2e18: the lower end of the paired interval > 0"
+  H4: "slowdown = 1 - median tok/s (table from the SSD) / median tok/s (base) <= 10 %"
+
+reported_without_threshold:
+  - LoRA against the tables (gain, guard, training time)
+  - gain per GB of table
+  - every dev choice
+  - absolute generation speed
+  - the per-domain gains
+
+outcome:
+  hope: "H1 and H2 hold"
+  negative: "H1 does not hold (it fails, or the lower end of its interval is at or below 1 %)"
+  mixed: otherwise
+  ssd_claim: >
+    the claim "the gain grows with the table's size and the table can be read from the SSD" is made only if H3
+    and H4 also hold
+  report: every hypothesis is reported as holds or fails, whatever the outcome
+
+sessions: >
+  S4 runs may be spread over several sessions (one GPU job at a time; a run that cannot end before a session's
+  limit is not started). Held-out numbers are read only after every arm a hypothesis needs is evaluated.

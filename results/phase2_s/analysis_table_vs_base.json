@@ -1,0 +1,425 @@
+{
+ "arms": {
+  "base": {
+   "answers": 492,
+   "kinds": {
+    "pass": 155,
+    "check:AttributeError": 54,
+    "answer:AttributeError": 48,
+    "done:": 38,
+    "answer:ModuleNotFoundError": 26,
+    "check:AssertionError": 25,
+    "check:TypeError": 19,
+    "answer:TypeError": 18,
+    "check:psycopg": 16,
+    "done:compile": 14,
+    "answer:ImportError": 14,
+    "check:redis": 13,
+    "check:django": 9,
+    "answer:RuntimeError": 3,
+    "answer:MESH_DEFORM": 3,
+    "done:warnings": 3,
+    "check:ValueError": 3,
+    "done:rustc": 3,
+    "done:eferenced": 2,
+    "check:Profile": 2,
+    "check:RuntimeError": 2,
+    "done:bodies": 2,
+    "done:line": 2,
+    "done:argument": 1,
+    "done:d": 1,
+    "check:NameError": 1,
+    "check:pyo3_runtime": 1,
+    "check:s": 1,
+    "no_code": 1,
+    "answer:SystemError": 1,
+    "check:ImportError": 1,
+    "done:is": 1,
+    "answer:File": 1,
+    "check:FileExistsError": 1,
+    "check:e": 1,
+    "check:UnboundLocalError": 1,
+    "done:got": 1,
+    "check:polars": 1,
+    "answer:KeyError": 1,
+    "done:s": 1,
+    "check:on_epsilon": 1
+   },
+   "budget_hit": 7,
+   "capped": 1,
+   "invented_name_failures": 133,
+   "invented_name_in_training_texts": 74,
+   "invented_name_not_in_training_texts": 59,
+   "top_names": [
+    [
+     "mcp.server.fastmcp",
+     18,
+     true
+    ],
+    [
+     "create_connected_server_and_client_session",
+     6,
+     true
+    ],
+    [
+     "kgap.models",
+     5,
+     true
+    ],
+    [
+     "crease",
+     4,
+     false
+    ],
+    [
+     "aiter_sse",
+     3,
+     false
+    ],
+    [
+     "lengths",
+     3,
+     true
+    ],
+    [
+     "bevel_weight",
+     3,
+     false
+    ],
+    [
+     "sequences",
+     3,
+     true
+    ],
+    [
+     "DllCharacteristics",
+     3,
+     true
+    ],
+    [
+     "list_tools",
+     3,
+     true
+    ],
+    [
+     "create_mobius_strip",
+     3,
+     false
+    ],
+    [
+     "iter_sse",
+     3,
+     false
+    ],
+    [
+     "list_resources",
+     3,
+     true
+    ],
+    [
+     "bone_collections",
+     2,
+     false
+    ],
+    [
+     "sources",
+     2,
+     true
+    ],
+    [
+     "parse",
+     2,
+     true
+    ],
+    [
+     "GroupConcat",
+     2,
+     false
+    ],
+    [
+     "motion_blur",
+     2,
+     false
+    ],
+    [
+     "sharpness",
+     2,
+     true
+    ],
+    [
+     "light_probes",
+     2,
+     false
+    ],
+    [
+     "source",
+     2,
+     true
+    ],
+    [
+     "set_points",
+     1,
+     false
+    ],
+    [
+     "csp",
+     1,
+     true
+    ],
+    [
+     "smooth_with_mls",
+     1,
+     false
+    ],
+    [
+     "map_keys",
+     1,
+     false
+    ],
+    [
+     "url",
+     1,
+     true
+    ],
+    [
+     "registration_icp_symmetric",
+     1,
+     false
+    ],
+    [
+     "compile_rules",
+     1,
+     false
+    ],
+    [
+     "block_tag",
+     1,
+     false
+    ],
+    [
+     "evaluate",
+     1,
+     true
+    ]
+   ]
+  },
+  "table": {
+   "answers": 492,
+   "kinds": {
+    "check:AttributeError": 105,
+    "pass": 101,
+    "answer:AttributeError": 55,
+    "answer:ImportError": 36,
+    "check:TypeError": 31,
+    "done:": 25,
+    "check:psycopg": 21,
+    "check:AssertionError": 20,
+    "done:compile": 15,
+    "answer:TypeError": 15,
+    "check:django": 9,
+    "done:rustc": 9,
+    "answer:ModuleNotFoundError": 8,
+    "check:redis": 6,
+    "check:ExceptionGroup": 3,
+    "check:polars": 3,
+    "answer:KeyError": 2,
+    "done:warnings": 2,
+    "check:FileExistsError": 2,
+    "answer:MESH_DEFORM": 2,
+    "check:ValueError": 2,
+    "answer:ValueError": 2,
+    "done:s": 2,
+    "done:got": 1,
+    "answer:pydantic": 1,
+    "answer:RuntimeError": 1,
+    "done:argument": 1,
+    "check:on_epsilon": 1,
+    "done:eferenced": 1,
+    "check:yara_x": 1,
+    "check:2": 1,
+    "done:line": 1,
+    "check:decimal": 1,
+    "answer:NameError": 1,
+    "done:322daf0fadfe7e26d3bd1": 1,
+    "done:all": 1,
+    "done:fined": 1,
+    "check:NameError": 1,
+    "done:tring_lossy": 1
+   },
+   "budget_hit": 23,
+   "capped": 0,
+   "invented_name_failures": 218,
+   "invented_name_in_training_texts": 96,
+   "invented_name_not_in_training_texts": 122,
+   "top_names": [
+    [
+     "crease",
+     5,
+     false
+    ],
+    [
+     "aiter_sse",
+     3,
+     false
+    ],
+    [
+     "bevel_weight",
+     3,
+     false
+    ],
+    [
+     "raw_size",
+     3,
+     false
+    ],
+    [
+     "MCPServer",
+     3,
+     true
+    ],
+    [
+     "first_known",
+     3,
+     false
+    ],
+    [
+     "block_name",
+     3,
+     true
+    ],
+    [
+     "drawings",
+     3,
+     true
+    ],
+    [
+     "kgap.models",
+     2,
+     true
+    ],
+    [
+     "split_parts",
+     2,
+     false
+    ],
+    [
+     "flatten",
+     2,
+     true
+    ],
+    [
+     "bone_collections",
+     2,
+     false
+    ],
+    [
+     "source",
+     2,
+     true
+    ],
+    [
+     "lenient",
+     2,
+     false
+    ],
+    [
+     "parse",
+     2,
+     true
+    ],
+    [
+     "mcp.server.fastmcp",
+     2,
+     true
+    ],
+    [
+     "strategy",
+     2,
+     true
+    ],
+    [
+     "client",
+     2,
+     true
+    ],
+    [
+     "strokes",
+     2,
+     true
+    ],
+    [
+     "size_x",
+     2,
+     true
+    ],
+    [
+     "array_range",
+     2,
+     false
+    ],
+    [
+     "fcurves",
+     2,
+     true
+    ],
+    [
+     "UpdateDoesNotExist",
+     2,
+     false
+    ],
+    [
+     "block_tag",
+     2,
+     false
+    ],
+    [
+     "LowLevelServer",
+     2,
+     false
+    ],
+    [
+     "view_transform",
+     2,
+     false
+    ],
+    [
+     "create_mobius_strip",
+     2,
+     false
+    ],
+    [
+     "use_httpx_aliases",
+     1,
+     false
+    ],
+    [
+     "pretty",
+     1,
+     true
+    ],
+    [
+     "ordered_by_total_ordering",
+     1,
+     false
+    ]
+   ]
+  }
+ },
+ "api_coverage": {
+  "coverage<=0.5": {
+   "items": 7,
+   "base": 0.09523809523809523,
+   "table": 0.38095238095238093
+  },
+  "0.5<coverage<1": {
+   "items": 17,
+   "base": 0.196078431372549,
+   "table": 0.1568627450980392
+  },
+  "coverage=1": {
+   "items": 140,
+   "base": 0.34047619047619043,
+   "table": 0.20238095238095238
+  }
+ }
+}

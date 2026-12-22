@@ -1,0 +1,40 @@
+{
+ "steps": 1614,
+ "epochs_done": 6,
+ "stopped_early": false,
+ "minutes": 73.12,
+ "tokens_per_epoch": 347005,
+ "peak_mem_gb": 4.91,
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 0.8105,
+   "minutes": 12.21
+  },
+  {
+   "epoch": 1,
+   "loss": 0.6185,
+   "minutes": 24.39
+  },
+  {
+   "epoch": 2,
+   "loss": 0.481,
+   "minutes": 36.58
+  },
+  {
+   "epoch": 3,
+   "loss": 0.2748,
+   "minutes": 48.76
+  },
+  {
+   "epoch": 4,
+   "loss": 0.2014,
+   "minutes": 60.93
+  },
+  {
+   "epoch": 5,
+   "loss": 0.184,
+   "minutes": 73.12
+  }
+ ]
+}

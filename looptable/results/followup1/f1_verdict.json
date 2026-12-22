@@ -1,0 +1,9 @@
+{
+ "chosen": "V1",
+ "heldout_single_T4": 0.08025,
+ "wikitext_ppl": 19.4744,
+ "arc_easy_acc_norm": 0.764,
+ "damage_removed": false,
+ "facts_kept": false,
+ "success": false
+}

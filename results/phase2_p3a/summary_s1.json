@@ -1,0 +1,122 @@
+{
+ "run": "s1",
+ "calls_planned": 403,
+ "calls_ok": 403,
+ "tasks_parsed": 1966,
+ "tasks_verified": 1966,
+ "tasks_kept": 1185,
+ "verify_drops": {
+  "ref_fails": 647,
+  "empty_passes": 4,
+  "old_passes": 75,
+  "eval_overlap": 74
+ },
+ "answers": 3555,
+ "answers_pass": 3420,
+ "answers_truncated": 0,
+ "answer_tokens_mean": 689.1791842475387,
+ "restyled_ok": 3303,
+ "restyle_calls": 3420,
+ "final_texts": 3156,
+ "finish_drops": {
+  "source phrase": 146,
+  "eval overlap": 1,
+  "too long": 3
+ },
+ "final_tokens_total": 1126441,
+ "final_tokens_mean": 356.9204689480355,
+ "final_tokens_median": 319.0,
+ "cost_usd": {
+  "write": 3.0265996768,
+  "answer": 1.2176106544,
+  "restyle": 1.9558815416,
+  "total": 6.2000918728
+ },
+ "by_area": {
+  "tasks_kept": {
+   "blender": 120,
+   "django": 74,
+   "httpx": 64,
+   "mcp-py": 75,
+   "open3d": 68,
+   "pe": 100,
+   "polars": 115,
+   "postgres": 95,
+   "python": 102,
+   "redis": 111,
+   "rust": 175,
+   "yara-x": 86
+  },
+  "tasks_verified": {
+   "blender": 229,
+   "django": 135,
+   "httpx": 105,
+   "mcp-py": 115,
+   "open3d": 115,
+   "pe": 190,
+   "polars": 150,
+   "postgres": 190,
+   "python": 135,
+   "redis": 215,
+   "rust": 217,
+   "yara-x": 170
+  },
+  "answers_pass": {
+   "blender": 348,
+   "django": 181,
+   "httpx": 178,
+   "mcp-py": 215,
+   "open3d": 195,
+   "pe": 294,
+   "polars": 344,
+   "postgres": 271,
+   "python": 303,
+   "redis": 323,
+   "rust": 524,
+   "yara-x": 244
+  },
+  "answers": {
+   "blender": 360,
+   "django": 222,
+   "httpx": 192,
+   "mcp-py": 225,
+   "open3d": 204,
+   "pe": 300,
+   "polars": 345,
+   "postgres": 285,
+   "python": 306,
+   "redis": 333,
+   "rust": 525,
+   "yara-x": 258
+  },
+  "final_texts": {
+   "blender": 333,
+   "django": 164,
+   "httpx": 165,
+   "mcp-py": 170,
+   "open3d": 185,
+   "pe": 259,
+   "polars": 328,
+   "postgres": 238,
+   "python": 291,
+   "redis": 311,
+   "rust": 491,
+   "yara-x": 221
+  }
+ },
+ "tokenizer": "tokenizer.json",
+ "unit": {
+  "usd_per_final_text": 0.001964541151077313,
+  "usd_per_1k_final_tokens": 0.005504142580747683,
+  "final_texts_per_kept_task": 2.6632911392405063,
+  "usd_per_kept_task_all_stages": 0.005232145040337552
+ },
+ "projection": {
+  "s_cap_usd": 12.0,
+  "spent_all_s_runs_usd": 6.599065704,
+  "remaining_usd": 5.400934296,
+  "more_final_texts_affordable": 2749,
+  "more_tokens_affordable": 981248,
+  "more_kept_tasks_affordable": 1032
+ }
+}

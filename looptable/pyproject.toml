@@ -1,0 +1,37 @@
+[project]
+name = "looptable"
+version = "0.0.1.dev0"
+description = "LoopTable: does a frozen looped language model use unseen facts better when they come from a trained n-gram table?"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "LoopTable contributors" }]
+dependencies = [
+    "numpy>=1.26,<3",
+    "pyyaml>=6.0",
+    "pyarrow>=17",
+]
+
+[project.optional-dependencies]
+# Ouro's remote code needs transformers below 4.56 .
+gpu = [
+    "torch==2.14.0",
+    "transformers==4.55.4",
+    "peft==0.17.0",
+    "accelerate>=1.9,<1.11",
+    "safetensors>=0.5",
+    "huggingface-hub>=0.34,<1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["looptable"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

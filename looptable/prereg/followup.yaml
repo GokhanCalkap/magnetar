@@ -1,0 +1,66 @@
+# LoopTable, follow-up checks F1 and F2 (unpublished design notes): pre-registration.
+# Written 2026-11-23 after the first experiment (prereg/first.yaml, run final1), before any follow-up run.
+# Never edit after the run; write a new file instead.
+version: 1
+written: "2026-11-23"
+run_name: followup1
+base_run: final1          # reuses runs/final1/table_A2.pt and the final run's settings
+data:
+  file: dataset_p1000_s0.json
+  sha256: 7a75e77a2b8ec425304e2f2c38d389df5192511459890ee005747ea3d5b0b01f
+guard:
+  file: guard_s0.json
+  sha256: e928b4a5d39801f2dac9cf6e3eed6308ddb6a9b04908ca0905e9fdd94b2d6bdc
+  loops: 4
+  base: {wikitext_ppl: 14.1404, arc_easy_acc_norm: 0.784}   # A0 of final1 (results/final1/guard_A0.json)
+eval:
+  loops: [1, 2, 3, 4]
+  same_as: prereg/first.yaml (prompt, greedy decoding, 16 new tokens, exact match)
+choices_on: dev questions only (dev people, dev template); held-out questions only for reported numbers
+
+F1:
+  what: >
+    The final A2 table (runs/final1/table_A2.pt; layer 4, every loop), not retrained. Its output at a position is
+    set to exactly zero unless the position's canonical suffix n-gram occurs in the training text (all 4000
+    biographies + 300 company descriptions, tokenised as in training: no special tokens, end-of-text appended,
+    canonical id 0 before the start). Exact set membership, no hashing (looptable/table.py SeenNgrams).
+  variants:
+    V1: active if its 2-gram or its 3-gram was seen
+    V2: active only if its 3-gram was seen
+  choice: >
+    Higher dev single-hop exact match at T = 4. If the two are within 2 points, the variant with the better guard:
+    the one that meets more of the two damage criteria below; if equal, the lower WikiText perplexity.
+  report: >
+    Chosen variant: held-out single-hop and two-hop at T = 1..4, guard at T = 4. Both variants: dev single-hop at
+    T = 4, guard, share of active positions on the WikiText guard passages (first 256 tokens) and on the
+    held-out question prompts.
+  criteria:   # point estimates; intervals reported next to them
+    damage_removed: "WikiText perplexity <= 1.2 x 14.1404 (= 16.97) and ARC-Easy length-normalised >= 0.784 - 0.03 (= 0.754)"
+    facts_kept: "held-out single-hop exact match at T = 4 >= 0.110"
+    success: both hold
+  also_reported: paired difference to the unmasked table (final1 rows_A2) on the same held-out items
+
+F2:
+  what: >
+    Retrain the table from scratch with the final A2 settings (layer 4, every loop, lr 0.003, 6 epochs, batch 16,
+    2^18 rows, seed 0: same initialisation and batch order as final1) on the full training text, except that
+    every training step draws its loop count uniformly from {1, 2, 3, 4} with its own generator (seed 1000).
+  report: >
+    Held-out single-hop and two-hop at T = 1..4; dev cloze probe (training wording, dev people) at T = 1..4,
+    exploratory as in final1; guard at T = 4 without mask. If F1 succeeded: guard and held-out T = 1..4 also with
+    F1's chosen mask (the seen set is the same training text).
+  reading:   # held-out single-hop, point estimates
+    artifact: "T2 >= 0.5 x T4: the first result's loop dependence was mostly an artifact of training at T = 4"
+    needs_loops: "T2 < 0.02 and T4 >= 0.08: the table really needs the loops"
+    unclear: anything else
+    added_before_run: "if the best single-hop value over T = 1..4 is below 0.03, the reading is 'unclear (table did not learn)' whatever the ratio"
+  also_reported: paired difference to final1 A2 at each T on the same held-out items
+
+analysis:
+  bootstrap: 5000
+  seed: 0
+  interval: 95 % percentile bootstrap over items; paired differences on the same items
+
+after: >
+  A second round (v2) is decided after this. As written before the run, the recommendation is to stop the table line if F1 fails or F2 reads "artifact" (the loop dependence came from the training
+  loop count, so the looped-model part of the idea has no support); otherwise v2 is worth considering.

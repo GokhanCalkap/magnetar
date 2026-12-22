@@ -1,0 +1,16 @@
+{
+ "positions": 9953,
+ "target_lp_max_abs_diff": 2.626600980758667,
+ "target_lp_mean_abs_diff": 0.05070999637246132,
+ "top1_agree": 0.9817140560634985,
+ "topk_overlap": 0.8866579172108912,
+ "topk_kl_mean": 0.00564367686342852,
+ "topk_kl_max": 1.5159212362584091,
+ "nll_a": 0.6966965198516846,
+ "nll_b": 0.6998923420906067,
+ "check": "llama.cpp Engram-Loop patch vs PyTorch table (tiny, CPU)",
+ "gate_bias": -3.679469585418701,
+ "table_dir": "runs/s_train/table/ckpt_best",
+ "lora_ckpt": null,
+ "pass": false
+}

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work or its results, please cite it as below."
+title: "Teaching a frozen model new library facts through an external n-gram table: a negative result"
+type: software
+authors:
+  - family-names: "Çalkap"
+    given-names: "Kadir Gökhan"
+    email: "support@calkaplabs.com"
+abstract: >-
+  A trainable hashed n-gram table was added to a frozen looped mixture-of-experts language model and trained by
+  self-distillation from the same model with documentation in its prompt. On 164 held-out coding tasks it lowered
+  pass@1 from 31.5 % to 20.5 % (-11.0 points, 95 % interval -15.7 to -6.3), while documentation in the prompt raised it
+  to 89.6 %. The repository holds the article, the code, the preregistrations, the per-answer scores, the failure
+  analysis and an earlier related project.
+license: Apache-2.0
+repository-code: "https://github.com/GokhanCalkap/magnetar"
+keywords:
+  - negative result
+  - external memory
+  - n-gram table
+  - knowledge injection
+  - self-distillation
+  - mixture of experts
+  - preregistration
+references:
+  - type: article
+    title: "Engram (DeepSeek), arXiv 2601.07372"
+    authors:
+      - name: "DeepSeek"
+    year: 2026
+    url: "https://arxiv.org/abs/2601.07372"

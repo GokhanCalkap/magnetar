@@ -1,0 +1,11 @@
+# kgap sandbox, CPython 3.13.12 venv /opt/venv/py313: the versions of the Windows runtime kgap-3d/py (frozen
+# 2026-11-30), for the Open3D sub-area.
+open3d==0.20.0
+trimesh==5.2.2
+manifold3d==3.5.5
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+rtree==1.4.1
+networkx==3.7
+pygltflib==1.16.5

@@ -1,0 +1,83 @@
+# LoopTable, first experiment: pre-registration (written after the dev runs, before any held-out question is read).
+# Never edit after the final run; write prereg/first-v2.yaml instead.
+version: 1
+dev_evidence: runs/dev1 and runs/dev2 in the data directory; unpublished design notes
+written: "2026-11-23"
+run_name: final1
+reduced: false  # the full final of the design notes (not the reduced fallback)
+
+model:
+  name: ByteDance/Ouro-1.4B
+  dtype: bfloat16
+  loops_fixed_exactly: true  # early exit off, logits from the last loop
+
+data:
+  file: dataset_p1000_s0.json   # build_dataset(n_people=1000, n_companies=100, seed=0, bios_per_person=4)
+  sha256: 7a75e77a2b8ec425304e2f2c38d389df5192511459890ee005747ea3d5b0b01f
+  n_people: 1000
+  n_heldout_people: 800
+  n_heldout_questions: 4800     # 800 people x (5 single-hop + 1 two-hop), held-out templates 1-4 only
+  training_text: all 4000 biographies + 300 company descriptions (about 345k tokens)
+
+eval:
+  loops: [1, 2, 3, 4]
+  decoding: greedy, at most 16 new tokens, cut at the first newline
+  prompt: fixed three-example few-shot completion prompt (looptable/data.py build_prompt)
+  scoring: exact match after normalisation (case, spacing, trailing punctuation, leading "the", date format)
+
+arms_order: [A0, A1, A2, A3]
+arms:
+  A0: {what: question only, trained: nothing}
+  A1: {what: supporting documents (one biography; plus one company description for two-hop) in the prompt, trained: nothing}
+  A2:
+    what: question only; hashed 2/3-gram table + gate added after a decoder layer
+    layer: 4            # dev stage 2: layer 4 6.6 % vs layer 2 1.6 % (single-hop, T = 4, dev)
+    first_loop_only: false  # dev stage 2: first loop only 1.2 %
+    orders: [2, 3]
+    heads: 4
+    rows: 262144
+    dim: 64
+    lr: 0.003
+    epochs: 6
+    batch_size: 16
+    seed: 0
+    trained_at_loops: 4
+  A3:
+    what: question only; LoRA on q,k,v,o,gate,up,down (rank 32, alpha 32)
+    rank: 32
+    alpha: 32
+    lr: 0.001
+    epochs: 6
+    batch_size: 16
+    seed: 0
+    trained_at_loops: 4
+
+guard:
+  file: guard_s0.json  # 200 WikiText-103 test passages (first 256 tokens), 500 ARC-Easy test items
+  sha256: e928b4a5d39801f2dac9cf6e3eed6308ddb6a9b04908ca0905e9fdd94b2d6bdc
+  arms: [A0, A2, A3]
+  loops: 4
+
+analysis:
+  bootstrap: 5000
+  seed: 0
+  interval: 95 % percentile bootstrap over items; arms compared by paired differences on the same items
+
+criteria:   # fractions (0.20 = 20 points)
+  H1: {min_diff: 0.20, min_lower: 0.10}   # A2 - A0, single-hop, T = 4
+  H2:
+    min_lower: -0.05            # A2 - A3, single-hop, T = 4
+    testable_min_A3_gain: 0.10  # judged only if A3 - A0 >= 10 points (else "not testable")
+    ppl_ratio_tolerance: 0.01   # A2's WikiText perplexity ratio to A0 <= A3's + 0.01
+    arc_tolerance_points: 3.0   # A2's ARC-Easy change vs A0 >= A3's - 3 points
+  H3: {test: "(A2_T4 - A2_T2) - (A3_T4 - A3_T2) paired interval above zero, single-hop or two-hop"}
+verdicts: >
+  H1 holds if the paired mean is >= 20 points and its lower end > 10 points; "inside the noise" if the interval
+  contains zero; otherwise fails. H2 holds if testable, the lower end of A2 - A3 is > -5 points and the guard
+  condition holds; "inside the noise" if the interval contains zero and the guard condition does not fail;
+  otherwise fails. H3 holds if either interval is above zero; "inside the noise" if both contain zero; otherwise
+  fails (two tests, either one suffices: an uncorrected "or", noted when reporting).
+outcome: "hope if H1 holds and (H2 or H3 holds); negative if H1 does not hold; mixed otherwise"
+reported_without_threshold: [A1 against every arm, two-hop for every arm, loop 1]
+exploratory:   # not part of any hypothesis; dev people only (they are in the training text of every trained arm)
+  dev_cloze_arms: [A0, A2, A3]   # completion in the training wording ("NAME was born in"), T = 1..4, 1,000 items
