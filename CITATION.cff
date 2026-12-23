@@ -4,7 +4,7 @@ title: "Teaching a frozen model new library facts through an external n-gram tab
 type: software
 authors:
   - family-names: "Çalkap"
-    given-names: "Kadir Gökhan"
+    given-names: "Gökhan"
     email: "support@calkaplabs.com"
 abstract: >-
   A trainable hashed n-gram table was added to a frozen looped mixture-of-experts language model and trained by

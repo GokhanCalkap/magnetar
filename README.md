@@ -79,4 +79,4 @@ in [`NOTICE`](NOTICE). Code, evaluation tasks and article were made with an AI c
 ## Licence and citation
 
 Apache-2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). To cite this work, see [`CITATION.cff`](CITATION.cff).
-Author: [Kadir Gökhan Çalkap](https://calkaplabs.com/kadir-gokhan-calkap), Calkap Labs (<https://calkaplabs.com>). Contact: support@calkaplabs.com.
+Author: [Gökhan Çalkap](https://calkaplabs.com/gokhan-calkap), Calkap Labs (<https://calkaplabs.com>). Contact: support@calkaplabs.com.

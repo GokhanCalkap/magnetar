@@ -1,6 +1,6 @@
 # Teaching a frozen model new library facts through an external n-gram table: a negative result
 
-[Kadir Gökhan Çalkap](https://calkaplabs.com/kadir-gokhan-calkap), December 2026
+[Gökhan Çalkap](https://calkaplabs.com/gokhan-calkap), December 2026
 
 **Short version.** We attached a trainable hashed n-gram table to a frozen language model and trained it so that the
 model would answer coding questions about new library versions as if it had the documentation in front of it. It did
